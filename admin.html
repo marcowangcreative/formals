@@ -3,132 +3,275 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f2f2f7">
+<meta name="theme-color" content="#0B1020">
 <title>Events</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">
 <style>
   :root {
-    --bg: #f2f2f7;
-    --surface: #ffffff;
-    --ink: #1d1d1f;
-    --secondary: #6e6e73;
-    --fill: #e5e5ea;
-    --accent: #007aff;
-    --bad: #d70015;
-    --bad-fill: #ffeceb;
+    --ink: #0B1020;
+    --ink-2: #161D33;
+    --ink-3: #252E4A;
+    --page: #E2E8F2;
+    --card: #ffffff;
+    --field: #EDF1F7;
+    --field-2: #E1E7F1;
+    --text: #0B1020;
+    --muted: #535C73;
+    --on-ink: #ffffff;
+    --on-ink-muted: #AEB7CE;
+    --cobalt: #2A3BF0;
+    --cobalt-press: #1D2AC2;
+    --cobalt-tint: #E5E8FE;
+    --cobalt-text: #2131D4;
+    --cobalt-on-ink: #8C98FF;
+    --lime: #D4FF3F;
+    --a: #E4337C;
+    --a-tint: #FCE5EE;
+    --a-text: #B0124E;
+    --bad: #BE1739;
+    --bad-tint: #FCE6EB;
+    --sh-1: 0 1px 2px rgba(17, 27, 72, 0.06), 0 10px 28px -12px rgba(25, 40, 110, 0.20);
+    --sh-2: 0 2px 6px rgba(17, 27, 72, 0.08), 0 26px 50px -18px rgba(25, 40, 110, 0.34);
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --font: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--page);
+    color: var(--text);
+    font-family: var(--font);
     font-size: 16px;
-    line-height: 1.4;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
   button, input, textarea, select { font-family: inherit; color: inherit; }
-  button { cursor: pointer; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  input:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.35);
-  }
+  button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+  input:focus-visible { outline: none; }
+
+  /* ---------- Gate ---------- */
+  body:has(#gate:not([hidden])) { background: var(--ink); }
   .gate {
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 24px 16px;
+    padding: 32px 20px calc(32px + env(safe-area-inset-bottom));
+    background: var(--ink);
+    color: var(--on-ink);
   }
-  .gate-card {
-    width: min(100%, 400px);
-    background: var(--surface);
+  .gate-card { width: min(100%, 520px); }
+  .gate-card h1 {
+    font-size: clamp(40px, 12vw, 60px);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    margin: 0 0 14px;
+  }
+  .gate-card p { margin: 0 0 28px; color: var(--on-ink-muted); font-size: 17px; font-weight: 500; }
+  .gate-card input {
+    margin-bottom: 14px;
+    min-height: 60px;
     border-radius: 16px;
-    padding: 24px;
+    font-size: 18px;
+    padding: 16px 18px;
+    background: var(--ink-2);
+    color: var(--on-ink);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
   }
-  .gate-card h1 { font-size: 28px; font-weight: 700; margin: 0 0 6px; }
-  .gate-card p { margin: 0 0 16px; color: var(--secondary); }
-  .gate-card input { margin-bottom: 12px; }
-  .gate-card .btn { width: 100%; }
-  .error { color: var(--bad); font-size: 14px; font-weight: 600; margin: 12px 0 0; }
-  .container { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
-  header { margin-bottom: 20px; }
-  header h1 { font-size: 32px; font-weight: 700; margin: 0; }
-  header p { margin: 6px 0 0; color: var(--secondary); }
+  .gate-card input::placeholder { color: #8690AA; }
+  .gate-card input:focus { background: var(--ink-3); box-shadow: 0 0 0 3px var(--cobalt-on-ink), 0 0 0 8px rgba(140, 152, 255, 0.18); }
+  .gate-card:has(#gateError:not([hidden])) input { box-shadow: 0 0 0 3px #FF7A9C; }
+  .gate-card .btn { width: 100%; min-height: 58px; font-size: 17px; box-shadow: 0 12px 28px -10px rgba(42, 59, 240, 0.8); }
+  .gate-card .btn:focus-visible { outline-color: var(--lime); }
+  .error {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0 0 !important;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(255, 90, 130, 0.14);
+    color: #FFC2D1 !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    animation: fade-in 0.2s var(--ease);
+  }
+  .error::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #FF7A9C; flex: none; }
+  @keyframes fade-in { from { opacity: 0; transform: translateY(-4px); } }
+
+  /* ---------- Dashboard ---------- */
+  .band {
+    background: var(--ink);
+    color: var(--on-ink);
+    padding: calc(28px + env(safe-area-inset-top)) 16px 92px;
+  }
+  .band-inner { max-width: 760px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 20px; }
+  .band h1 {
+    font-size: clamp(48px, 14vw, 88px);
+    line-height: 0.95;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    margin: 0;
+  }
+  .band p { margin: 10px 0 0; color: var(--on-ink-muted); font-size: 16px; font-weight: 600; }
+  .event-count {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 16px;
+    background: var(--ink-2);
+    color: var(--on-ink-muted);
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 !important;
+  }
+  .event-count:empty { display: none; }
+  .event-count strong { color: var(--lime); font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+  .container { max-width: 792px; margin: -64px auto 0; padding: 0 16px 56px; }
   .card {
-    background: var(--surface);
-    border-radius: 16px;
-    padding: 16px;
-    margin-bottom: 12px;
+    background: var(--surface, #fff);
+    border-radius: 22px;
+    padding: 20px 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--sh-1);
   }
-  .list-title { font-size: 20px; font-weight: 700; margin: 8px 4px 12px; }
-  .card h2 { font-size: 20px; font-weight: 700; margin: 0 0 12px; }
-  .new-form { display: grid; gap: 12px; }
-  .field { display: flex; flex-direction: column; gap: 6px; }
-  .field span, .field-label {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--secondary);
-  }
+  .new-card { box-shadow: var(--sh-2); padding-top: 22px; }
+  .list-title { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 34px 4px 16px; }
+  .card h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 16px; }
+  .new-form { display: grid; gap: 14px; }
+  .field { display: flex; flex-direction: column; gap: 8px; }
+  .field span, .field-label { font-size: 14px; font-weight: 700; color: var(--text); }
   input[type="text"], input[type="password"], input[type="date"] {
     width: 100%;
     border: 0;
-    background: var(--bg);
-    border-radius: 10px;
-    padding: 12px;
-    font-size: 16px;
-    min-height: 48px;
-    outline: none;
-  }
-  .btn {
-    border: 0;
-    background: var(--accent);
-    color: white;
-    border-radius: 12px;
-    min-height: 48px;
-    padding: 12px 16px;
-    font: inherit;
+    background: var(--field);
+    border-radius: 13px;
+    padding: 12px 14px;
     font-size: 16px;
     font-weight: 600;
+    min-height: 50px;
+    outline: none;
+    box-shadow: inset 0 1px 2px rgba(17, 27, 72, 0.07);
+    transition: box-shadow 0.15s var(--ease), background 0.15s var(--ease);
   }
-  .btn.secondary { background: var(--fill); color: var(--ink); }
-  .btn.danger { background: var(--bad-fill); color: var(--bad); }
-  .btn:active { opacity: 0.85; }
-  .events { display: flex; flex-direction: column; }
-  .events .card { margin-bottom: 12px; }
-  .event h3 { margin: 0; font-size: 18px; font-weight: 700; }
-  .meta { margin: 4px 0 12px; color: var(--secondary); font-size: 14px; }
-  .event-note {
-    margin: 0 0 12px;
-    color: var(--ink);
-    background: var(--bg);
-    border-radius: 10px;
-    padding: 10px 12px;
+  input[type="date"] { -webkit-appearance: none; appearance: none; display: flex; align-items: center; }
+  input::placeholder { color: #7D869C; font-weight: 500; opacity: 1; }
+  .container input:focus { background: #fff; box-shadow: 0 0 0 3px var(--cobalt), 0 0 0 7px rgba(42, 59, 240, 0.14); }
+  .btn {
+    border: 0;
+    background: var(--cobalt);
+    color: #fff;
+    border-radius: 14px;
+    min-height: 50px;
+    padding: 12px 18px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    box-shadow: 0 2px 4px rgba(42, 59, 240, 0.25), 0 10px 22px -8px rgba(42, 59, 240, 0.55);
+    transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease), background 0.15s var(--ease);
+  }
+  .btn:hover { background: #2333E0; }
+  .btn:active { transform: translateY(1px) scale(0.98); box-shadow: 0 1px 2px rgba(42, 59, 240, 0.3); background: var(--cobalt-press); }
+  .btn.secondary { background: var(--field); color: var(--text); box-shadow: inset 0 -2px 0 rgba(17, 27, 72, 0.06); }
+  .btn.secondary:hover { background: var(--field-2); }
+  .btn.danger { background: var(--bad-tint); color: var(--bad); box-shadow: none; }
+  .btn.danger:hover { background: #F9D5DD; }
+  .btn.secondary:active, .btn.danger:active { box-shadow: none; }
+
+  .events { display: flex; flex-direction: column; gap: 16px; }
+  .events .card { margin-bottom: 0; }
+  .event { display: grid; gap: 16px; transition: box-shadow 0.2s var(--ease); }
+  .event-top { display: flex; gap: 16px; align-items: flex-start; }
+  .date-tile {
+    flex: none;
+    width: 76px;
+    min-height: 84px;
+    border-radius: 18px;
+    background: var(--ink);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 4px;
+    line-height: 1;
+    box-shadow: 0 8px 18px -10px rgba(11, 16, 32, 0.6);
+  }
+  .dt-month { color: var(--lime); font-size: 14px; font-weight: 800; }
+  .dt-day { font-size: 34px; font-weight: 800; letter-spacing: -0.04em; margin: 4px 0 3px; }
+  .dt-year { color: var(--on-ink-muted); font-size: 12px; font-weight: 700; }
+  .tbd .date-tile { background: var(--field); color: var(--muted); box-shadow: none; }
+  .tbd .dt-day { font-size: 22px; letter-spacing: -0.01em; margin: 0; }
+  .tbd .dt-month { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+  .event-head { min-width: 0; flex: 1; padding-top: 2px; }
+  .event h3 { margin: 0; font-size: 23px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .when {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    margin: 8px 0 0;
+    padding: 0 10px;
+    border-radius: 9px;
+    background: var(--field);
+    color: var(--text);
     font-size: 14px;
+    font-weight: 800;
+  }
+  .when:empty { display: none; }
+  .soon .when { background: var(--ink); color: var(--lime); }
+  .meta { margin: 8px 0 0; color: var(--muted); font-size: 14px; font-weight: 600; }
+  .event-note {
+    margin: 0;
+    color: var(--text);
+    background: var(--field);
+    border-radius: 14px;
+    /* transparent border instead of padding so line-clamp cuts cleanly */
+    border: solid transparent;
+    border-width: 12px 14px;
+    padding: 0;
+    font-size: 15px;
+    font-weight: 500;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  .event-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-  .event-actions .btn { flex: 1 1 auto; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
-  .empty { margin: 0; color: var(--secondary); }
+  .event-bottom { display: grid; gap: 14px; }
+  .event-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .event-actions .btn { min-width: 0; white-space: nowrap; padding-left: 12px; padding-right: 12px; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+  .past { background: rgba(255, 255, 255, 0.62); box-shadow: none; }
+  .past .date-tile { background: #C4CBD8; color: var(--ink); box-shadow: none; }
+  .past .dt-month, .past .dt-year { color: #3D4559; }
+  .past h3 { color: #3A4258; }
+  .past .event-note { background: var(--field-2); }
+  .empty { margin: 0; padding: 24px; border-radius: 22px; background: rgba(255, 255, 255, 0.6); color: var(--muted); font-weight: 600; }
   .notice {
-    background: var(--bad-fill);
+    background: var(--bad-tint);
     color: var(--bad);
-    border-radius: 12px;
-    padding: 14px;
-    margin-bottom: 12px;
-    font-size: 14px;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+    font-size: 15px;
+    box-shadow: var(--sh-1);
   }
-  .notice code { font-family: inherit; font-weight: 600; }
+  .notice code { font-family: inherit; font-weight: 800; }
   #debugLog {
     display: none;
-    background: var(--bad-fill);
+    background: var(--bad-tint);
     color: var(--bad);
-    border-radius: 12px;
-    padding: 12px;
-    margin-top: 12px;
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: 14px;
     font-family: inherit;
     font-size: 13px;
     white-space: pre-wrap;
@@ -137,26 +280,38 @@
   .toast {
     position: fixed;
     left: 50%;
-    bottom: calc(16px + env(safe-area-inset-bottom));
-    transform: translateX(-50%);
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 16px);
     background: var(--ink);
-    color: white;
-    padding: 12px 16px;
-    border-radius: 12px;
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: 16px;
     font-size: 15px;
+    font-weight: 700;
     max-width: calc(100% - 32px);
     text-align: center;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.2s;
+    box-shadow: var(--sh-2);
+    transition: opacity 0.2s var(--ease), transform 0.25s var(--ease);
     z-index: 20;
   }
-  .toast.visible { opacity: 1; }
+  .toast.visible { opacity: 1; transform: translate(-50%, 0); }
   @media (min-width: 720px) {
-    .container { padding: 36px 24px 64px; }
-    header h1 { font-size: 36px; }
+    .band { padding: 48px 24px 116px; }
+    .container { padding: 0 24px 72px; margin-top: -76px; }
     .new-form { grid-template-columns: 1.4fr 0.8fr auto; align-items: end; }
-    .card { padding: 20px; }
+    .card { padding: 26px; }
+    .band-inner { max-width: 744px; }
+    .event-bottom { grid-template-columns: 180px minmax(0, 1fr); align-items: end; }
+    .event-actions { grid-template-columns: 1.25fr 1.1fr 1fr 1fr; }
+    .date-tile { width: 84px; min-height: 92px; }
+    .dt-day { font-size: 38px; }
+    .event h3 { font-size: 26px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .btn:active { transform: none !important; }
   }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -165,7 +320,7 @@
 
 <div id="gate" class="gate" hidden>
   <div class="gate-card">
-    <h1>Admin</h1>
+    <h1>Formal photo lists</h1>
     <p>Enter the passphrase to manage events.</p>
     <input type="password" id="gatePass" placeholder="Passphrase" autocomplete="current-password" autofocus>
     <button class="btn" id="gateBtn" type="button">Continue</button>
@@ -173,17 +328,23 @@
   </div>
 </div>
 
-<div id="app" class="container" hidden>
-  <header>
-    <h1>Events</h1>
-    <p>Formal photo lists for each wedding.</p>
+<div id="app" hidden>
+  <header class="band">
+    <div class="band-inner">
+      <div>
+        <h1>Events</h1>
+        <p>Formal photo lists for each wedding.</p>
+      </div>
+      <p class="event-count" id="eventCount"></p>
+    </div>
   </header>
+  <div class="container">
 
   <div id="configWarning" class="notice" hidden>
     <strong>Supabase is not configured.</strong> Paste the project URL and anon key into <code>admin.html</code> and <code>wedding-shot-list.html</code>. See <code>SETUP.md</code>.
   </div>
 
-  <section class="card">
+  <section class="card new-card">
     <h2>New event</h2>
     <div class="new-form">
       <label class="field">
@@ -202,6 +363,7 @@
   <h2 class="list-title">All events</h2>
   <div id="eventsContainer">
     <p class="empty">Loading…</p>
+  </div>
   </div>
 </div>
 
@@ -323,6 +485,10 @@
       return;
     }
     const sorted = events.slice().sort((a, b) => eventDateKey(a) - eventDateKey(b));
+    const todayMs = startOfToday();
+    const upcoming = events.filter(ev => { const k = eventDateKey(ev); return isFinite(k) && k >= todayMs; }).length;
+    document.getElementById('eventCount').innerHTML =
+      `<strong>${events.length}</strong> ${events.length === 1 ? 'event' : 'events'}, ${upcoming} upcoming`;
     const list = document.createElement('div');
     list.className = 'events';
     for (const ev of sorted) {
@@ -333,21 +499,30 @@
       const dateValue = d.eventDate || '';
       const note = String(d.eventNotes || '').trim();
       const article = document.createElement('article');
-      article.className = 'event card';
+      const tile = dateTile(ev, todayMs);
+      article.className = 'event card' + tile.cls;
       article.dataset.slug = ev.slug;
       article.innerHTML = `
-        <h3 class="couple-name"></h3>
-        <p class="meta"></p>
-        <label class="field">
-          <span>Event date</span>
-          <input type="date" class="row-date" value="${escapeHtml(dateValue)}">
-        </label>
+        <div class="event-top">
+          <div class="date-tile" aria-hidden="true">${tile.html}</div>
+          <div class="event-head">
+            <h3 class="couple-name"></h3>
+            <p class="when">${escapeHtml(tile.when)}</p>
+            <p class="meta"></p>
+          </div>
+        </div>
         ${note ? '<p class="event-note"></p>' : ''}
-        <div class="event-actions">
-          <a class="btn" target="_blank" rel="noopener">Open</a>
-          <button type="button" class="btn secondary" data-action="copy">Copy link</button>
-          <button type="button" class="btn secondary" data-action="rename">Rename</button>
-          <button type="button" class="btn danger" data-action="delete">Delete</button>
+        <div class="event-bottom">
+          <label class="field">
+            <span>Event date</span>
+            <input type="date" class="row-date" value="${escapeHtml(dateValue)}">
+          </label>
+          <div class="event-actions">
+            <a class="btn" target="_blank" rel="noopener">Open</a>
+            <button type="button" class="btn secondary" data-action="copy">Copy link</button>
+            <button type="button" class="btn secondary" data-action="rename">Rename</button>
+            <button type="button" class="btn danger" data-action="delete">Delete</button>
+          </div>
         </div>
       `;
       article.querySelector('.couple-name').textContent = couple;
@@ -359,6 +534,35 @@
     }
     container.innerHTML = '';
     container.append(list);
+  }
+
+  function startOfToday() {
+    const t = new Date();
+    t.setHours(0, 0, 0, 0);
+    return t.getTime();
+  }
+
+  // Visual-only: date tile + relative text for an event card.
+  function dateTile(ev, todayMs) {
+    const key = eventDateKey(ev);
+    if (!isFinite(key)) {
+      return { cls: ' tbd', when: '', html: '<span class="dt-month">Date</span><span class="dt-day">TBD</span>' };
+    }
+    const dt = new Date(key);
+    const days = Math.round((key - todayMs) / 86400000);
+    let when;
+    if (days === 0) when = 'Today';
+    else if (days === 1) when = 'Tomorrow';
+    else if (days > 1) when = `In ${days} days`;
+    else if (days === -1) when = 'Yesterday';
+    else when = `${-days} days ago`;
+    const cls = days < 0 ? ' past' : (days <= 14 ? ' soon' : '');
+    const month = dt.toLocaleDateString('en-US', { month: 'short' });
+    return {
+      cls,
+      when,
+      html: `<span class="dt-month">${escapeHtml(month)}</span><span class="dt-day">${dt.getDate()}</span><span class="dt-year">${dt.getFullYear()}</span>`,
+    };
   }
 
   function countNames(d) {
