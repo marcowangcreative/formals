@@ -1,6 +1,6 @@
 # Formals — Wedding Photo Shot List
 
-Per-event tool for managing the must-have formal group photos at weddings. Family fills in first names, the photographer gets a clean numbered call-out list.
+Per-event tool for managing the must-have formal group photos at weddings. Family fills in first names, including step-parents and step-siblings when they have them, and the photographer gets a numbered call-out list with notes.
 
 ## Files
 - `admin.html` — dashboard for managing events. Behind a passphrase (default `changeme` — change before deploying).

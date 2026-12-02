@@ -16,7 +16,9 @@ This is a two-page tool for managing formal photo shot lists across multiple wed
 In the Supabase dashboard, open **SQL Editor** → **New Query**, paste this in, and click **Run**:
 
 ```sql
--- Main table
+-- Main table.
+-- Names, shot choices, notes, and step-parents all live in `data` (jsonb).
+-- See "Event data" below. No extra columns are required.
 create table events (
   slug text primary key,
   couple_names text,
@@ -97,8 +99,34 @@ GitHub Pages, Vercel, Cloudflare Pages, your own server — anywhere works. No b
 
 1. From the admin page, you create an event for each couple (e.g. "Maria & David Bueso"). It generates an unguessable slug like `maria-and-david-bueso-k3m7`.
 2. You copy the link and send it to the couple: `https://yourdomain.com/wedding-shot-list.html?e=maria-and-david-bueso-k3m7`
-3. Both families open the link, fill in names. Edits sync in real time. They check off shots, add custom ones, print or copy the final list.
-4. The day-of, the photographer's assistant pulls up the link and calls out names.
+3. Both families open the link and fill in names. They can add step-parents and step-siblings, mark parents who should be photographed separately, rename titles (Bride, Mom, and so on), hide a group of shots, add their own shots, and leave notes. Edits sync in real time.
+4. The day-of, the photographer's assistant pulls up the link and calls out names. Event notes and per-shot notes are on that same list.
+
+## Event data
+
+Everything the couple edits is stored in `events.data`. Existing events keep working: missing keys simply start empty.
+
+| Key | What it is |
+| --- | --- |
+| `bride`, `groom`, `brideMom`, `brideDad`, `groomMom`, `groomDad`, `officiant` | First names |
+| `brideSiblings`, `groomSiblings`, `brideGrandparents`, `groomGrandparents`, `brideExtended`, `groomExtended`, `bridesmaids`, `groomsmen` | Lists of first names |
+| `brideStepParents`, `groomStepParents` | List of `{ id, name, pairsWith, role }`. `pairsWith` is `"mom"` or `"dad"`. `role` is `"Stepdad"`, `"Stepmom"`, or `"Step-parent"`. |
+| `brideStepSiblings`, `groomStepSiblings` | Lists of first names |
+| `brideParentsStatus`, `groomParentsStatus` | `"together"` (default) or `"separate"`. Separate leaves mom and dad out of the same photo. |
+| `eventNotes` | Free-form notes for the whole event |
+| `shotNotes` | Object of shot id → note |
+| `roleLabels` | Optional renamed titles, such as `{ "bride": "Partner", "brideMom": "Mama" }` |
+| `groupsOff` | Shot groups to hide, such as `{ "grandparents": true }` |
+| `disabled` | Individual shots turned off |
+| `custom` | Custom shot lines |
+| `sortMode`, `customOrder` | List order |
+| `eventDate` | `YYYY-MM-DD`, edited from the admin page |
+
+### Migration
+
+No SQL is required for this version. Notes, step-parents, step-siblings, renamed titles, and hidden groups are saved inside the existing `data` column, so events you already created load as they are.
+
+Do not re-run the `create table` script if the table is already there.
 
 ## Common questions
 
@@ -110,6 +138,6 @@ GitHub Pages, Vercel, Cloudflare Pages, your own server — anywhere works. No b
 
 **Is the free Supabase tier enough for 20 events a year?** Yes, by ~5000x. You'll use a few KB of storage and basically no bandwidth.
 
-**Can I export a shot list as text/PDF?** The tool already has a "Print Shot List" button (browser print → save as PDF) and a "Copy as Text" button.
+**Can I export a shot list as text/PDF?** Use Print (browser print, then save as PDF) or Copy as text. Both include the event notes and any per-shot notes.
 
 **How do I update the shot list template for all events?** Edit `wedding-shot-list.html`. Couples' data lives in the database; the shot definitions live in the HTML. Updating the file updates the template for everyone instantly.
