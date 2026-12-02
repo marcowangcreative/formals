@@ -3,315 +3,250 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0B1020">
+<meta name="theme-color" content="#EEF2F1">
 <title>Events</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5A46'/%3E%3Crect x='8' y='9' width='16' height='3' rx='1.5' fill='%23FFFFFF'/%3E%3Crect x='8' y='15' width='16' height='3' rx='1.5' fill='%23FFFFFF'/%3E%3Crect x='8' y='21' width='10' height='3' rx='1.5' fill='%23FFFFFF'/%3E%3C/svg%3E">
 <style>
+  /* ==========================================================================
+     TOKEN PLAN (the only values used in this file)
+     Context: a photographer managing weddings from a phone or laptop; on the
+     day they open a couple's list outdoors in daylight. Light, dense,
+     task-led; big tap targets.
+     Colour (5 neutrals + 3 hues)
+       Mist  #EEF2F1  page ground        Paper #FFFFFF  cards
+       Field #E4EBE9  fills, tiles       Pine  #14201C  text
+       Slate #4A5C56  secondary text     (placeholder #56665F)
+       Spruce #0F5A46 the only action colour (pressed #0B4636)
+       Wine  #8A1538 / tint #F8E3EA      side A; also error text
+       Marine #1F5DB0 / tint #E1ECF8     side B (unused on this page)
+     Type: Text = Atkinson Hyperlegible Next 400/600/700 (everything)
+           Display = Barlow Condensed 600/700 (identifiers only: h1, date numerals)
+       Sizes: 14 caption, 16 body/labels/inputs/buttons, 20 titles/names,
+              28 numerals, h1 clamp(36px, 8vw, 48px). Line-height 1.4.
+     Radius: 16 cards, 10 inputs/buttons/tiles, 999 dots
+     Shadow: one rule, top-level cards only. Focus: 3px Spruce, 2px offset.
+     Spacing: 4 / 8 / 16 / 24 / 32 / 48
+     ========================================================================== */
   :root {
-    --ink: #0B1020;
-    --ink-2: #161D33;
-    --ink-3: #252E4A;
-    --page: #E2E8F2;
-    --card: #ffffff;
-    --field: #EDF1F7;
-    --field-2: #E1E7F1;
-    --text: #0B1020;
-    --muted: #535C73;
-    --on-ink: #ffffff;
-    --on-ink-muted: #AEB7CE;
-    --cobalt: #2A3BF0;
-    --cobalt-press: #1D2AC2;
-    --cobalt-tint: #E5E8FE;
-    --cobalt-text: #2131D4;
-    --cobalt-on-ink: #8C98FF;
-    --lime: #D4FF3F;
-    --a: #E4337C;
-    --a-tint: #FCE5EE;
-    --a-text: #B0124E;
-    --bad: #BE1739;
-    --bad-tint: #FCE6EB;
-    --sh-1: 0 1px 2px rgba(17, 27, 72, 0.06), 0 10px 28px -12px rgba(25, 40, 110, 0.20);
-    --sh-2: 0 2px 6px rgba(17, 27, 72, 0.08), 0 26px 50px -18px rgba(25, 40, 110, 0.34);
+    --mist: #EEF2F1;
+    --paper: #FFFFFF;
+    --field: #E4EBE9;
+    --pine: #14201C;
+    --slate: #4A5C56;
+    --placeholder: #56665F;
+    --spruce: #0F5A46;
+    --spruce-press: #0B4636;
+    --wine: #8A1538;
+    --wine-tint: #F8E3EA;
+    --font-text: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-display: "Barlow Condensed", "Arial Narrow", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --fs-caption: 14px;
+    --fs-body: 16px;
+    --fs-title: 20px;
+    --fs-num: 28px;
+    --fs-h1: clamp(36px, 8vw, 48px);
+    --r-lg: 16px;
+    --r-md: 10px;
+    --r-full: 999px;
+    --shadow: 0 1px 2px rgba(20, 32, 28, 0.06), 0 8px 20px -10px rgba(20, 32, 28, 0.18);
+    --s1: 4px;
+    --s2: 8px;
+    --s3: 16px;
+    --s4: 24px;
+    --s5: 32px;
+    --s6: 48px;
     --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-    --font: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: var(--page);
-    color: var(--text);
-    font-family: var(--font);
-    font-size: 16px;
-    line-height: 1.45;
+    background: var(--mist);
+    color: var(--pine);
+    font-family: var(--font-text);
+    font-size: var(--fs-body);
+    line-height: 1.4;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
   }
-  button, input, textarea, select { font-family: inherit; color: inherit; }
+  button, input, textarea, select { font-family: inherit; color: inherit; font-size: var(--fs-body); }
   button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
-  input:focus-visible { outline: none; }
+  :focus-visible { outline: 3px solid var(--spruce); outline-offset: 2px; }
+  h1 {
+    font-family: var(--font-display);
+    font-size: var(--fs-h1);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0;
+    margin: 0;
+  }
+  h2 { font-size: var(--fs-title); font-weight: 700; line-height: 1.25; margin: 0 0 var(--s3); }
 
   /* ---------- Gate ---------- */
-  body:has(#gate:not([hidden])) { background: var(--ink); }
   .gate {
     min-height: 100vh;
     min-height: 100dvh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 32px 20px calc(32px + env(safe-area-inset-bottom));
-    background: var(--ink);
-    color: var(--on-ink);
+    padding: var(--s5) var(--s3);
   }
-  .gate-card { width: min(100%, 520px); }
-  .gate-card h1 {
-    font-size: clamp(40px, 12vw, 60px);
-    line-height: 1;
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    margin: 0 0 14px;
-  }
-  .gate-card p { margin: 0 0 28px; color: var(--on-ink-muted); font-size: 17px; font-weight: 500; }
-  .gate-card input {
-    margin-bottom: 14px;
-    min-height: 60px;
-    border-radius: 16px;
-    font-size: 18px;
-    padding: 16px 18px;
-    background: var(--ink-2);
-    color: var(--on-ink);
-    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
-  }
-  .gate-card input::placeholder { color: #8690AA; }
-  .gate-card input:focus { background: var(--ink-3); box-shadow: 0 0 0 3px var(--cobalt-on-ink), 0 0 0 8px rgba(140, 152, 255, 0.18); }
-  .gate-card:has(#gateError:not([hidden])) input { box-shadow: 0 0 0 3px #FF7A9C; }
-  .gate-card .btn { width: 100%; min-height: 58px; font-size: 17px; box-shadow: 0 12px 28px -10px rgba(42, 59, 240, 0.8); }
-  .gate-card .btn:focus-visible { outline-color: var(--lime); }
-  .error {
+  .gate-card {
+    width: min(100%, 420px);
+    background: var(--paper);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow);
+    padding: var(--s4);
     display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 14px 0 0 !important;
-    padding: 12px 14px;
-    border-radius: 14px;
-    background: rgba(255, 90, 130, 0.14);
-    color: #FFC2D1 !important;
-    font-size: 15px !important;
-    font-weight: 700 !important;
-    animation: fade-in 0.2s var(--ease);
+    flex-direction: column;
+    gap: var(--s2);
   }
-  .error::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #FF7A9C; flex: none; }
-  @keyframes fade-in { from { opacity: 0; transform: translateY(-4px); } }
+  .gate-card h1 { margin-bottom: var(--s3); }
+  .gate-card .btn { width: 100%; margin-top: var(--s2); }
+  .error { margin: var(--s2) 0 0; color: var(--wine); font-weight: 600; }
 
   /* ---------- Dashboard ---------- */
-  .band {
-    background: var(--ink);
-    color: var(--on-ink);
-    padding: calc(28px + env(safe-area-inset-top)) 16px 92px;
-  }
-  .band-inner { max-width: 760px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 20px; }
-  .band h1 {
-    font-size: clamp(48px, 14vw, 88px);
-    line-height: 0.95;
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    margin: 0;
-  }
-  .band p { margin: 10px 0 0; color: var(--on-ink-muted); font-size: 16px; font-weight: 600; }
-  .event-count {
-    display: inline-flex;
+  .container { max-width: 760px; margin: 0 auto; padding: var(--s4) var(--s3) var(--s6); }
+  .page-head {
+    display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 8px;
-    padding: 10px 16px;
-    border-radius: 16px;
-    background: var(--ink-2);
-    color: var(--on-ink-muted);
-    font-size: 14px;
-    font-weight: 700;
-    margin: 0 !important;
+    justify-content: space-between;
+    gap: var(--s2) var(--s3);
+    margin-bottom: var(--s4);
   }
+  .event-count { margin: 0; color: var(--slate); }
   .event-count:empty { display: none; }
-  .event-count strong { color: var(--lime); font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
-  .container { max-width: 792px; margin: -64px auto 0; padding: 0 16px 56px; }
   .card {
-    background: var(--surface, #fff);
-    border-radius: 22px;
-    padding: 20px 16px;
-    margin-bottom: 16px;
-    box-shadow: var(--sh-1);
+    background: var(--paper);
+    border-radius: var(--r-lg);
+    padding: var(--s4) var(--s3);
+    margin-bottom: var(--s3);
+    box-shadow: var(--shadow);
   }
-  .new-card { box-shadow: var(--sh-2); padding-top: 22px; }
-  .list-title { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 34px 4px 16px; }
-  .card h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 16px; }
-  .new-form { display: grid; gap: 14px; }
-  .field { display: flex; flex-direction: column; gap: 8px; }
-  .field span, .field-label { font-size: 14px; font-weight: 700; color: var(--text); }
+  .list-title { margin: var(--s5) 0 var(--s3); }
+  .new-form { display: grid; gap: var(--s3); }
+  .field { display: flex; flex-direction: column; gap: var(--s2); }
+  .field span, .field-label { font-weight: 600; }
   input[type="text"], input[type="password"], input[type="date"] {
     width: 100%;
     border: 0;
     background: var(--field);
-    border-radius: 13px;
-    padding: 12px 14px;
-    font-size: 16px;
-    font-weight: 600;
-    min-height: 50px;
+    border-radius: var(--r-md);
+    padding: var(--s2) var(--s3);
+    min-height: 48px;
     outline: none;
-    box-shadow: inset 0 1px 2px rgba(17, 27, 72, 0.07);
-    transition: box-shadow 0.15s var(--ease), background 0.15s var(--ease);
   }
   input[type="date"] { -webkit-appearance: none; appearance: none; display: flex; align-items: center; }
-  input::placeholder { color: #7D869C; font-weight: 500; opacity: 1; }
-  .container input:focus { background: #fff; box-shadow: 0 0 0 3px var(--cobalt), 0 0 0 7px rgba(42, 59, 240, 0.14); }
+  input::placeholder { color: var(--placeholder); opacity: 1; }
+  input:focus { background: var(--paper); outline: 3px solid var(--spruce); outline-offset: 2px; }
   .btn {
     border: 0;
-    background: var(--cobalt);
-    color: #fff;
-    border-radius: 14px;
-    min-height: 50px;
-    padding: 12px 18px;
+    background: var(--spruce);
+    color: var(--paper);
+    border-radius: var(--r-md);
+    min-height: 48px;
+    padding: 0 var(--s3);
     font: inherit;
-    font-size: 16px;
-    font-weight: 800;
-    box-shadow: 0 2px 4px rgba(42, 59, 240, 0.25), 0 10px 22px -8px rgba(42, 59, 240, 0.55);
-    transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease), background 0.15s var(--ease);
+    font-weight: 600;
   }
-  .btn:hover { background: #2333E0; }
-  .btn:active { transform: translateY(1px) scale(0.98); box-shadow: 0 1px 2px rgba(42, 59, 240, 0.3); background: var(--cobalt-press); }
-  .btn.secondary { background: var(--field); color: var(--text); box-shadow: inset 0 -2px 0 rgba(17, 27, 72, 0.06); }
-  .btn.secondary:hover { background: var(--field-2); }
-  .btn.danger { background: var(--bad-tint); color: var(--bad); box-shadow: none; }
-  .btn.danger:hover { background: #F9D5DD; }
-  .btn.secondary:active, .btn.danger:active { box-shadow: none; }
+  .btn:active { transform: translateY(1px); background: var(--spruce-press); }
+  .btn.secondary, .btn.danger { background: var(--field); color: var(--pine); }
+  .btn.secondary:active, .btn.danger:active { background: var(--field); filter: brightness(0.94); }
 
-  .events { display: flex; flex-direction: column; gap: 16px; }
+  .events { display: flex; flex-direction: column; gap: var(--s3); }
   .events .card { margin-bottom: 0; }
-  .event { display: grid; gap: 16px; transition: box-shadow 0.2s var(--ease); }
-  .event-top { display: flex; gap: 16px; align-items: flex-start; }
+  .event { display: grid; gap: var(--s3); }
+  .event-top { display: flex; gap: var(--s3); align-items: flex-start; }
   .date-tile {
     flex: none;
-    width: 76px;
-    min-height: 84px;
-    border-radius: 18px;
-    background: var(--ink);
-    color: #fff;
+    width: 64px;
+    border-radius: var(--r-md);
+    background: var(--field);
+    color: var(--pine);
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 10px 4px;
-    line-height: 1;
-    box-shadow: 0 8px 18px -10px rgba(11, 16, 32, 0.6);
+    padding: var(--s2) var(--s1);
+    line-height: 1.1;
   }
-  .dt-month { color: var(--lime); font-size: 14px; font-weight: 800; }
-  .dt-day { font-size: 34px; font-weight: 800; letter-spacing: -0.04em; margin: 4px 0 3px; }
-  .dt-year { color: var(--on-ink-muted); font-size: 12px; font-weight: 700; }
-  .tbd .date-tile { background: var(--field); color: var(--muted); box-shadow: none; }
-  .tbd .dt-day { font-size: 22px; letter-spacing: -0.01em; margin: 0; }
-  .tbd .dt-month { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
-  .event-head { min-width: 0; flex: 1; padding-top: 2px; }
-  .event h3 { margin: 0; font-size: 23px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; overflow-wrap: anywhere; }
-  .when {
-    display: inline-flex;
-    align-items: center;
-    min-height: 28px;
-    margin: 8px 0 0;
-    padding: 0 10px;
-    border-radius: 9px;
-    background: var(--field);
-    color: var(--text);
-    font-size: 14px;
-    font-weight: 800;
-  }
+  .dt-month, .dt-year { font-size: var(--fs-caption); }
+  .dt-month { font-weight: 600; }
+  .dt-year { color: var(--slate); }
+  .dt-day { font-family: var(--font-display); font-size: var(--fs-num); font-weight: 700; line-height: 1.1; }
+  .tbd .date-tile { justify-content: center; min-height: 72px; color: var(--slate); }
+  .event-head { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: var(--s1); }
+  .event h3 { margin: 0; font-size: var(--fs-title); line-height: 1.25; font-weight: 700; overflow-wrap: anywhere; }
+  .when { margin: 0; }
   .when:empty { display: none; }
-  .soon .when { background: var(--ink); color: var(--lime); }
-  .meta { margin: 8px 0 0; color: var(--muted); font-size: 14px; font-weight: 600; }
+  .soon .when { color: var(--spruce); font-weight: 700; }
+  .meta { margin: 0; color: var(--slate); font-size: var(--fs-caption); display: flex; flex-wrap: wrap; gap: 0 var(--s3); }
   .event-note {
     margin: 0;
-    color: var(--text);
-    background: var(--field);
-    border-radius: 14px;
-    /* transparent border instead of padding so line-clamp cuts cleanly */
-    border: solid transparent;
-    border-width: 12px 14px;
-    padding: 0;
-    font-size: 15px;
-    font-weight: 500;
+    color: var(--slate);
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  .event-bottom { display: grid; gap: 14px; }
-  .event-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .event-actions .btn { min-width: 0; white-space: nowrap; padding-left: 12px; padding-right: 12px; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
-  .past { background: rgba(255, 255, 255, 0.62); box-shadow: none; }
-  .past .date-tile { background: #C4CBD8; color: var(--ink); box-shadow: none; }
-  .past .dt-month, .past .dt-year { color: #3D4559; }
-  .past h3 { color: #3A4258; }
-  .past .event-note { background: var(--field-2); }
-  .empty { margin: 0; padding: 24px; border-radius: 22px; background: rgba(255, 255, 255, 0.6); color: var(--muted); font-weight: 600; }
+  .event-bottom { display: grid; gap: var(--s3); }
+  .event-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+  .event-actions .btn { min-width: 0; white-space: nowrap; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+  .past h3, .past .when, .past .dt-day, .past .dt-month { color: var(--slate); }
+  .empty { margin: 0; color: var(--slate); }
   .notice {
-    background: var(--bad-tint);
-    color: var(--bad);
-    border-radius: 16px;
-    padding: 16px;
-    margin-bottom: 16px;
-    font-size: 15px;
-    box-shadow: var(--sh-1);
+    background: var(--wine-tint);
+    color: var(--wine);
+    border-radius: var(--r-md);
+    padding: var(--s3);
+    margin-bottom: var(--s3);
   }
-  .notice code { font-family: inherit; font-weight: 800; }
+  .notice code { font-family: inherit; font-weight: 700; }
   #debugLog {
     display: none;
-    background: var(--bad-tint);
-    color: var(--bad);
-    border-radius: 14px;
-    padding: 14px;
-    margin-top: 14px;
+    background: var(--field);
+    color: var(--pine);
+    border-radius: var(--r-md);
+    padding: var(--s3);
+    margin: var(--s3) 0 0;
     font-family: inherit;
-    font-size: 13px;
+    font-size: var(--fs-caption);
     white-space: pre-wrap;
     word-break: break-word;
   }
   .toast {
     position: fixed;
     left: 50%;
-    bottom: calc(20px + env(safe-area-inset-bottom));
+    bottom: calc(var(--s4) + env(safe-area-inset-bottom));
     transform: translate(-50%, 16px);
-    background: var(--ink);
-    color: #fff;
-    padding: 14px 20px;
-    border-radius: 16px;
-    font-size: 15px;
-    font-weight: 700;
+    background: var(--pine);
+    color: var(--paper);
+    padding: var(--s3) var(--s4);
+    border-radius: var(--r-md);
+    font-weight: 600;
     max-width: calc(100% - 32px);
     text-align: center;
     opacity: 0;
     pointer-events: none;
-    box-shadow: var(--sh-2);
     transition: opacity 0.2s var(--ease), transform 0.25s var(--ease);
     z-index: 20;
   }
   .toast.visible { opacity: 1; transform: translate(-50%, 0); }
   @media (min-width: 720px) {
-    .band { padding: 48px 24px 116px; }
-    .container { padding: 0 24px 72px; margin-top: -76px; }
+    .container { padding: var(--s5) var(--s4) var(--s6); }
     .new-form { grid-template-columns: 1.4fr 0.8fr auto; align-items: end; }
-    .card { padding: 26px; }
-    .band-inner { max-width: 744px; }
+    .card { padding: var(--s4); }
     .event-bottom { grid-template-columns: 180px minmax(0, 1fr); align-items: end; }
-    .event-actions { grid-template-columns: 1.25fr 1.1fr 1fr 1fr; }
-    .date-tile { width: 84px; min-height: 92px; }
-    .dt-day { font-size: 38px; }
-    .event h3 { font-size: 26px; }
+    .event-actions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
-    .btn:active { transform: none !important; }
+    *:active { transform: none !important; }
   }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -321,30 +256,25 @@
 <div id="gate" class="gate" hidden>
   <div class="gate-card">
     <h1>Formal photo lists</h1>
-    <p>Enter the passphrase to manage events.</p>
-    <input type="password" id="gatePass" placeholder="Passphrase" autocomplete="current-password" autofocus>
+    <label class="field-label" for="gatePass">Passphrase</label>
+    <input type="password" id="gatePass" autocomplete="current-password" autofocus>
     <button class="btn" id="gateBtn" type="button">Continue</button>
     <p id="gateError" class="error" hidden>That passphrase is incorrect.</p>
   </div>
 </div>
 
 <div id="app" hidden>
-  <header class="band">
-    <div class="band-inner">
-      <div>
-        <h1>Events</h1>
-        <p>Formal photo lists for each wedding.</p>
-      </div>
-      <p class="event-count" id="eventCount"></p>
-    </div>
-  </header>
   <div class="container">
+  <header class="page-head">
+    <h1>Events</h1>
+    <p class="event-count" id="eventCount" hidden></p>
+  </header>
 
   <div id="configWarning" class="notice" hidden>
     <strong>Supabase is not configured.</strong> Paste the project URL and anon key into <code>admin.html</code> and <code>wedding-shot-list.html</code>. See <code>SETUP.md</code>.
   </div>
 
-  <section class="card new-card">
+  <section class="card">
     <h2>New event</h2>
     <div class="new-form">
       <label class="field">
@@ -428,7 +358,7 @@
   }
 
   function fmtDate(iso) {
-    if (!iso) return '—';
+    if (!iso) return 'No date';
     const d = new Date(iso);
     const now = new Date();
     const diff = (now - d) / 1000;
@@ -482,13 +412,14 @@
     const container = document.getElementById('eventsContainer');
     if (!events.length) {
       container.innerHTML = '<p class="empty">No events yet. Add one above.</p>';
+      document.getElementById('eventCount').textContent = '';
       return;
     }
     const sorted = events.slice().sort((a, b) => eventDateKey(a) - eventDateKey(b));
     const todayMs = startOfToday();
     const upcoming = events.filter(ev => { const k = eventDateKey(ev); return isFinite(k) && k >= todayMs; }).length;
-    document.getElementById('eventCount').innerHTML =
-      `<strong>${events.length}</strong> ${events.length === 1 ? 'event' : 'events'}, ${upcoming} upcoming`;
+    document.getElementById('eventCount').textContent =
+      `${events.length} ${events.length === 1 ? 'event' : 'events'}, ${upcoming} upcoming`;
     const list = document.createElement('div');
     list.className = 'events';
     for (const ev of sorted) {
@@ -526,7 +457,12 @@
         </div>
       `;
       article.querySelector('.couple-name').textContent = couple;
-      article.querySelector('.meta').textContent = `${nameCount} ${nameCount === 1 ? 'person' : 'people'} · Updated ${fmtDate(ev.updated_at)}`;
+      const metaEl = article.querySelector('.meta');
+      const people = document.createElement('span');
+      people.textContent = `${nameCount} ${nameCount === 1 ? 'person' : 'people'}`;
+      const updated = document.createElement('span');
+      updated.textContent = `Updated ${fmtDate(ev.updated_at)}`;
+      metaEl.append(people, updated);
       if (note) article.querySelector('.event-note').textContent = note;
       const open = article.querySelector('a.btn');
       open.href = eventUrl(ev.slug);
@@ -546,7 +482,7 @@
   function dateTile(ev, todayMs) {
     const key = eventDateKey(ev);
     if (!isFinite(key)) {
-      return { cls: ' tbd', when: '', html: '<span class="dt-month">Date</span><span class="dt-day">TBD</span>' };
+      return { cls: ' tbd', when: '', html: '<span class="dt-day">TBD</span>' };
     }
     const dt = new Date(key);
     const days = Math.round((key - todayMs) / 86400000);
