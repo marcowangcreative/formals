@@ -3,144 +3,298 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f2f2f7">
+<meta name="theme-color" content="#EEF2F1">
 <title>Formal photos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5A46'/%3E%3Crect x='8' y='9' width='16' height='3' rx='1.5' fill='%23FFFFFF'/%3E%3Crect x='8' y='15' width='16' height='3' rx='1.5' fill='%23FFFFFF'/%3E%3Crect x='8' y='21' width='10' height='3' rx='1.5' fill='%23FFFFFF'/%3E%3C/svg%3E">
 <style>
+  /* ==========================================================================
+     TOKEN PLAN (the only values used in this file)
+     Context: a photographer on a phone, outdoors in daylight, reading a shot
+     list aloud on the wedding day; couples fill in names on their phones
+     beforehand. Daylight-legible light UI, big numerals, big tap targets,
+     scannable rows.
+     Colour (5 neutrals + 3 hues)
+       Mist  #EEF2F1  page ground        Paper #FFFFFF  cards, rows
+       Field #E4EBE9  fills, tiles       Pine  #14201C  text
+       Slate #4A5C56  secondary text     (placeholder #56665F)
+       Stone #7B8B85  switch OFF track (white thumb on it: 3.58:1)
+       Spruce #0F5A46 the only action colour (pressed #0B4636)
+       Wine  #8A1538 / tint #F8E3EA      side A (bride side)
+       Marine #1F5DB0 / tint #E1ECF8     side B (groom side)
+     Type: Text = Atkinson Hyperlegible Next 400/600/700 (everything)
+           Display = Barlow Condensed 600/700 (identifiers only: couple
+           names, shot numbers)
+       Sizes: 14 caption, 16 body/labels/inputs/buttons, 20 titles/names,
+              28 numerals, h1 clamp(36px, 8vw, 48px). Line-height 1.4.
+     Radius: 16 cards, 10 inputs/buttons/rows/tiles, 999 chips/switch/dots
+     Shadow: one rule, top-level cards only. Focus: 3px Spruce, 2px offset.
+     Spacing: 4 / 8 / 16 / 24 / 32 / 48
+     ========================================================================== */
   :root {
-    --bg: #f2f2f7;
-    --surface: #ffffff;
-    --ink: #1d1d1f;
-    --secondary: #6e6e73;
-    --fill: #e5e5ea;
-    --accent: #007aff;
-    --bad: #d70015;
-    --bad-fill: #ffeceb;
+    --mist: #EEF2F1;
+    --paper: #FFFFFF;
+    --field: #E4EBE9;
+    --pine: #14201C;
+    --slate: #4A5C56;
+    --placeholder: #56665F;
+    --stone: #7B8B85;
+    --spruce: #0F5A46;
+    --spruce-press: #0B4636;
+    --wine: #8A1538;
+    --wine-tint: #F8E3EA;
+    --marine: #1F5DB0;
+    --marine-tint: #E1ECF8;
+    --font-text: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-display: "Barlow Condensed", "Arial Narrow", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --fs-caption: 14px;
+    --fs-body: 16px;
+    --fs-title: 20px;
+    --fs-num: 28px;
+    --fs-h1: clamp(36px, 8vw, 48px);
+    --r-lg: 16px;
+    --r-md: 10px;
+    --r-full: 999px;
+    --shadow: 0 1px 2px rgba(20, 32, 28, 0.06), 0 8px 20px -10px rgba(20, 32, 28, 0.18);
+    --s1: 4px;
+    --s2: 8px;
+    --s3: 16px;
+    --s4: 24px;
+    --s5: 32px;
+    --s6: 48px;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --spring: cubic-bezier(0.34, 1.5, 0.64, 1);
+    --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%234A5C56' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   html, body { margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-size: 16px;
+    background: var(--mist);
+    color: var(--pine);
+    font-family: var(--font-text);
+    font-size: var(--fs-body);
     line-height: 1.4;
-    padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
-  button, input, textarea, select { font-family: inherit; color: inherit; }
-  button { cursor: pointer; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  input:focus-visible, textarea:focus-visible, select:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.35);
+  button, input, textarea, select { font-family: inherit; color: inherit; font-size: var(--fs-body); }
+  button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 3px solid var(--spruce); outline-offset: 2px; }
+  a { color: var(--spruce); }
+
+  .wrap {
+    max-width: 1136px;
+    margin: 0 auto;
+    padding: var(--s4) var(--s3) calc(var(--s6) + env(safe-area-inset-bottom));
   }
-  .wrap { max-width: 1080px; margin: 0 auto; }
+
+  /* ---------- Page head (on the ground, no band) ---------- */
+  .page-head { margin-bottom: var(--s4); }
   .top-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 10px;
+    gap: var(--s3);
+    margin-bottom: var(--s3);
   }
   .back {
-    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--s3);
+    border-radius: var(--r-md);
+    background: var(--field);
+    color: var(--pine);
     text-decoration: none;
     font-weight: 600;
-    font-size: 16px;
   }
+  .back:active { transform: translateY(1px); filter: brightness(0.95); }
   .sync {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
-    color: var(--secondary);
-    font-size: 13px;
-    font-weight: 500;
+    gap: var(--s2);
+    color: var(--slate);
+    font-size: var(--fs-caption);
   }
-  .sync .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--secondary);
-    flex: none;
-  }
-  .sync.syncing .dot, .sync.saved .dot { background: var(--accent); }
-  .sync.error { color: var(--bad); }
-  .sync.error .dot { background: var(--bad); }
+  .sync .dot { display: none; width: 8px; height: 8px; border-radius: var(--r-full); background: var(--spruce); flex: none; }
+  .sync.syncing .dot { display: block; animation: pulse 1s ease-in-out infinite; }
+  .sync.error { color: var(--wine); font-weight: 600; }
+  .sync.error .dot { display: block; background: var(--wine); }
+  @keyframes pulse { 50% { opacity: 0.3; } }
   h1 {
-    font-size: 28px;
-    line-height: 1.15;
+    font-family: var(--font-display);
+    font-size: var(--fs-h1);
     font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0;
     margin: 0;
+    overflow-wrap: anywhere;
   }
-  .sub { margin: 6px 0 0; color: var(--secondary); font-size: 15px; }
-  .layout { display: flex; flex-direction: column; gap: 16px; margin-top: 20px; }
+  .head-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s1) var(--s3);
+    margin: var(--s2) 0 0;
+  }
+  .sub { margin: 0; font-weight: 600; }
+  .countdown { color: var(--slate); }
+  .status-line { margin: var(--s3) 0 0; }
+
+  /* ---------- Layout ---------- */
+  .layout { display: flex; flex-direction: column; gap: var(--s4); }
   .shots { order: -1; }
-  .stack { display: flex; flex-direction: column; gap: 12px; }
+  .stack { display: flex; flex-direction: column; gap: var(--s3); }
   .card {
-    background: var(--surface);
-    border-radius: 16px;
-    padding: 16px;
+    background: var(--paper);
+    border-radius: var(--r-lg);
+    padding: var(--s4) var(--s3);
+    box-shadow: var(--shadow);
   }
-  .card h2 { font-size: 20px; font-weight: 700; margin: 0 0 12px; }
-  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-  .field-label { font-size: 13px; font-weight: 600; color: var(--secondary); }
-  input[type="text"], input[type="password"], input[type="date"], textarea, select {
+  .card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s3);
+    margin: 0 0 var(--s3);
+  }
+  .card h2 { font-size: var(--fs-title); line-height: 1.25; font-weight: 700; margin: 0; }
+  .group-status { color: var(--slate); font-size: var(--fs-caption); white-space: nowrap; }
+  .group-status:empty { display: none; }
+  .count { color: var(--slate); white-space: nowrap; }
+  .count strong { color: var(--pine); font-weight: 700; }
+
+  /* ---------- Fields ---------- */
+  .field { display: flex; flex-direction: column; gap: var(--s2); margin-bottom: var(--s3); }
+  .field-label { font-weight: 600; }
+  input[type="text"], input[type="password"], input[type="date"], input:not([type]), textarea, select {
     width: 100%;
     border: 0;
-    background: var(--bg);
-    border-radius: 10px;
-    padding: 12px;
-    font-size: 16px;
+    background: var(--field);
+    border-radius: var(--r-md);
+    padding: var(--s2) var(--s3);
+    min-height: 48px;
     outline: none;
+    transition: background 0.15s var(--ease);
   }
-  textarea { resize: vertical; min-height: 88px; line-height: 1.4; }
-  .hint { margin: 4px 0 8px; color: var(--secondary); font-size: 13px; }
+  input::placeholder, textarea::placeholder { color: var(--placeholder); opacity: 1; }
+  input[type="text"]:focus, input[type="password"]:focus, input[type="date"]:focus, input:not([type]):focus, textarea:focus, select:focus {
+    background: var(--paper);
+    outline: 3px solid var(--spruce);
+    outline-offset: 2px;
+  }
+  textarea { field-sizing: content; resize: vertical; min-height: 96px; line-height: 1.4; }
+  select {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-right: var(--s6);
+    background-image: var(--chev);
+    background-repeat: no-repeat;
+    background-position: right var(--s3) center;
+    background-size: 16px;
+    cursor: pointer;
+  }
+  .hint { margin: 0 0 var(--s3); color: var(--slate); }
+
+  /* name chips */
   .multi {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: var(--s2);
     align-items: center;
-    background: var(--bg);
-    border-radius: 10px;
-    padding: 6px;
-    min-height: 48px;
+    background: var(--field);
+    border-radius: var(--r-md);
+    padding: var(--s2);
+    min-height: 60px;
   }
+  .multi:focus-within { outline: 3px solid var(--spruce); outline-offset: 2px; }
   .multi input[type="text"] {
     flex: 1;
     min-width: 120px;
+    min-height: 44px;
     background: transparent;
-    padding: 8px;
+    padding: 0 var(--s2);
   }
+  .multi input[type="text"]:focus { outline: none; background: transparent; }
   .chip {
+    --chip-bg: var(--paper);
+    --chip-fg: var(--pine);
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    background: var(--surface);
-    border-radius: 8px;
-    padding: 6px 6px 6px 10px;
-    font-size: 15px;
+    height: 44px;
+    max-width: 100%;
+    background: var(--chip-bg);
+    color: var(--chip-fg);
+    border-radius: var(--r-full);
+    padding: 0 var(--s2) 0 0;
+    font-weight: 600;
+    transition: transform 0.15s var(--spring);
+    animation: chip-in 0.2s var(--ease);
   }
-  .chip-name { cursor: pointer; }
-  .chip button, .chip-edit {
+  .chip:active { transform: translateY(1px); filter: brightness(0.94); }
+  [data-multi^="bride"] .chip { --chip-bg: var(--wine-tint); --chip-fg: var(--wine); }
+  [data-multi^="groom"] .chip { --chip-bg: var(--marine-tint); --chip-fg: var(--marine); }
+  .chip .chip-name {
     border: 0;
-    background: var(--bg);
-    width: 22px;
-    height: 22px;
-    border-radius: 6px;
-    font-size: 14px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    height: 44px;
+    padding: 0 var(--s2) 0 var(--s3);
+    border-radius: var(--r-full);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  .chip .chip-name + button {
+    position: relative;
+    flex: none;
+    border: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--r-full);
+    background: var(--paper);
+    color: inherit;
+    font-size: var(--fs-title);
+    font-weight: 600;
     line-height: 1;
     padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
-  .chip-edit { width: 90px; background: transparent; font: inherit; font-size: 15px; }
+  /* 28px visual, 44px hit area */
+  .chip .chip-name + button::after { content: ""; position: absolute; inset: -8px; border-radius: var(--r-full); }
+  .chip .chip-name + button:active { transform: scale(0.9); }
+  .chip-edit {
+    width: 160px !important;
+    flex: none !important;
+    min-height: 44px !important;
+    background: var(--paper) !important;
+    border-radius: var(--r-full) !important;
+    font: inherit;
+    font-weight: 600;
+    outline: 3px solid var(--spruce) !important;
+    outline-offset: 0 !important;
+  }
+  @keyframes chip-in { from { transform: scale(0.85); opacity: 0; } }
+
+  /* switch */
   .switch-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 4px 0 8px;
-    font-size: 15px;
+    gap: var(--s3);
+    min-height: 48px;
+    margin: 0 0 var(--s3);
+    cursor: pointer;
   }
-  .switch { position: relative; width: 51px; height: 31px; flex: none; }
+  .switch { position: relative; width: 52px; height: 32px; flex: none; }
   .switch input {
     opacity: 0;
     position: absolute;
@@ -149,224 +303,406 @@
     height: 100%;
     margin: 0;
     cursor: pointer;
+    z-index: 1;
   }
   .switch .track {
     position: absolute;
     inset: 0;
-    background: var(--fill);
-    border-radius: 31px;
+    background: var(--stone);
+    border-radius: var(--r-full);
+    transition: background 0.2s var(--ease);
   }
   .switch .track::after {
     content: "";
     position: absolute;
-    width: 27px;
-    height: 27px;
-    top: 2px;
-    left: 2px;
-    background: white;
-    border-radius: 50%;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
-    transition: transform 0.2s;
+    width: 24px;
+    height: 24px;
+    top: 4px;
+    left: 4px;
+    background: var(--paper);
+    border-radius: var(--r-full);
+    transition: transform 0.25s var(--spring);
   }
-  .switch input:checked + .track { background: var(--accent); }
+  .switch input:checked + .track { background: var(--spruce); }
   .switch input:checked + .track::after { transform: translateX(20px); }
-  .switch input:focus-visible + .track { box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.35); }
+  .switch input:focus-visible + .track { outline: 3px solid var(--spruce); outline-offset: 2px; }
+
+  /* step-parents */
   .step-row {
-    background: var(--bg);
-    border-radius: 12px;
-    padding: 10px;
-    margin-bottom: 8px;
+    background: var(--field);
+    border-radius: var(--r-md);
+    padding: var(--s3);
+    margin-bottom: var(--s3);
+    display: grid;
+    gap: var(--s2);
   }
-  .step-controls { display: flex; gap: 8px; margin-top: 8px; }
-  .step-controls select { flex: 1; }
+  .step-row input[type="text"], .step-row select { background-color: var(--paper); }
+  .step-controls { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+  .step-row.enter { animation: card-in 0.2s var(--ease); }
+  @keyframes card-in { from { opacity: 0; transform: translateY(8px); } }
+
   .text-btn, .text-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     border: 0;
-    background: transparent;
+    min-height: 44px;
+    padding: 0 var(--s3);
+    border-radius: var(--r-md);
+    background: var(--field);
     font: inherit;
     font-weight: 600;
-    font-size: 16px;
-    padding: 10px 0;
-    text-align: left;
   }
-  .text-btn { color: var(--accent); }
-  .text-danger { color: var(--bad); }
-  .add-note, .edit-note { color: var(--secondary); font-size: 14px; font-weight: 500; padding: 6px 0 0; }
+  .text-btn { color: var(--spruce); }
+  .text-danger { color: var(--pine); justify-self: start; }
+  .text-btn:active, .text-danger:active { transform: translateY(1px); filter: brightness(0.95); }
+
+  /* details / summary */
   summary {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: var(--s3);
     cursor: pointer;
+    min-height: 48px;
     font-weight: 600;
-    padding: 10px 0;
     list-style: none;
   }
   summary::-webkit-details-marker { display: none; }
-  .chev::before { content: "▾"; color: var(--secondary); font-weight: 400; }
-  details[open] > summary .chev::before { content: "▴"; }
-  .title-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .title-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--secondary); font-weight: 600; }
-  .summary {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    align-items: baseline;
-    background: var(--bg);
-    border-radius: 10px;
-    padding: 12px 14px;
-    margin-bottom: 8px;
+  .chev {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--r-md);
+    background: var(--field) var(--chev) center / 16px no-repeat;
+    transition: transform 0.2s var(--ease);
   }
-  .summary strong { font-weight: 700; }
-  #missingNote { color: var(--secondary); font-size: 14px; text-align: right; }
-  #missingNote.warn { color: var(--accent); font-weight: 600; }
-  .groups { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 8px; }
+  details[open] > summary .chev { transform: rotate(180deg); }
+  details[open] > summary ~ * { animation: card-in 0.2s var(--ease); }
+  .title-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); padding: var(--s2) 0 var(--s3); }
+  .title-grid label { display: flex; flex-direction: column; gap: var(--s2); font-weight: 600; }
+
+  /* ---------- Shot list controls ---------- */
+  #missingNote { margin: 0 0 var(--s3); color: var(--slate); }
+  #missingNote:empty { display: none; }
+  #missingNote.warn { color: var(--pine); font-weight: 700; }
+  #addEventNotes { margin-bottom: var(--s3); }
+  #eventNotesWrap { display: flex; flex-direction: column; gap: var(--s2); margin-bottom: var(--s3); animation: card-in 0.2s var(--ease); }
+  .group-panel { margin: 0 0 var(--s2); }
+  .groups { display: flex; flex-wrap: wrap; gap: var(--s2); padding: var(--s2) 0 var(--s3); }
   .group-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
     border: 0;
-    background: var(--fill);
-    color: var(--secondary);
-    border-radius: 8px;
     min-height: 44px;
-    padding: 8px 12px;
+    padding: 0 var(--s3);
+    border-radius: var(--r-full);
+    background: var(--paper);
+    color: var(--slate);
     font: inherit;
-    font-size: 14px;
     font-weight: 600;
   }
-  .group-btn.on { background: var(--accent); color: white; }
-  .sort-bar { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 12px; }
-  .shot-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .group-btn.on { background: var(--field); color: var(--pine); }
+  .group-btn:active { transform: translateY(1px); filter: brightness(0.95); }
+  .gstate { font-size: var(--fs-caption); font-weight: 400; color: var(--slate); }
+  .gstate:empty { display: none; }
+  .sort-bar { display: flex; flex-direction: column; gap: var(--s2); }
+
+  /* ---------- Call rows: directly on the ground ---------- */
+  .shot-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s2); }
   .shot {
+    --tile-bg: var(--field);
+    --tile-fg: var(--pine);
+    position: relative;
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) 44px;
+    /* rows with no items collapse, so one template covers every state:
+       note sits under the names, tools drop below it when a note is shown */
+    grid-template-areas:
+      "tile  label check"
+      "tile  names check"
+      "tile  foot  foot"
+      ".     note  note"
+      "tools tools tools";
+    column-gap: var(--s3);
+    align-items: start;
+    background: var(--paper);
+    border-radius: var(--r-md);
+    padding: var(--s2);
+    transition: opacity 0.2s var(--ease);
+  }
+  .shot.side-bride { --tile-bg: var(--wine-tint); --tile-fg: var(--wine); }
+  .shot.side-groom { --tile-bg: var(--marine-tint); --tile-fg: var(--marine); }
+  /* custom shots: the editable name is a one-line input, so it runs under the checkbox */
+  .shot:has(.custom-edit) {
+    grid-template-areas:
+      "tile  label check"
+      "tile  names names"
+      "tile  foot  foot"
+      ".     note  note"
+      "tools tools tools";
+  }
+  .shot.disabled { opacity: 0.6; }
+  .shot.disabled .names { color: var(--slate); text-decoration: line-through; text-decoration-thickness: 2px; }
+  .shot.sortable-chosen { background: var(--field); }
+  .shot.sortable-ghost { opacity: 0.4; }
+  .shot-body, .kicker { display: contents; }
+  .num {
+    grid-area: tile;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--r-md);
+    background: var(--tile-bg);
+    color: var(--tile-fg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: var(--fs-num);
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .shot.disabled .num { background: var(--field); color: var(--slate); }
+  .shot.disabled .num::after { content: "Off"; font-family: var(--font-text); font-size: var(--fs-caption); font-weight: 600; }
+  .label { grid-area: label; color: var(--slate); font-size: var(--fs-caption); font-weight: 600; padding-top: var(--s1); }
+  .names { grid-area: names; font-size: var(--fs-title); font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+  .shot-note, .shot-note-input { grid-area: note; }
+  .kicker-side {
+    grid-area: foot;
+    justify-self: start;
+    align-self: start;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    align-items: flex-start;
-    background: var(--bg);
-    border-radius: 12px;
-    padding: 12px;
+    align-items: baseline;
+    gap: var(--s3);
+    margin-top: var(--s1);
   }
-  .shot.disabled { opacity: 0.45; }
-  .shot-check { width: 24px; height: 24px; margin: 2px 0 0; flex: none; accent-color: var(--accent); }
-  .shot-body { flex: 1; min-width: 0; }
-  .kicker { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
-  .kicker-side { margin-left: auto; display: flex; align-items: center; gap: 8px; }
-  .num { font-weight: 700; font-size: 15px; min-width: 1.4em; }
-  .label { color: var(--secondary); font-size: 13px; font-weight: 600; }
-  .size { color: var(--secondary); font-size: 13px; }
-  .kicker .add-note, .kicker .edit-note { padding: 0; font-size: 13px; }
-  .names { font-size: 17px; font-weight: 500; line-height: 1.35; margin-top: 2px; overflow-wrap: anywhere; }
-  .missing {
-    background: var(--fill);
-    color: var(--ink);
-    border-radius: 6px;
-    padding: 0 6px;
+  .kicker-side:empty { display: none; }
+  .shot:has(.drag-handle) .kicker-side { align-self: center; margin-top: var(--s2); }
+  .size { color: var(--slate); font-size: var(--fs-caption); }
+  /* flat text button: 14px Spruce, no fill; ::after makes the 44px hit area without growing the row */
+  .shot .add-note, .shot .edit-note {
+    position: relative;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--spruce);
+    font: inherit;
+    font-size: var(--fs-caption);
     font-weight: 600;
+    line-height: 1.4;
+  }
+  .shot .add-note::after, .shot .edit-note::after {
+    content: "";
+    position: absolute;
+    inset: -12px;
+  }
+  .shot .add-note:active, .shot .edit-note:active { color: var(--spruce-press); }
+  /* 36px visual, 44px hit area */
+  .tool::after, .drag-handle::after {
+    content: "";
+    position: absolute;
+    inset: -4px 0;
+  }
+  .missing {
+    background: var(--field);
+    color: var(--slate);
+    border-radius: var(--r-md);
+    padding: 0 var(--s1);
+    font-weight: 600;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
   .shot-note {
-    margin: 8px 0 0;
-    background: var(--surface);
-    border-radius: 8px;
-    padding: 8px 10px;
-    font-size: 14px;
+    margin: var(--s2) 0 0;
+    background: var(--field);
+    border-radius: var(--r-md);
+    padding: var(--s2) var(--s3);
     white-space: pre-wrap;
   }
-  .shot-note-input { margin-top: 8px; background: var(--surface); }
+  .shot-note-input { margin-top: var(--s2); min-height: 80px; animation: card-in 0.2s var(--ease); }
+  .shot .shot-note-input:focus { outline-offset: 0; }
   .custom-edit {
-    width: 100%;
-    border: 0;
-    background: transparent;
-    padding: 0;
-    font-size: 17px;
-    font-weight: 500;
+    width: calc(100% + 8px);
+    min-height: 0 !important;
+    padding: 0 var(--s2) !important;
+    margin-left: -8px;
+    background: transparent !important;
+    font-size: var(--fs-title) !important;
+    font-weight: 700;
+    line-height: 1.3;
   }
-  .shot-tools { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px; }
+  .custom-edit:focus { background: var(--paper) !important; }
+  .shot-check {
+    grid-area: check;
+    align-self: center;
+    z-index: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    border-radius: var(--r-md);
+    cursor: pointer;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='8' fill='%23E4EBE9'/%3E%3Crect x='3' y='3' width='22' height='22' rx='6' fill='%23FFFFFF'/%3E%3C/svg%3E") center / 28px no-repeat;
+    transition: transform 0.15s var(--spring);
+  }
+  .shot-check:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='8' fill='%230F5A46'/%3E%3Cpath d='M8 14.5l4 4 8-9' fill='none' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  .shot:has(.custom-edit) .shot-check { align-self: start; margin: -8px 0 -24px; }
+  .shot-check:active { transform: scale(0.9); }
+  .shot-check.pop { animation: pop 0.25s var(--spring); }
+  @keyframes pop { 0% { transform: scale(0.7); } 100% { transform: scale(1); } }
+  .shot-tools {
+    grid-area: foot;
+    justify-self: end;
+    align-self: end;
+    display: flex;
+    gap: var(--s2);
+    margin-top: var(--s2);
+  }
+  /* tools go below the note when one is shown, and get their own row when a custom shot adds Remove */
+  .shot:has(.shot-note-input) .shot-tools,
+  .shot:has(.shot-note) .shot-tools,
+  .shot:has(.drag-handle):has(.tool[aria-label="Remove shot"]) .shot-tools { grid-area: tools; }
   .tool, .drag-handle {
+    border: 0;
+    border-radius: var(--r-md);
+    background: var(--field);
+    font: inherit;
+    font-weight: 600;
+  }
+  .tool, .drag-handle {
+    position: relative;
     min-width: 44px;
     height: 36px;
-    padding: 0 10px;
-    border: 0;
-    border-radius: 8px;
-    background: var(--surface);
-    font: inherit;
-    font-size: 13px;
-    font-weight: 600;
+    padding: 0 var(--s2);
+    color: var(--pine);
     display: inline-flex;
     align-items: center;
     justify-content: center;
   }
-  .drag-handle { cursor: grab; color: var(--secondary); touch-action: none; user-select: none; font-size: 16px; }
-  .custom-add { display: flex; gap: 8px; margin-top: 14px; }
-  .custom-add input { flex: 1; }
-  .custom-add .btn { flex: none; }
-  .actions { display: flex; gap: 8px; margin-top: 14px; }
+  .tool:active { transform: translateY(1px); filter: brightness(0.94); }
+  .drag-handle { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .drag-handle:active { cursor: grabbing; filter: brightness(0.94); }
+
+  /* ---------- List tools ---------- */
+  .custom-add { display: flex; gap: var(--s2); }
+  .custom-add input { flex: 1; min-width: 0; }
+  .custom-add .btn { flex: none; min-width: 80px; }
+  .actions { display: flex; gap: var(--s2); margin-top: var(--s3); }
   .actions .btn { flex: 1; }
   .btn {
     border: 0;
-    background: var(--accent);
-    color: white;
-    border-radius: 12px;
+    background: var(--spruce);
+    color: var(--paper);
+    border-radius: var(--r-md);
     min-height: 48px;
-    padding: 12px 16px;
+    padding: 0 var(--s3);
     font: inherit;
-    font-size: 16px;
     font-weight: 600;
+    transition: transform 0.1s var(--ease);
   }
-  .btn.secondary { background: var(--fill); color: var(--ink); }
-  .btn:active { opacity: 0.85; }
+  .btn:active { transform: translateY(1px); background: var(--spruce-press); }
+  .btn.secondary { background: var(--field); color: var(--pine); }
+  .btn.secondary:active { background: var(--field); filter: brightness(0.94); }
+  .names-col .card:last-child .actions { margin-top: var(--s4); }
+
   .toast {
     position: fixed;
     left: 50%;
-    bottom: calc(16px + env(safe-area-inset-bottom));
-    transform: translateX(-50%);
-    background: var(--ink);
-    color: white;
-    padding: 12px 16px;
-    border-radius: 12px;
-    font-size: 15px;
+    bottom: calc(var(--s4) + env(safe-area-inset-bottom));
+    transform: translate(-50%, 16px);
+    background: var(--pine);
+    color: var(--paper);
+    padding: var(--s3) var(--s4);
+    border-radius: var(--r-md);
+    font-weight: 600;
     max-width: calc(100% - 32px);
     text-align: center;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.2s;
+    transition: opacity 0.2s var(--ease), transform 0.25s var(--ease);
     z-index: 20;
   }
-  .toast.visible { opacity: 1; }
+  .toast.visible { opacity: 1; transform: translate(-50%, 0); }
+
   @media (min-width: 900px) {
-    body { padding: 28px 28px 48px; }
-    h1 { font-size: 34px; }
-    .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    .wrap { padding: var(--s5) var(--s5) var(--s6); }
+    .page-head { margin-bottom: var(--s5); }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s4); align-items: start; }
+    .stack { gap: var(--s4); }
     .shots { order: 0; }
-    .card { padding: 20px; }
+    .shots.stack { gap: var(--s3); }
+    .card { padding: var(--s4); }
   }
   @media (max-width: 420px) {
     .title-grid { grid-template-columns: 1fr; }
+    .step-controls { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    *:active { transform: none !important; }
   }
   @media print {
-    body { background: white; padding: 0; }
+    body { background: var(--paper); color: var(--pine); font-family: var(--font-text); }
+    .wrap { max-width: none; margin: 0; padding: 0; }
+    h1 { font-family: var(--font-text); font-size: var(--fs-num); line-height: 1.15; color: var(--pine); }
+    .head-meta { margin-top: 6px; }
+    .sub { color: var(--slate); font-size: var(--fs-body); font-weight: 400; }
+    .top-row, .countdown, .status-line, .group-status, .gstate, .list-tools,
     .names-col, .back, .sync, .actions, .sort-bar, .custom-add, .group-panel,
     .text-btn, .add-note, .edit-note, .shot-tools, .shot-check, .toast, #addEventNotes { display: none !important; }
-    .layout { display: block; }
-    .card, .shot, .shot-note { background: white; }
-    .shot { padding: 8px 0; }
+    .page-head { margin-bottom: 0; }
+    .layout { display: block; margin-top: 20px; }
+    .card { background: var(--paper); box-shadow: none; padding: 0; border-radius: 0; }
+    .card h2 { font-size: var(--fs-title); }
+    .card-head { margin-bottom: 8px; justify-content: flex-start; }
+    .count, .count strong, #missingNote { color: var(--pine); }
+    #missingNote { margin-bottom: 8px; }
+    #eventNotesWrap { display: block; }
+    #eventNotes { background: var(--paper) !important; padding: 0; min-height: 0; resize: none; color: var(--pine); outline: none; }
+    .shot-list { gap: 0; }
+    .shot { display: flex; gap: 8px; background: var(--paper); border-radius: 0; padding: 8px 0; break-inside: avoid; }
     .shot.disabled { display: none !important; }
-    .wrap { max-width: none; }
+    .shot-body { display: block; flex: 1; }
+    .kicker { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .num { display: inline; width: auto; height: auto; background: none; font-family: var(--font-text); font-size: var(--fs-body); color: var(--pine) !important; min-width: 1.4em; line-height: 1.4; }
+    .label { color: var(--slate); font-size: var(--fs-caption); padding: 0; }
+    .kicker-side { display: inline-flex; margin: 0 0 0 auto; min-height: 0; }
+    .size { color: var(--slate); }
+    .names { font-size: var(--fs-body); font-weight: 400; margin-top: 2px; color: var(--pine); }
+    .missing { background: var(--field); color: var(--pine); }
+    .shot-note { background: var(--paper); padding: 4px 0 0; margin-top: 4px; color: var(--pine); }
+    .custom-edit { margin: 0; padding: 0 !important; font-size: var(--fs-body) !important; font-weight: 400; }
     a { color: inherit; text-decoration: none; }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
+  <header class="page-head">
     <div class="top-row">
-      <a class="back" href="admin.html">‹ All events</a>
+      <a class="back" href="admin.html">All events</a>
       <div class="sync" id="syncStatus" hidden role="status"><span class="dot"></span><span id="syncText"></span></div>
     </div>
     <h1 id="headerTitle">Formal photos</h1>
-    <p class="sub" id="headerMeta">For the photographer to call out</p>
+    <p class="head-meta">
+      <span class="sub" id="headerMeta" hidden></span>
+      <span class="countdown" id="countdown" hidden></span>
+    </p>
+    <p class="status-line" id="progress" hidden><span id="progressText"></span></p>
   </header>
 
   <div class="layout">
     <div class="names-col stack">
       <section class="card">
-        <h2 data-heading="couple">The couple</h2>
+        <div class="card-head"><h2 data-heading="couple">The couple</h2><span class="group-status" data-status-for="couple"></span></div>
         <div class="field">
           <span class="field-label" data-label="bride">Bride</span>
           <input type="text" data-key="bride" placeholder="First name" autocapitalize="words" autocomplete="off" spellcheck="false">
@@ -391,7 +727,7 @@
       </section>
 
       <section class="card">
-        <h2 data-heading="brideParents">Bride's parents</h2>
+        <div class="card-head"><h2 data-heading="brideParents">Bride's parents</h2><span class="group-status" data-status-for="brideParents"></span></div>
         <div class="field">
           <span class="field-label" data-label="brideMom">Mom</span>
           <input type="text" data-key="brideMom" placeholder="First name" autocapitalize="words" autocomplete="off" spellcheck="false">
@@ -414,7 +750,7 @@
       </section>
 
       <section class="card">
-        <h2 data-heading="groomParents">Groom's parents</h2>
+        <div class="card-head"><h2 data-heading="groomParents">Groom's parents</h2><span class="group-status" data-status-for="groomParents"></span></div>
         <div class="field">
           <span class="field-label" data-label="groomMom">Mom</span>
           <input type="text" data-key="groomMom" placeholder="First name" autocapitalize="words" autocomplete="off" spellcheck="false">
@@ -437,7 +773,7 @@
       </section>
 
       <section class="card">
-        <h2>Siblings</h2>
+        <div class="card-head"><h2>Siblings</h2><span class="group-status" data-status-for="siblings"></span></div>
         <div class="field">
           <span class="field-label" data-label="brideSiblings">Bride's siblings</span>
           <div class="multi" data-multi="brideSiblings"><input type="text" placeholder="Add a name" autocapitalize="words" autocomplete="off" spellcheck="false"></div>
@@ -459,7 +795,7 @@
       </section>
 
       <section class="card">
-        <h2>Grandparents</h2>
+        <div class="card-head"><h2>Grandparents</h2><span class="group-status" data-status-for="grandparents"></span></div>
         <div class="field">
           <span class="field-label" data-label="brideGrandparents">Bride's grandparents</span>
           <div class="multi" data-multi="brideGrandparents"><input type="text" placeholder="Add a name" autocapitalize="words" autocomplete="off" spellcheck="false"></div>
@@ -471,7 +807,7 @@
       </section>
 
       <section class="card">
-        <h2>Extended family</h2>
+        <div class="card-head"><h2>Extended family</h2><span class="group-status" data-status-for="extended"></span></div>
         <p class="hint">Aunts, uncles, and cousins.</p>
         <div class="field">
           <span class="field-label" data-label="brideExtended">Bride's family</span>
@@ -484,7 +820,7 @@
       </section>
 
       <section class="card">
-        <h2>Wedding party</h2>
+        <div class="card-head"><h2>Wedding party</h2><span class="group-status" data-status-for="party,officiant"></span></div>
         <div class="field">
           <span class="field-label" data-label="bridesmaids">Bridesmaids</span>
           <div class="multi" data-multi="bridesmaids"><input type="text" placeholder="Add a name" autocapitalize="words" autocomplete="off" spellcheck="false"></div>
@@ -504,12 +840,9 @@
     </div>
 
     <div class="shots stack">
-      <section class="card">
-        <h2>Shot list</h2>
-        <div class="summary">
-          <span><strong id="shotCount">0</strong> shots</span>
-          <span id="missingNote"></span>
-        </div>
+      <section class="card controls">
+        <div class="card-head"><h2>Shot list</h2><span class="count"><strong id="shotCount">0</strong> shots</span></div>
+        <p id="missingNote"></p>
         <button type="button" class="text-btn" id="addEventNotes">Add notes</button>
         <div id="eventNotesWrap" hidden>
           <label class="field-label" for="eventNotes">Notes</label>
@@ -527,13 +860,15 @@
             <option value="efficient-bride">Efficient (bride side, then groom)</option>
             <option value="largest">Largest groups first</option>
             <option value="smallest">Smallest groups first</option>
-            <option value="custom">Custom — drag or use the arrows</option>
+            <option value="custom">Custom order: drag or use the arrows</option>
           </select>
         </div>
-        <ul class="shot-list" id="shotList"></ul>
+      </section>
+      <ul class="shot-list" id="shotList"></ul>
+      <section class="card list-tools">
         <div class="custom-add">
-          <input type="text" id="customShotInput" placeholder="Add a custom shot" autocapitalize="sentences">
-          <button type="button" class="btn" id="addCustom">Add</button>
+          <input type="text" id="customShotInput" placeholder="Add a custom shot" aria-label="Custom shot" autocapitalize="sentences">
+          <button type="button" class="btn secondary" id="addCustom">Add</button>
         </div>
         <div class="actions">
           <button type="button" class="btn" id="printBtn">Print</button>
@@ -650,7 +985,7 @@
   function personName(key) {
     const val = String(state[key] || '').trim();
     if (val) return esc(val);
-    return `<span class="missing">${esc(rolePlain(key))}</span>`;
+    return `<span class="missing" data-need="${esc(key)}">${esc(rolePlain(key))}</span>`;
   }
 
   function listNames(arr, fallback) {
@@ -684,15 +1019,27 @@
     const titleEl = document.getElementById('headerTitle');
     const metaEl = document.getElementById('headerMeta');
     const dateStr = formatEventDate(state.eventDate);
-    if (coupleNames) {
-      titleEl.textContent = coupleNames;
-      metaEl.textContent = dateStr ? `${dateStr} · Formal photos` : 'Formal photos';
-      document.title = `${coupleNames} · Formal photos`;
-    } else {
-      titleEl.textContent = 'Formal photos';
-      metaEl.textContent = dateStr ? `${dateStr} · For the photographer to call out` : 'For the photographer to call out';
-      document.title = 'Formal photos';
-    }
+    titleEl.textContent = coupleNames || 'Formal photos';
+    metaEl.textContent = dateStr;
+    metaEl.hidden = !dateStr;
+    document.title = coupleNames ? `Formal photos for ${coupleNames}` : 'Formal photos';
+    const cd = document.getElementById('countdown');
+    const cdText = countdownText(state.eventDate);
+    cd.textContent = cdText;
+    cd.hidden = !cdText;
+  }
+
+  function countdownText(iso) {
+    const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return '';
+    const day = new Date(+m[1], +m[2] - 1, +m[3]);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const days = Math.round((day - today) / 86400000);
+    if (isNaN(days) || days < 0) return '';
+    if (days === 0) return 'Wedding day';
+    if (days === 1) return 'Tomorrow';
+    return `${days} days away`;
   }
 
   function groupLabel(id) {
@@ -1375,7 +1722,7 @@
     renderStepLists();
     const inputs = document.querySelectorAll('#' + side + 'StepList .name');
     const last = inputs[inputs.length - 1];
-    if (last) last.focus();
+    if (last) { last.closest('.step-row').classList.add('enter'); last.focus(); }
     renderShots();
   }
 
@@ -1445,7 +1792,7 @@
     shots.forEach(shot => {
       const disabled = !!state.disabled[shot.id];
       const li = document.createElement('li');
-      li.className = 'shot' + (disabled ? ' disabled' : '');
+      li.className = 'shot' + (disabled ? ' disabled' : '') + ' side-' + (shot.side || 'both');
       li.dataset.shotId = shot.id;
 
       const check = document.createElement('input');
@@ -1458,6 +1805,8 @@
         else state.disabled[shot.id] = true;
         saveState();
         renderShots();
+        const fresh = document.getElementById('shotList').querySelector(`[data-shot-id="${CSS.escape(shot.id)}"] .shot-check`);
+        if (fresh) fresh.classList.add('pop');
       });
 
       const body = document.createElement('div');
@@ -1510,7 +1859,7 @@
         const noteBtn = document.createElement('button');
         noteBtn.type = 'button';
         noteBtn.className = 'text-btn ' + (noteText.trim() ? 'edit-note' : 'add-note');
-        noteBtn.textContent = noteText.trim() ? 'Edit note' : 'Note';
+        noteBtn.textContent = noteText.trim() ? 'Edit' : 'Add note';
         noteBtn.setAttribute('aria-label', noteText.trim() ? `Edit note for ${shot.label}` : `Add a note to ${shot.label}`);
         noteBtn.addEventListener('click', () => {
           openNoteIds.add(shot.id);
@@ -1576,15 +1925,69 @@
     const missing = ul.querySelectorAll('.shot:not(.disabled) .missing').length;
     const note = document.getElementById('missingNote');
     if (missing) {
-      note.textContent = 'Names still needed';
+      note.textContent = '';
       note.className = 'warn';
     } else {
-      note.textContent = active ? 'All names filled in' : 'Turn a group on to see shots';
+      note.textContent = active ? '' : 'Turn a group on to see shots';
       note.className = '';
     }
     const sortSelect = document.getElementById('sortMode');
     if (sortSelect.value !== (state.sortMode || 'default')) sortSelect.value = state.sortMode || 'default';
     applyDragSort();
+    updateProgress(shots);
+  }
+
+  // Visual-only: group completion, using the same rule as the "Names still needed" note
+  // (a shot is complete when it has no .missing placeholder). Disabled shots don't count.
+  // "needs" collects each distinct empty field behind those placeholders.
+  const NEED_RE = /class="missing"(?: data-need="([^"]*)")?>([^<]*)</g;
+  function groupStats(shots) {
+    const stats = {};
+    GROUP_IDS.forEach(id => { stats[id] = { total: 0, needs: new Set(), off: !!state.groupsOff[id] }; });
+    shots.forEach(s => {
+      const g = stats[s.group];
+      if (!g || state.disabled[s.id]) return;
+      g.total++;
+      for (const m of String(s.text).matchAll(NEED_RE)) g.needs.add(m[1] || 'list:' + m[2]);
+    });
+    return stats;
+  }
+
+  function namesNeeded(n) {
+    return `${n} ${n === 1 ? 'name' : 'names'} needed`;
+  }
+
+  function updateProgress(shots) {
+    const stats = groupStats(shots);
+    // section cards: say something only when names are missing
+    document.querySelectorAll('[data-status-for]').forEach(el => {
+      const needs = new Set();
+      el.dataset.statusFor.split(',').forEach(id => {
+        if (!stats[id].off) stats[id].needs.forEach(k => needs.add(k));
+      });
+      el.textContent = needs.size ? namesNeeded(needs.size) : '';
+    });
+    // group chips: a note only for the exceptions (partial or off)
+    document.querySelectorAll('#groupToggles .group-btn').forEach(btn => {
+      const g = stats[btn.dataset.group];
+      if (!g) return;
+      let tag = btn.querySelector('.gstate');
+      if (!tag) {
+        tag = document.createElement('span');
+        tag.className = 'gstate';
+        btn.append(tag);
+      }
+      tag.textContent = g.off ? 'Off' : (g.needs.size ? namesNeeded(g.needs.size) : '');
+    });
+    // one plain status sentence in the page head
+    const counted = GROUP_IDS.filter(id => !stats[id].off && stats[id].total);
+    const open = counted.filter(id => stats[id].needs.size).length;
+    const line = document.getElementById('progress');
+    line.hidden = !counted.length;
+    if (!counted.length) return;
+    document.getElementById('progressText').textContent = open
+      ? `${open} ${open === 1 ? 'group still needs' : 'groups still need'} names`
+      : `All ${counted.length} groups have their names`;
   }
 
   function renderAll() {
