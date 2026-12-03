@@ -21,11 +21,12 @@
        Ink    #171B21  text
        Slate  #3C4654  secondary text, placeholders
        Navy   #17315C  the only accent: primary buttons, focus
-     Type: Source Serif 4 only. Roman. No small caps, no tracking.
+     Type: Source Serif 4 only. Roman. Weights 400 / 600 / 700.
        14 meta, 15 body, 17 section titles, 22 event titles,
        20 date numerals, page title clamp(26px, 2.2vw, 28px).
-     Spacing: 4 / 6 / 8 / 12 / 16 / 24
-     Radius: 4 cards, 3 controls. Focus: 3px Navy, 2px offset.
+       Large sizes use a little negative tracking. No caps labels.
+     Spacing: 4 / 6 / 8 / 12 / 16 / 24. Wider between groups than within.
+     Radius: 12 cards, 10 controls. Focus: 3px Navy, 2px offset. 180ms.
      ========================================================================== */
   :root {
     --paper: #FFFFFF;
@@ -41,9 +42,11 @@
     --fs-event: 22px;
     --fs-num: 20px;
     --fs-h1: clamp(26px, 2.2vw, 28px);
-    --r-lg: 4px;
-    --r-md: 3px;
-    --shadow: 0 1px 1px rgba(23, 27, 33, 0.04), 0 4px 12px -8px rgba(23, 27, 33, 0.14);
+    --r-lg: 12px;
+    --r-md: 10px;
+    --shadow: 0 1px 2px rgba(23, 27, 33, 0.06), 0 4px 12px rgba(23, 27, 33, 0.05);
+    --shadow-hover: 0 2px 4px rgba(23, 27, 33, 0.07), 0 10px 24px -8px rgba(23, 27, 33, 0.14);
+    --t: 180ms;
     --s1: 4px;
     --s2: 6px;
     --s3: 8px;
@@ -88,13 +91,24 @@
   h1, h2, h3 {
     font-style: normal;
     font-weight: 600;
-    letter-spacing: 0;
+    letter-spacing: -0.012em;
     text-transform: none;
   }
   h1 {
     font-size: var(--fs-h1);
+    font-weight: 700;
+    letter-spacing: -0.022em;
     line-height: 1.15;
     margin: 0;
+  }
+  .wordmark {
+    margin: 0 0 var(--s3);
+    width: 100%;
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink);
   }
   h2 { font-size: var(--fs-title); font-weight: 600; line-height: 1.25; margin: 0 0 var(--s3); }
 
@@ -116,7 +130,9 @@
     flex-direction: column;
     gap: var(--s2);
   }
-  .gate-card h1 { margin-bottom: var(--s3); }
+  .gate-card { width: min(100%, 380px); padding: var(--s6) var(--s5); gap: var(--s3); }
+  .gate-card .wordmark { margin-bottom: var(--s1); }
+  .gate-card h1 { margin-bottom: var(--s2); }
   .gate-card .btn { width: 100%; margin-top: var(--s2); }
   .error {
     margin: var(--s2) 0 0;
@@ -129,12 +145,28 @@
 
   .container { max-width: 760px; margin: 0 auto; padding: var(--s4) var(--s4) var(--s6); }
   .page-head {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
     gap: var(--s2) var(--s3);
-    margin-bottom: var(--s4);
+    margin: calc(var(--s4) * -1) calc(var(--s4) * -1) var(--s5);
+    padding: var(--s4);
+    background: var(--ground);
+    transition: box-shadow var(--t) var(--ease);
+  }
+  .page-head.is-raised {
+    box-shadow: 0 1px 2px rgba(23, 27, 33, 0.06), 0 8px 16px -12px rgba(23, 27, 33, 0.2);
+  }
+  .title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s3);
+    width: 100%;
   }
   .event-count { margin: 0; color: var(--slate); font-size: var(--fs-caption); font-variant-numeric: lining-nums tabular-nums; }
   .event-count:empty { display: none; }
@@ -144,6 +176,7 @@
     padding: var(--s4);
     margin-bottom: var(--s3);
     box-shadow: var(--shadow);
+    transition: box-shadow var(--t) var(--ease), transform var(--t) var(--ease);
   }
   .list-title { margin: var(--s5) 0 var(--s3); }
   .new-form { display: grid; gap: var(--s3); }
@@ -173,7 +206,13 @@
     font-weight: 600;
     line-height: 1.2;
   }
-  .btn:active { transform: translateY(1px); }
+  .btn { transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease), filter var(--t) var(--ease); }
+  .btn:active { transform: scale(0.98); }
+  @media (hover: hover) {
+    .card:hover, .btn:hover, .gate-card:hover { box-shadow: var(--shadow-hover); }
+    .btn:hover { filter: brightness(1.08); }
+    .btn.secondary:hover, .btn.danger:hover { filter: brightness(0.97); }
+  }
   .btn.secondary, .btn.danger { background: var(--field); color: var(--ink); }
   .btn.secondary:active, .btn.danger:active { background: var(--field); }
 
@@ -197,11 +236,11 @@
   .dt-month, .dt-year { font-size: var(--fs-caption); }
   .dt-month { font-weight: 600; }
   .dt-year { color: var(--slate); }
-  .dt-day { font-size: var(--fs-num); font-weight: 600; line-height: 1.1; }
+  .dt-day { font-size: var(--fs-num); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
   .tbd .date-tile { justify-content: center; min-height: 52px; color: var(--slate); }
   .tbd .dt-day { font-size: var(--fs-title); }
   .event-head { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: var(--s1); }
-  .event h3 { margin: 0; font-size: var(--fs-event); line-height: 1.2; font-weight: 600; overflow-wrap: anywhere; }
+  .event h3 { margin: 0; font-size: var(--fs-event); line-height: 1.2; font-weight: 600; letter-spacing: -0.015em; overflow-wrap: anywhere; }
   .when { margin: 0; font-size: var(--fs-caption); }
   .when:empty { display: none; }
   .soon .when { color: var(--ink); font-weight: 600; }
@@ -227,7 +266,26 @@
     justify-content: center;
   }
   .past h3, .past .when, .past .dt-day, .past .dt-month { color: var(--slate); }
-  .empty { margin: 0; color: var(--slate); }
+  .empty {
+    margin: 0;
+    padding: var(--s6) var(--s5);
+    background: var(--paper);
+    color: var(--slate);
+    text-align: center;
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow);
+  }
+  .skeletons { display: flex; flex-direction: column; gap: var(--s4); }
+  .skeleton {
+    height: 92px;
+    border-radius: var(--r-lg);
+    background: var(--field);
+    animation: pulse 1.1s ease-in-out infinite;
+  }
+  .skeleton.short { width: 72%; height: 72px; }
+  .skeleton:nth-child(2) { animation-delay: 0.1s; }
+  .skeleton:nth-child(3) { animation-delay: 0.2s; }
+  @keyframes pulse { 50% { opacity: 0.55; } }
   .notice {
     background: var(--field);
     color: var(--ink);
@@ -268,6 +326,7 @@
   .toast.visible { opacity: 1; transform: translate(-50%, 0); }
   @media (min-width: 720px) {
     .container { padding: var(--s5) var(--s6) var(--s6); }
+    .page-head { margin-left: calc(var(--s6) * -1); margin-right: calc(var(--s6) * -1); padding-left: var(--s6); padding-right: var(--s6); }
     .new-form { grid-template-columns: 1.4fr 0.8fr auto; align-items: end; }
     .card { padding: var(--s5); }
     .event-bottom { grid-template-columns: 180px minmax(0, 1fr); align-items: end; }
@@ -284,19 +343,23 @@
 
 <div id="gate" class="gate" hidden>
   <div class="gate-card">
+    <p class="wordmark">Marco Wang Photography Formals</p>
     <h1>Formal photo lists</h1>
     <label class="field-label" for="gatePass">Passphrase</label>
     <input type="password" id="gatePass" autocomplete="current-password" autofocus>
     <button class="btn" id="gateBtn" type="button">Continue</button>
-    <p id="gateError" class="error" hidden>That passphrase is incorrect.</p>
+    <p id="gateError" class="error" hidden role="alert">That passphrase is incorrect.</p>
   </div>
 </div>
 
 <div id="app" hidden>
   <div class="container">
   <header class="page-head">
-    <h1>Events</h1>
-    <p class="event-count" id="eventCount" hidden></p>
+    <p class="wordmark">Marco Wang Photography Formals</p>
+    <div class="title-row">
+      <h1>Events</h1>
+      <p class="event-count" id="eventCount"></p>
+    </div>
   </header>
 
   <div id="configWarning" class="notice" hidden>
@@ -321,7 +384,7 @@
 
   <h2 class="list-title">All events</h2>
   <div id="eventsContainer">
-    <p class="empty">Loading…</p>
+    <div class="skeletons" aria-hidden="true"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton short"></div></div>
   </div>
   </div>
 </div>
@@ -415,7 +478,7 @@
 
   async function refreshEvents() {
     const container = document.getElementById('eventsContainer');
-    container.innerHTML = '<p class="empty">Loading…</p>';
+    container.innerHTML = '<div class="skeletons" aria-hidden="true"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton short"></div></div>';
     try {
       const { data, error } = await db
         .from('events')
@@ -657,6 +720,14 @@
     const slug = e.target.closest('[data-slug]').dataset.slug;
     updateEventDate(slug, e.target.value);
   });
+
+  (function () {
+    const head = document.querySelector('#app .page-head');
+    if (!head) return;
+    const onScroll = () => head.classList.toggle('is-raised', window.scrollY > 2);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  })();
 </script>
 </body>
 </html>
