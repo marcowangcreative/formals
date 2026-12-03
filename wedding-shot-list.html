@@ -23,10 +23,10 @@
        Navy   #17315C  the only accent: primary buttons, focus, checked,
                        switch on
      Type: Source Serif 4 only. Roman. No small caps, no tracking.
-       16 caption, 18 body/inputs/buttons, 20 section titles,
-       24 shot names, 32 numerals, h1 clamp(36px, 4vw, 44px).
-     Spacing: 4 / 8 / 16 / 24 / 32 / 48
-     Radius: 6 cards, 4 controls. Focus: 3px Navy, 2px offset.
+       14 meta, 15 body, 17 section titles, 18 shot names,
+       20 numerals, page title clamp(26px, 2.2vw, 28px).
+     Spacing: 4 / 6 / 8 / 12 / 16 / 24
+     Radius: 4 cards, 3 controls. Focus: 3px Navy, 2px offset.
      ========================================================================== */
   :root {
     --paper: #FFFFFF;
@@ -36,21 +36,21 @@
     --slate: #3C4654;
     --navy: #17315C;
     --font: "Source Serif 4", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
-    --fs-caption: 16px;
-    --fs-body: 18px;
-    --fs-title: 20px;
-    --fs-name: 24px;
-    --fs-num: 32px;
-    --fs-h1: clamp(36px, 4vw, 44px);
-    --r-lg: 6px;
-    --r-md: 4px;
-    --shadow: 0 1px 2px rgba(23, 27, 33, 0.05), 0 12px 28px -18px rgba(23, 27, 33, 0.35);
+    --fs-caption: 14px;
+    --fs-body: 15px;
+    --fs-title: 17px;
+    --fs-name: 18px;
+    --fs-num: 20px;
+    --fs-h1: clamp(26px, 2.2vw, 28px);
+    --r-lg: 4px;
+    --r-md: 3px;
+    --shadow: 0 1px 1px rgba(23, 27, 33, 0.04), 0 4px 12px -8px rgba(23, 27, 33, 0.14);
     --s1: 4px;
-    --s2: 8px;
-    --s3: 16px;
-    --s4: 24px;
-    --s5: 32px;
-    --s6: 48px;
+    --s2: 6px;
+    --s3: 8px;
+    --s4: 12px;
+    --s5: 16px;
+    --s6: 24px;
     --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23171B21' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     --check-off: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Crect x='1.5' y='1.5' width='25' height='25' rx='2' fill='%23E1E5EB' stroke='%23171B21' stroke-width='2'/%3E%3C/svg%3E");
@@ -70,7 +70,7 @@
     font-style: normal;
     font-synthesis: none;
     letter-spacing: 0;
-    line-height: 1.45;
+    line-height: 1.35;
     font-variant-numeric: oldstyle-nums proportional-nums;
     font-variant-caps: normal;
     text-transform: none;
@@ -95,7 +95,7 @@
   .wrap {
     max-width: 1136px;
     margin: 0 auto;
-    padding: var(--s4) var(--s3) calc(var(--s6) + env(safe-area-inset-bottom));
+    padding: var(--s4) var(--s4) calc(var(--s6) + env(safe-area-inset-bottom));
   }
 
   .page-head { margin-bottom: var(--s4); }
@@ -109,12 +109,13 @@
   .back {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
-    padding: 0 var(--s3);
+    min-height: 34px;
+    padding: 0 var(--s4);
     border-radius: var(--r-md);
     background: var(--field);
     color: var(--ink);
     text-decoration: none;
+    font-size: var(--fs-caption);
     font-weight: 600;
   }
   .back:active { transform: translateY(1px); }
@@ -148,7 +149,7 @@
     gap: var(--s1) var(--s3);
     margin: var(--s2) 0 0;
     color: var(--ink);
-    font-size: var(--fs-body);
+    font-size: var(--fs-caption);
     font-weight: 400;
     font-style: normal;
   }
@@ -161,7 +162,7 @@
   .card {
     background: var(--paper);
     border-radius: var(--r-lg);
-    padding: var(--s4) var(--s3);
+    padding: var(--s4);
     box-shadow: var(--shadow);
   }
   .card-head {
@@ -185,7 +186,7 @@
     background-color: var(--field);
     border-radius: var(--r-md);
     padding: var(--s2) var(--s3);
-    min-height: 48px;
+    min-height: 36px;
     outline: none;
     transition: background-color 0.15s var(--ease);
   }
@@ -195,7 +196,7 @@
     outline: 3px solid var(--navy);
     outline-offset: 2px;
   }
-  textarea { field-sizing: content; resize: vertical; min-height: 96px; line-height: 1.45; }
+  textarea { field-sizing: content; resize: vertical; min-height: 64px; line-height: 1.35; }
   select {
     -webkit-appearance: none;
     appearance: none;
@@ -218,14 +219,14 @@
     align-items: center;
     background: var(--field);
     border-radius: var(--r-md);
-    padding: var(--s2);
-    min-height: 60px;
+    padding: var(--s1);
+    min-height: 36px;
   }
   .multi:focus-within { outline: 3px solid var(--navy); outline-offset: 2px; }
   .multi input[type="text"] {
     flex: 1;
-    min-width: 120px;
-    min-height: 44px;
+    min-width: 96px;
+    min-height: 32px;
     background: transparent;
     padding: 0 var(--s2);
   }
@@ -234,7 +235,7 @@
   .chip {
     display: inline-flex;
     align-items: center;
-    height: 44px;
+    height: 30px;
     max-width: 100%;
     background: var(--paper);
     color: var(--ink);
@@ -249,7 +250,7 @@
     color: inherit;
     font: inherit;
     font-weight: 600;
-    height: 44px;
+    height: 30px;
     padding: 0 var(--s2) 0 var(--s3);
     border-radius: var(--r-md);
     overflow: hidden;
@@ -262,12 +263,12 @@
     position: relative;
     flex: none;
     border: 0;
-    width: 28px;
-    height: 28px;
+    width: 20px;
+    height: 20px;
     border-radius: var(--r-md);
     background: var(--field);
     color: var(--ink);
-    font-size: var(--fs-title);
+    font-size: var(--fs-body);
     font-weight: 600;
     line-height: 1;
     padding: 0;
@@ -275,12 +276,12 @@
     align-items: center;
     justify-content: center;
   }
-  .chip .chip-name + button::after { content: ""; position: absolute; inset: -8px; }
+  .chip .chip-name + button::after { content: ""; position: absolute; inset: -10px; }
   .chip .chip-name + button:active { transform: scale(0.92); }
   .chip-edit {
     width: 160px !important;
     flex: none !important;
-    min-height: 44px !important;
+    min-height: 32px !important;
     background: var(--paper) !important;
     border-radius: var(--r-md) !important;
     font: inherit;
@@ -295,11 +296,11 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--s3);
-    min-height: 48px;
+    min-height: 36px;
     margin: 0 0 var(--s3);
     cursor: pointer;
   }
-  .switch { position: relative; width: 64px; height: 36px; flex: none; }
+  .switch { position: relative; width: 44px; height: 24px; flex: none; }
   .switch input {
     opacity: 0;
     position: absolute;
@@ -322,16 +323,16 @@
   .switch .track::after {
     content: "";
     position: absolute;
-    width: 24px;
-    height: 24px;
-    top: 6px;
-    left: 6px;
+    width: 16px;
+    height: 16px;
+    top: 4px;
+    left: 4px;
     background: var(--ink);
     border-radius: 2px;
     transition: transform 0.2s var(--ease), background 0.2s var(--ease);
   }
   .switch input:checked + .track { background: var(--navy); box-shadow: inset 0 0 0 2px var(--navy); }
-  .switch input:checked + .track::after { transform: translateX(28px); background: var(--paper); }
+  .switch input:checked + .track::after { transform: translateX(20px); background: var(--paper); }
   .switch input:focus-visible + .track { outline: 3px solid var(--navy); outline-offset: 2px; }
 
   .step-row {
@@ -352,11 +353,12 @@
     align-items: center;
     justify-content: center;
     border: 0;
-    min-height: 44px;
-    padding: 0 var(--s3);
+    min-height: 34px;
+    padding: 0 var(--s4);
     border-radius: var(--r-md);
     background: var(--field);
     font: inherit;
+    font-size: var(--fs-caption);
     font-weight: 600;
     color: var(--ink);
   }
@@ -368,17 +370,17 @@
     align-items: center;
     gap: var(--s3);
     cursor: pointer;
-    min-height: 48px;
+    min-height: 36px;
     font-weight: 600;
     list-style: none;
   }
   summary::-webkit-details-marker { display: none; }
   .chev {
     flex: none;
-    width: 44px;
-    height: 44px;
+    width: 28px;
+    height: 28px;
     border-radius: var(--r-md);
-    background: var(--field) var(--chev) center / 16px no-repeat;
+    background: var(--field) var(--chev) center / 14px no-repeat;
     transition: transform 0.2s var(--ease);
   }
   details[open] > summary .chev { transform: rotate(180deg); }
@@ -398,22 +400,23 @@
     align-items: center;
     gap: var(--s2);
     border: 0;
-    min-height: 44px;
-    padding: var(--s2) var(--s3);
+    min-height: 34px;
+    padding: var(--s1) var(--s3);
     border-radius: var(--r-md);
     background: var(--field);
     color: var(--ink);
     font: inherit;
+    font-size: var(--fs-caption);
     font-weight: 600;
     text-align: left;
   }
   .group-btn.on { background: var(--ink); color: var(--paper); }
   .group-btn.on::before {
     content: "";
-    width: 18px;
-    height: 18px;
+    width: 14px;
+    height: 14px;
     flex: none;
-    background: var(--mark) center / 18px no-repeat;
+    background: var(--mark) center / 14px no-repeat;
   }
   .group-btn:active { transform: translateY(1px); }
   .gstate { font-size: var(--fs-caption); font-weight: 400; color: var(--slate); }
@@ -421,33 +424,32 @@
   .gstate:empty { display: none; }
   .sort-bar { display: flex; flex-direction: column; gap: var(--s2); }
 
-  .shot-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s2); }
+  .shot-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s1); }
   .shot {
     --tile-bg: var(--field);
     --tile-fg: var(--ink);
     position: relative;
     display: grid;
-    grid-template-columns: 56px minmax(0, 1fr) 44px;
+    grid-template-columns: 28px minmax(0, 1fr) auto 40px;
     grid-template-areas:
-      "tile  label check"
-      "tile  names check"
-      "tile  foot  foot"
-      ".     note  note"
-      "tools tools tools";
+      "tile  label side  check"
+      "tile  names names check"
+      ".     note  note  note"
+      "tools tools tools tools";
     column-gap: var(--s3);
-    align-items: start;
+    row-gap: 0;
+    align-items: center;
     background: var(--paper);
     border-radius: var(--r-md);
-    padding: var(--s2);
+    padding: var(--s1) var(--s2);
     transition: background 0.2s var(--ease);
   }
   .shot:has(.custom-edit) {
     grid-template-areas:
-      "tile  label check"
-      "tile  names names"
-      "tile  foot  foot"
-      ".     note  note"
-      "tools tools tools";
+      "tile  label side  check"
+      "tile  names names names"
+      ".     note  note  note"
+      "tools tools tools tools";
   }
   .shot.disabled { background: var(--field); }
   .shot.disabled .names {
@@ -460,8 +462,8 @@
   .shot-body, .kicker { display: contents; }
   .num {
     grid-area: tile;
-    width: 56px;
-    height: 56px;
+    width: 28px;
+    height: 28px;
     border-radius: var(--r-md);
     background: var(--tile-bg);
     color: var(--tile-fg);
@@ -480,27 +482,27 @@
     font-weight: 600;
     line-height: 1.1;
   }
-  .label { grid-area: label; color: var(--slate); font-size: var(--fs-caption); font-weight: 600; padding-top: var(--s1); }
+  .label { grid-area: label; color: var(--slate); font-size: var(--fs-caption); font-weight: 600; line-height: 1.25; padding-top: 0; }
   .names {
     grid-area: names;
     font-size: var(--fs-name);
     font-weight: 600;
-    line-height: 1.3;
+    line-height: 1.25;
     overflow-wrap: anywhere;
   }
   .shot-note, .shot-note-input { grid-area: note; }
   .kicker-side {
-    grid-area: foot;
-    justify-self: start;
-    align-self: start;
+    grid-area: side;
+    justify-self: end;
+    align-self: center;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: var(--s3);
-    margin-top: var(--s1);
+    gap: var(--s2);
+    margin: 0 0 0 var(--s2);
   }
   .kicker-side:empty { display: none; }
-  .shot:has(.drag-handle) .kicker-side { align-self: center; margin-top: var(--s2); }
+  .shot:has(.drag-handle) .kicker-side { align-self: center; margin-top: 0; }
   .size { color: var(--slate); font-size: var(--fs-caption); font-variant-numeric: lining-nums tabular-nums; }
   .shot .add-note, .shot .edit-note {
     position: relative;
@@ -518,7 +520,7 @@
   .shot .add-note::after, .shot .edit-note::after {
     content: "";
     position: absolute;
-    inset: -14px -8px;
+    inset: -10px -4px;
   }
   .shot .add-note:active, .shot .edit-note:active { color: var(--ink); }
   .tool::after, .drag-handle::after {
@@ -546,8 +548,8 @@
   .shot .shot-note-input:focus { outline-offset: 0; }
   .custom-edit {
     width: calc(100% + 8px);
-    min-height: 44px !important;
-    padding: 0 var(--s2) !important;
+    min-height: 28px !important;
+    padding: 0 !important;
     margin-left: -8px;
     background: transparent !important;
     font-size: var(--fs-name) !important;
@@ -561,13 +563,15 @@
     z-index: 1;
     -webkit-appearance: none;
     appearance: none;
-    width: 44px;
-    height: 44px;
+    width: 20px;
+    height: 20px;
     margin: 0;
+    padding: 10px;
+    box-sizing: content-box;
     border: 0;
     border-radius: var(--r-md);
     cursor: pointer;
-    background: var(--check-off) center / 28px no-repeat;
+    background: var(--check-off) center / 20px no-repeat;
   }
   .shot-check:checked { background-image: var(--check-on); }
   .shot:has(.custom-edit) .shot-check { align-self: start; margin: 0; }
@@ -575,12 +579,12 @@
   .shot-check.pop { animation: pop 0.2s var(--ease); }
   @keyframes pop { from { opacity: 0.4; } }
   .shot-tools {
-    grid-area: foot;
+    grid-area: tools;
     justify-self: end;
     align-self: end;
     display: flex;
     gap: var(--s2);
-    margin-top: var(--s2);
+    margin-top: var(--s1);
   }
   .shot:has(.shot-note-input) .shot-tools,
   .shot:has(.shot-note) .shot-tools,
@@ -592,9 +596,10 @@
     background: var(--field);
     font: inherit;
     font-weight: 600;
-    min-width: 44px;
-    min-height: 44px;
-    height: 44px;
+    font-size: var(--fs-caption);
+    min-width: 34px;
+    min-height: 34px;
+    height: 34px;
     padding: 0 var(--s2);
     color: var(--ink);
     display: inline-flex;
@@ -617,9 +622,10 @@
     background: var(--navy);
     color: var(--paper);
     border-radius: var(--r-md);
-    min-height: 48px;
-    padding: var(--s2) var(--s3);
+    min-height: 36px;
+    padding: var(--s1) var(--s4);
     font: inherit;
+    font-size: var(--fs-caption);
     font-weight: 600;
     line-height: 1.25;
   }
@@ -654,7 +660,7 @@
     .stack { gap: var(--s4); }
     .shots { order: 0; }
     .shots.stack { gap: var(--s3); }
-    .card { padding: var(--s4); }
+    .card { padding: var(--s5); }
   }
   @media (max-width: 420px) {
     .title-grid { grid-template-columns: 1fr; }
