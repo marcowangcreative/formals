@@ -199,7 +199,10 @@
   select {
     -webkit-appearance: none;
     appearance: none;
-    padding-right: var(--s6);
+    /* 16px so the longest order label fits on a 390px phone */
+    font-size: var(--fs-caption);
+    padding-left: var(--s2);
+    padding-right: 40px;
     background-image: var(--chev);
     background-repeat: no-repeat;
     background-position: right var(--s3) center;
