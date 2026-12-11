@@ -2,964 +2,1008 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F3F6F4">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#EEF2F1">
 <title>Formal photos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;600&display=swap">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23142E28'/%3E%3Crect x='8' y='9' width='16' height='2.5' rx='1' fill='%23F3F6F4'/%3E%3Crect x='8' y='15' width='16' height='2.5' rx='1' fill='%23F3F6F4'/%3E%3Crect x='8' y='21' width='10' height='2.5' rx='1' fill='%23F3F6F4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5A46'/%3E%3Crect x='8' y='9' width='16' height='3' rx='1.5' fill='%23FFFFFF'/%3E%3Crect x='8' y='15' width='16' height='3' rx='1.5' fill='%23FFFFFF'/%3E%3Crect x='8' y='21' width='10' height='3' rx='1.5' fill='%23FFFFFF'/%3E%3C/svg%3E">
 <style>
+  /* ==========================================================================
+     TOKEN PLAN (the only values used in this file)
+     Context: a photographer on a phone, outdoors in daylight, reading a shot
+     list aloud on the wedding day; couples fill in names on their phones
+     beforehand. Daylight-legible light UI, big numerals, big tap targets,
+     scannable rows.
+     Colour (5 neutrals + 3 hues)
+       Mist  #EEF2F1  page ground        Paper #FFFFFF  cards, rows
+       Field #E4EBE9  fills, tiles       Pine  #14201C  text
+       Slate #4A5C56  secondary text     (placeholder #56665F)
+       Stone #7B8B85  switch OFF track (white thumb on it: 3.58:1)
+       Spruce #0F5A46 the only action colour (pressed #0B4636)
+       Wine  #8A1538 / tint #F8E3EA      side A (bride side)
+       Marine #1F5DB0 / tint #E1ECF8     side B (groom side)
+     Type: Text = Atkinson Hyperlegible Next 400/600/700 (everything)
+           Display = Barlow Condensed 600/700 (identifiers only: couple
+           names, shot numbers)
+       Sizes: 14 caption, 16 body/labels/inputs/buttons, 20 titles/names,
+              28 numerals, h1 clamp(36px, 8vw, 48px). Line-height 1.4.
+     Radius: 16 cards, 10 inputs/buttons/rows/tiles, 999 chips/switch/dots
+     Shadow: one rule, top-level cards only. Focus: 3px Spruce, 2px offset.
+     Spacing: 4 / 8 / 16 / 24 / 32 / 48
+     ========================================================================== */
   :root {
-    --ink: #142E28;
-    --ground: #F3F6F4;
-    --cell: #F9FBF9;
-    --pale: #C9DCD2;
-    --jade: #3E7A66;
-    --slate: #3D534C;
-    --muted: #4E635C;
-    --track: #6E867C;
-    --seg: #C5D4CC;
-    --mist: #E4EDE8;
-    --err: #9F2D2A;
-    --font: "Libre Caslon Text", Georgia, "Times New Roman", serif;
+    --mist: #EEF2F1;
+    --paper: #FFFFFF;
+    --field: #E4EBE9;
+    --pine: #14201C;
+    --slate: #4A5C56;
+    --placeholder: #56665F;
+    --stone: #7B8B85;
+    --spruce: #0F5A46;
+    --spruce-press: #0B4636;
+    --wine: #8A1538;
+    --wine-tint: #F8E3EA;
+    --marine: #1F5DB0;
+    --marine-tint: #E1ECF8;
+    --font-text: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-display: "Barlow Condensed", "Arial Narrow", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --fs-caption: 14px;
+    --fs-body: 16px;
+    --fs-title: 20px;
+    --fs-num: 28px;
+    --fs-h1: clamp(36px, 8vw, 48px);
+    --r-lg: 16px;
+    --r-md: 10px;
+    --r-full: 999px;
+    --shadow: 0 1px 2px rgba(20, 32, 28, 0.06), 0 8px 20px -10px rgba(20, 32, 28, 0.18);
+    --s1: 4px;
+    --s2: 8px;
+    --s3: 16px;
+    --s4: 24px;
+    --s5: 32px;
+    --s6: 48px;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --spring: cubic-bezier(0.34, 1.5, 0.64, 1);
+    --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%234A5C56' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  html { -webkit-text-size-adjust: 100%; font-size: 100%; }
+  html, body { margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0;
-    background: var(--ground);
-    color: var(--ink);
-    font-family: var(--font);
-    font-size: 0.9375rem;
-    line-height: 1.25rem;
-    font-weight: 400;
-    letter-spacing: 0;
+    background: var(--mist);
+    color: var(--pine);
+    font-family: var(--font-text);
+    font-size: var(--fs-body);
+    line-height: 1.4;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
-  button, input, textarea, select { font-family: inherit; color: inherit; letter-spacing: 0; }
-  button { cursor: pointer; -webkit-tap-highlight-color: transparent; background: none; border: 0; padding: 0; }
-  input, textarea, select { font-size: 1rem; }
-  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-  .btn-primary:focus-visible { outline-color: #fff; }
-  .app { width: min(100%, 480px); margin: 0 auto; min-height: 100dvh; background: var(--ground); }
-  .boot { min-height: 100dvh; display: grid; place-items: center; padding: 24px; }
+  button, input, textarea, select { font-family: inherit; color: inherit; font-size: var(--fs-body); }
+  button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 3px solid var(--spruce); outline-offset: 2px; }
+  a { color: var(--spruce); }
 
-  .cover {
-    background: var(--pale);
-    min-height: 248px;
-    border-radius: 0 0 20px 20px;
-    padding: calc(20px + env(safe-area-inset-top)) 16px 20px;
-    display: flex;
-    flex-direction: column;
+  .wrap {
+    max-width: 1136px;
+    margin: 0 auto;
+    padding: var(--s4) var(--s3) calc(var(--s6) + env(safe-area-inset-bottom));
   }
-  .brand { margin: 0; font-size: 0.9375rem; line-height: 1.25rem; }
-  .cover-block { margin-top: auto; padding-top: 24px; }
-  .kicker { margin: 0; color: var(--slate); font-size: 0.8125rem; line-height: 1.125rem; }
-  .cover-title, .hero h1 {
+
+  /* ---------- Page head (on the ground, no band) ---------- */
+  .page-head { margin-bottom: var(--s4); }
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s3);
+    margin-bottom: var(--s3);
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--s3);
+    border-radius: var(--r-md);
+    background: var(--field);
+    color: var(--pine);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .back:active { transform: translateY(1px); filter: brightness(0.95); }
+  .sync {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    color: var(--slate);
+    font-size: var(--fs-caption);
+  }
+  .sync .dot { display: none; width: 8px; height: 8px; border-radius: var(--r-full); background: var(--spruce); flex: none; }
+  .sync.syncing .dot { display: block; animation: pulse 1s ease-in-out infinite; }
+  .sync.error { color: var(--wine); font-weight: 600; }
+  .sync.error .dot { display: block; background: var(--wine); }
+  @keyframes pulse { 50% { opacity: 0.3; } }
+  h1 {
+    font-family: var(--font-display);
+    font-size: var(--fs-h1);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0;
     margin: 0;
-    font-size: 2rem;
-    line-height: 2.375rem;
-    font-weight: 400;
-    letter-spacing: -0.008em;
+    overflow-wrap: anywhere;
   }
-  .cover-date { margin: 0; color: var(--slate); font-size: 0.9375rem; line-height: 1.25rem; }
-  .pass-body { padding: 0 16px 32px; }
-  .pass-label, .lbl {
-    display: block;
-    font-size: 0.9375rem;
-    font-weight: 600;
-    line-height: 1.25rem;
+  .head-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s1) var(--s3);
+    margin: var(--s2) 0 0;
   }
-  .pass-label { margin: 16px 0 8px; }
-  .field, .area, .select {
-    width: 100%;
-    border: 1.5px solid var(--track);
-    border-radius: 10px;
-    background: var(--ground);
-    color: var(--ink);
-    padding: 0 12px;
-  }
-  .field, .select { height: 44px; }
-  .area { min-height: 66px; padding: 8px 12px; resize: none; line-height: 1.25rem; }
-  .field:focus, .area:focus, .select:focus { border-color: var(--ink); }
-  .field.is-error { border-color: var(--err); }
-  ::placeholder { color: var(--slate); opacity: 1; }
-  .select {
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%233D534C' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 12px center;
-    padding-right: 36px;
-  }
-  .err { margin: 8px 0 0; color: var(--err); font-size: 0.9375rem; font-weight: 600; line-height: 1.25rem; }
-  .pass-body .field { margin: 0; }
-  #openBtn { width: 100%; margin-top: 12px; }
+  .sub { margin: 0; font-weight: 600; }
+  .countdown { color: var(--slate); }
+  .status-line { margin: var(--s3) 0 0; }
 
-  .nav {
-    position: sticky;
-    top: 0;
-    z-index: 4;
+  /* ---------- Layout ---------- */
+  .layout { display: flex; flex-direction: column; gap: var(--s4); }
+  .shots { order: -1; }
+  .stack { display: flex; flex-direction: column; gap: var(--s3); }
+  .card {
+    background: var(--paper);
+    border-radius: var(--r-lg);
+    padding: var(--s4) var(--s3);
+    box-shadow: var(--shadow);
+  }
+  .card-head {
     display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    min-height: 44px;
-    padding: env(safe-area-inset-top) 16px 0;
-    background: var(--ground);
-  }
-  .nav-title {
-    display: none;
-    margin-right: auto;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.3125rem;
-  }
-  body.is-collapsed .nav-title { display: block; }
-  .nav-btn {
-    min-height: 44px;
-    padding-left: 16px;
-    color: var(--ink);
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.3125rem;
-  }
-  .hero { padding: 0 16px 4px; }
-  .hero .date { margin: 0; color: var(--slate); font-size: 0.8125rem; line-height: 1.125rem; }
-  .progress-wrap { padding: 8px 16px 0; }
-  .segs { display: flex; align-items: flex-end; gap: 2px; height: 10px; }
-  .segs span { flex: 1; border-radius: 1px; display: block; transition: height 160ms ease-out, background-color 160ms ease-out; }
-  .segs span.d { height: 5px; background: var(--ink); }
-  .segs span.n { height: 8px; background: var(--ink); }
-  .segs span.u { height: 4px; background: var(--seg); }
-  .segs span.o { height: 2px; background: var(--track); }
-  .bar { height: 4px; background: var(--seg); border-radius: 1px; overflow: hidden; }
-  .bar i { display: block; height: 100%; background: var(--ink); }
-  .caps {
-    display: flex;
+    align-items: baseline;
     justify-content: space-between;
-    gap: 12px;
-    margin: 4px 0 0;
-    color: var(--slate);
-    font-size: 0.8125rem;
-    line-height: 1.125rem;
-    font-variant-numeric: tabular-nums;
+    gap: var(--s3);
+    margin: 0 0 var(--s3);
   }
-  .view-list { padding-bottom: 160px; }
-  .group { list-style: none; margin: 0 16px 10px; padding: 0; }
-  .shot {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 54px;
-    padding: 8px 12px 8px 16px;
-    background: var(--cell);
-  }
-  .group .shot:first-child { border-radius: 12px 12px 0 0; }
-  .group .shot:last-child { border-radius: 0 0 12px 12px; }
-  .group .shot:only-child { border-radius: 12px; }
-  .group .plate { margin: 10px 0; background: var(--pale); }
-  .shot.done .row-title { flex: 1; }
-  .row-hit {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 44px;
-    text-align: left;
-    color: inherit;
-  }
-  .num {
-    width: 22px;
-    flex: none;
-    text-align: right;
-    font-size: 0.8125rem;
-    line-height: 1.125rem;
-    color: var(--slate);
-    font-variant-numeric: tabular-nums;
-  }
-  .row-copy { flex: 1; min-width: 0; }
-  .row-title { display: block; font-size: 0.9375rem; line-height: 1.25rem; color: var(--ink); }
-  .row-names {
-    display: block;
-    margin-top: 1px;
-    color: var(--slate);
-    font-size: 0.8125rem;
-    line-height: 1.125rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .shot.off .row-title { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
-  .shot.off .num, .shot.off .row-names { color: var(--muted); }
-  .shot.done { min-height: 44px; }
-  .shot.done .row-title { color: var(--slate); }
-  .tick {
-    width: 22px;
-    height: 22px;
-    flex: none;
-    border-radius: 50%;
-    background: var(--jade);
-    display: grid;
-    place-items: center;
-  }
-  .tick::after {
-    content: "";
-    width: 8px;
-    height: 4px;
-    border-left: 2px solid #fff;
-    border-bottom: 2px solid #fff;
-    transform: rotate(-45deg) translate(0, -1px);
-  }
-  .chev {
-    width: 8px;
-    height: 8px;
-    flex: none;
-    margin-right: 6px;
-    border-right: 1.5px solid var(--slate);
-    border-bottom: 1.5px solid var(--slate);
-    transform: rotate(45deg);
-  }
-  .chev.up { transform: rotate(225deg); }
-  .plate, .message {
-    background: var(--pale);
-    border-radius: 12px;
-    margin: 0 16px 10px;
-    padding: 14px 16px 16px;
-  }
-  .plate-hit { display: block; width: 100%; text-align: left; color: inherit; }
-  .plate-meta {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    color: var(--slate);
-    font-size: 0.8125rem;
-    line-height: 1.125rem;
-    font-variant-numeric: tabular-nums;
-  }
-  .plate-label { margin: 8px 0 0; color: var(--slate); font-size: 0.9375rem; line-height: 1.25rem; }
-  .plate-names {
-    margin: 2px 0 0;
-    color: var(--ink);
-    font-size: 1.25rem;
-    line-height: 1.625rem;
-    font-weight: 400;
-    letter-spacing: -0.005em;
-    text-wrap: balance;
-  }
-  .plate-names.tight { font-size: 1.125rem; line-height: 1.5rem; }
-  .plate-names.is-missing { color: var(--slate); }
-  .plate-names.swap { animation: plate-in 180ms ease-out; }
-  @keyframes plate-in { from { opacity: 0; } to { opacity: 1; } }
-  .plate-note { margin: 8px 0 0; color: var(--slate); font-size: 0.8125rem; line-height: 1.125rem; }
-  .note-lab { color: var(--ink); font-weight: 600; }
-  .message-body { margin: 8px 0 0; font-size: 0.9375rem; line-height: 1.25rem; }
-  .sw {
-    width: 51px;
-    height: 44px;
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .sw-track {
-    width: 51px;
-    height: 31px;
-    border-radius: 16px;
-    background: var(--track);
-    position: relative;
-    display: block;
-    transition: background-color 160ms ease-out;
-  }
-  .sw-knob {
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    width: 27px;
-    height: 27px;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 1px 2px rgba(20, 46, 40, 0.25);
-    transition: transform 160ms ease-out;
-  }
-  [aria-checked="true"] > .sw-track,
-  [aria-checked="true"] .sw-track { background: var(--jade); }
-  [aria-checked="true"] > .sw-track > .sw-knob,
-  [aria-checked="true"] .sw-knob { transform: translateX(20px); }
-  .grip {
-    width: 44px;
-    height: 44px;
-    flex: none;
-    display: grid;
-    place-items: center;
-    touch-action: none;
-  }
-  .grip::before {
-    content: "";
-    width: 14px;
-    height: 16px;
-    background-image: radial-gradient(circle, var(--slate) 1.15px, transparent 1.3px);
-    background-size: 7px 5.5px;
-    background-position: center;
-  }
-  .dock {
-    position: fixed;
-    z-index: 10;
-    left: 50%;
-    bottom: 0;
-    transform: translateX(-50%);
-    width: min(100%, 480px);
-    background: var(--cell);
-    box-shadow: 0 -8px 20px rgba(20, 46, 40, 0.06);
-    padding: 8px 16px max(34px, env(safe-area-inset-bottom));
-  }
-  .dock-row { display: flex; gap: 12px; }
-  .btn {
-    height: 50px;
-    border-radius: 10px;
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.3125rem;
-    padding: 0 12px;
-  }
-  .btn-primary { flex: 1; background: var(--ink); color: #fff; }
-  .btn-skip { width: 108px; flex: none; background: var(--mist); color: var(--ink); }
-  .btn:disabled, .btn-mist:disabled { background: var(--mist); color: var(--slate); }
-  .btn-wide { width: auto; min-width: 108px; flex: none; background: var(--mist); color: var(--ink); }
-  .toast {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    min-height: 44px;
-    margin-bottom: 8px;
-    padding: 0 8px 0 16px;
-    background: var(--mist);
-    border-radius: 10px;
-    font-size: 0.9375rem;
-    line-height: 1.25rem;
-  }
-  .undo { min-height: 44px; padding: 0 8px; font-weight: 600; font-size: 0.9375rem; text-decoration: underline; color: var(--ink); }
-
-  .scrim { position: fixed; inset: 0; z-index: 20; background: rgba(20, 46, 40, 0.44); }
-  .sheet {
-    position: fixed;
-    z-index: 30;
-    left: 50%;
-    bottom: 0;
-    transform: translateX(-50%);
-    width: min(100%, 480px);
-    max-height: min(92dvh, 780px);
-    overflow: auto;
-    background: var(--cell);
-    border-radius: 12px 12px 0 0;
-    padding: 8px 16px calc(16px + env(safe-area-inset-bottom));
-  }
-  body.sheet-open { overflow: hidden; }
-  .grab { width: 36px; height: 5px; border-radius: 3px; background: var(--seg); margin: 4px auto 12px; }
-  .sheet h2 { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.3125rem; }
-  .sheet .sub { margin: 2px 0 16px; color: var(--slate); font-size: 0.8125rem; line-height: 1.125rem; }
-  .flabel { display: block; font-size: 0.8125rem; font-weight: 600; line-height: 1.125rem; margin: 0 0 8px; }
-  .sheet .field, .sheet .area { margin: 0 0 16px; }
-  .include-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    min-height: 44px;
-    font-size: 0.9375rem;
-  }
-  .move-row { display: flex; gap: 12px; margin: 8px 0; }
-  .btn-mist {
-    flex: 1;
-    height: 44px;
-    border-radius: 10px;
-    background: var(--mist);
-    color: var(--ink);
-    font-size: 1rem;
-    font-weight: 600;
-  }
-  .btn-remove {
-    display: block;
-    width: 100%;
-    height: 44px;
-    margin-top: 4px;
-    color: var(--err);
-    font-size: 1rem;
-    font-weight: 600;
-    text-align: center;
-  }
-  .menu-link {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    min-height: 44px;
-    color: var(--ink);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    text-align: left;
-  }
-  .hint { margin: 0 0 12px; color: var(--slate); font-size: 0.8125rem; line-height: 1.125rem; }
-  .sync { margin: 0 0 8px; color: var(--slate); font-size: 0.8125rem; }
-  .sync.err { color: var(--err); font-weight: 600; }
-  .add-row { display: flex; gap: 8px; align-items: center; margin-bottom: 16px; }
-  .add-row .field { flex: 1; margin: 0; }
-  .add-row .btn-mist { flex: none; min-width: 72px; }
-  .stack-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
-  .confirm-copy { margin: 0 0 16px; font-size: 0.9375rem; }
-
-  .group-card {
-    background: var(--cell);
-    border-radius: 12px;
-    margin: 0 16px 10px;
-    padding: 12px 16px 16px;
-  }
-  .group-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .group-card h2 { margin: 4px 0 12px; font-size: 1rem; font-weight: 600; line-height: 1.3125rem; }
-  .group-status { color: var(--slate); font-size: 0.8125rem; white-space: nowrap; }
+  .card h2 { font-size: var(--fs-title); line-height: 1.25; font-weight: 700; margin: 0; }
+  .group-status { color: var(--slate); font-size: var(--fs-caption); white-space: nowrap; }
   .group-status:empty { display: none; }
-  .parent { margin-bottom: 12px; }
-  .parent-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
-  .omit {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    color: var(--slate);
-    font-size: 0.8125rem;
-    line-height: 1.125rem;
+  .count { color: var(--slate); white-space: nowrap; }
+  .count strong { color: var(--pine); font-weight: 700; }
+
+  /* ---------- Fields ---------- */
+  .field { display: flex; flex-direction: column; gap: var(--s2); margin-bottom: var(--s3); }
+  .field-label { font-weight: 600; }
+  input[type="text"], input[type="password"], input[type="date"], input:not([type]), textarea, select {
+    width: 100%;
+    border: 0;
+    background: var(--field);
+    border-radius: var(--r-md);
+    padding: var(--s2) var(--s3);
+    min-height: 48px;
+    outline: none;
+    transition: background 0.15s var(--ease);
   }
-  .parent.is-omitted .omit { color: var(--ink); font-weight: 600; }
-  .parent.is-omitted .field {
-    color: var(--muted);
-    background: var(--mist);
-    border-color: transparent;
-    opacity: 1;
+  input::placeholder, textarea::placeholder { color: var(--placeholder); opacity: 1; }
+  input[type="text"]:focus, input[type="password"]:focus, input[type="date"]:focus, input:not([type]):focus, textarea:focus, select:focus {
+    background: var(--paper);
+    outline: 3px solid var(--spruce);
+    outline-offset: 2px;
   }
-  .field-block { margin-bottom: 12px; }
-  .field-block .lbl { margin-bottom: 8px; }
+  textarea { field-sizing: content; resize: vertical; min-height: 96px; line-height: 1.4; }
+  select {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-right: var(--s6);
+    background-image: var(--chev);
+    background-repeat: no-repeat;
+    background-position: right var(--s3) center;
+    background-size: 16px;
+    cursor: pointer;
+  }
+  .hint { margin: 0 0 var(--s3); color: var(--slate); }
+
+  /* name chips */
   .multi {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: var(--s2);
     align-items: center;
-    min-height: 44px;
-    padding: 8px;
-    background: var(--ground);
-    border: 1.5px solid var(--track);
-    border-radius: 10px;
+    background: var(--field);
+    border-radius: var(--r-md);
+    padding: var(--s2);
+    min-height: 60px;
   }
-  .multi:focus-within { border-color: var(--ink); outline: 3px solid var(--ink); outline-offset: 2px; }
-  .multi input.field {
+  .multi:focus-within { outline: 3px solid var(--spruce); outline-offset: 2px; }
+  .multi input[type="text"] {
     flex: 1;
     min-width: 120px;
-    border: 0;
+    min-height: 44px;
     background: transparent;
-    height: 44px;
-    padding: 0 8px;
+    padding: 0 var(--s2);
   }
-  .multi input.field:focus { outline: none; }
+  .multi input[type="text"]:focus { outline: none; background: transparent; }
   .chip {
+    --chip-bg: var(--paper);
+    --chip-fg: var(--pine);
     display: inline-flex;
     align-items: center;
     height: 44px;
     max-width: 100%;
-    background: var(--cell);
-    border-radius: 10px;
-    padding: 0 4px 0 12px;
+    background: var(--chip-bg);
+    color: var(--chip-fg);
+    border-radius: var(--r-full);
+    padding: 0 var(--s2) 0 0;
     font-weight: 600;
-    font-size: 0.9375rem;
+    transition: transform 0.15s var(--spring);
+    animation: chip-in 0.2s var(--ease);
   }
-  .chip-name {
+  .chip:active { transform: translateY(1px); filter: brightness(0.94); }
+  [data-multi^="bride"] .chip { --chip-bg: var(--wine-tint); --chip-fg: var(--wine); }
+  [data-multi^="groom"] .chip { --chip-bg: var(--marine-tint); --chip-fg: var(--marine); }
+  .chip .chip-name {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
     height: 44px;
-    max-width: 180px;
+    padding: 0 var(--s2) 0 var(--s3);
+    border-radius: var(--r-full);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    min-width: 0;
+  }
+  .chip .chip-name + button {
+    position: relative;
+    flex: none;
+    border: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--r-full);
+    background: var(--paper);
+    color: inherit;
+    font-size: var(--fs-title);
     font-weight: 600;
-  }
-  .chip-x {
-    width: 44px;
-    height: 44px;
-    font-size: 1.25rem;
     line-height: 1;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
-  .step-row {
-    background: var(--ground);
-    border-radius: 10px;
-    padding: 12px;
-    margin-bottom: 12px;
-    display: grid;
-    gap: 8px;
+  /* 28px visual, 44px hit area */
+  .chip .chip-name + button::after { content: ""; position: absolute; inset: -8px; border-radius: var(--r-full); }
+  .chip .chip-name + button:active { transform: scale(0.9); }
+  .chip-edit {
+    width: 160px !important;
+    flex: none !important;
+    min-height: 44px !important;
+    background: var(--paper) !important;
+    border-radius: var(--r-full) !important;
+    font: inherit;
+    font-weight: 600;
+    outline: 3px solid var(--spruce) !important;
+    outline-offset: 0 !important;
   }
-  .step-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  summary {
+  @keyframes chip-in { from { transform: scale(0.85); opacity: 0; } }
+
+  /* switch */
+  .switch-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    min-height: 44px;
-    font-weight: 600;
-    font-size: 0.9375rem;
+    gap: var(--s3);
+    min-height: 48px;
+    margin: 0 0 var(--s3);
     cursor: pointer;
+  }
+  .switch { position: relative; width: 52px; height: 32px; flex: none; }
+  .switch input {
+    opacity: 0;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+    z-index: 1;
+  }
+  .switch .track {
+    position: absolute;
+    inset: 0;
+    background: var(--stone);
+    border-radius: var(--r-full);
+    transition: background 0.2s var(--ease);
+  }
+  .switch .track::after {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    top: 4px;
+    left: 4px;
+    background: var(--paper);
+    border-radius: var(--r-full);
+    transition: transform 0.25s var(--spring);
+  }
+  .switch input:checked + .track { background: var(--spruce); }
+  .switch input:checked + .track::after { transform: translateX(20px); }
+  .switch input:focus-visible + .track { outline: 3px solid var(--spruce); outline-offset: 2px; }
+
+  /* step-parents */
+  .step-row {
+    background: var(--field);
+    border-radius: var(--r-md);
+    padding: var(--s3);
+    margin-bottom: var(--s3);
+    display: grid;
+    gap: var(--s2);
+  }
+  .step-row input[type="text"], .step-row select { background-color: var(--paper); }
+  .step-controls { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+  .step-row.enter { animation: card-in 0.2s var(--ease); }
+  @keyframes card-in { from { opacity: 0; transform: translateY(8px); } }
+
+  .text-btn, .text-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    min-height: 44px;
+    padding: 0 var(--s3);
+    border-radius: var(--r-md);
+    background: var(--field);
+    font: inherit;
+    font-weight: 600;
+  }
+  .text-btn { color: var(--spruce); }
+  .text-danger { color: var(--pine); justify-self: start; }
+  .text-btn:active, .text-danger:active { transform: translateY(1px); filter: brightness(0.95); }
+
+  /* details / summary */
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--s3);
+    cursor: pointer;
+    min-height: 48px;
+    font-weight: 600;
     list-style: none;
   }
   summary::-webkit-details-marker { display: none; }
-  .title-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-bottom: 8px; }
-  .title-grid label { display: flex; flex-direction: column; gap: 8px; font-weight: 600; font-size: 0.8125rem; }
-  .text-danger { min-height: 44px; color: var(--err); font-weight: 600; font-size: 0.9375rem; text-align: left; }
-  .view-setup { padding-bottom: 32px; }
-  .sr {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    border: 0;
+  .chev {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--r-md);
+    background: var(--field) var(--chev) center / 16px no-repeat;
+    transition: transform 0.2s var(--ease);
   }
-  .print-only { display: none; }
+  details[open] > summary .chev { transform: rotate(180deg); }
+  details[open] > summary ~ * { animation: card-in 0.2s var(--ease); }
+  .title-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); padding: var(--s2) 0 var(--s3); }
+  .title-grid label { display: flex; flex-direction: column; gap: var(--s2); font-weight: 600; }
+
+  /* ---------- Shot list controls ---------- */
+  #missingNote { margin: 0 0 var(--s3); color: var(--slate); }
+  #missingNote:empty { display: none; }
+  #missingNote.warn { color: var(--pine); font-weight: 700; }
+  #addEventNotes { margin-bottom: var(--s3); }
+  #eventNotesWrap { display: flex; flex-direction: column; gap: var(--s2); margin-bottom: var(--s3); animation: card-in 0.2s var(--ease); }
+  .group-panel { margin: 0 0 var(--s2); }
+  .groups { display: flex; flex-wrap: wrap; gap: var(--s2); padding: var(--s2) 0 var(--s3); }
+  .group-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    border: 0;
+    min-height: 44px;
+    padding: 0 var(--s3);
+    border-radius: var(--r-full);
+    background: var(--paper);
+    color: var(--slate);
+    font: inherit;
+    font-weight: 600;
+  }
+  .group-btn.on { background: var(--field); color: var(--pine); }
+  .group-btn:active { transform: translateY(1px); filter: brightness(0.95); }
+  .gstate { font-size: var(--fs-caption); font-weight: 400; color: var(--slate); }
+  .gstate:empty { display: none; }
+  .sort-bar { display: flex; flex-direction: column; gap: var(--s2); }
+
+  /* ---------- Call rows: directly on the ground ---------- */
+  .shot-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s2); }
+  .shot {
+    --tile-bg: var(--field);
+    --tile-fg: var(--pine);
+    position: relative;
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) 44px;
+    /* rows with no items collapse, so one template covers every state:
+       note sits under the names, tools drop below it when a note is shown */
+    grid-template-areas:
+      "tile  label check"
+      "tile  names check"
+      "tile  foot  foot"
+      ".     note  note"
+      "tools tools tools";
+    column-gap: var(--s3);
+    align-items: start;
+    background: var(--paper);
+    border-radius: var(--r-md);
+    padding: var(--s2);
+    transition: opacity 0.2s var(--ease);
+  }
+  .shot.side-bride { --tile-bg: var(--wine-tint); --tile-fg: var(--wine); }
+  .shot.side-groom { --tile-bg: var(--marine-tint); --tile-fg: var(--marine); }
+  /* custom shots: the editable name is a one-line input, so it runs under the checkbox */
+  .shot:has(.custom-edit) {
+    grid-template-areas:
+      "tile  label check"
+      "tile  names names"
+      "tile  foot  foot"
+      ".     note  note"
+      "tools tools tools";
+  }
+  .shot.disabled { opacity: 0.6; }
+  .shot.disabled .names { color: var(--slate); text-decoration: line-through; text-decoration-thickness: 2px; }
+  .shot.sortable-chosen { background: var(--field); }
+  .shot.sortable-ghost { opacity: 0.4; }
+  .shot-body, .kicker { display: contents; }
+  .num {
+    grid-area: tile;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--r-md);
+    background: var(--tile-bg);
+    color: var(--tile-fg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: var(--fs-num);
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .shot.disabled .num { background: var(--field); color: var(--slate); }
+  .shot.disabled .num::after { content: "Off"; font-family: var(--font-text); font-size: var(--fs-caption); font-weight: 600; }
+  .label { grid-area: label; color: var(--slate); font-size: var(--fs-caption); font-weight: 600; padding-top: var(--s1); }
+  .names { grid-area: names; font-size: var(--fs-title); font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+  .shot-note, .shot-note-input { grid-area: note; }
+  .kicker-side {
+    grid-area: foot;
+    justify-self: start;
+    align-self: start;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--s3);
+    margin-top: var(--s1);
+  }
+  .kicker-side:empty { display: none; }
+  .shot:has(.drag-handle) .kicker-side { align-self: center; margin-top: var(--s2); }
+  .size { color: var(--slate); font-size: var(--fs-caption); }
+  /* flat text button: 14px Spruce, no fill; ::after makes the 44px hit area without growing the row */
+  .shot .add-note, .shot .edit-note {
+    position: relative;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--spruce);
+    font: inherit;
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .shot .add-note::after, .shot .edit-note::after {
+    content: "";
+    position: absolute;
+    inset: -12px;
+  }
+  .shot .add-note:active, .shot .edit-note:active { color: var(--spruce-press); }
+  /* 36px visual, 44px hit area */
+  .tool::after, .drag-handle::after {
+    content: "";
+    position: absolute;
+    inset: -4px 0;
+  }
+  .missing {
+    background: var(--field);
+    color: var(--slate);
+    border-radius: var(--r-md);
+    padding: 0 var(--s1);
+    font-weight: 600;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .shot-note {
+    margin: var(--s2) 0 0;
+    background: var(--field);
+    border-radius: var(--r-md);
+    padding: var(--s2) var(--s3);
+    white-space: pre-wrap;
+  }
+  .shot-note-input { margin-top: var(--s2); min-height: 80px; animation: card-in 0.2s var(--ease); }
+  .shot .shot-note-input:focus { outline-offset: 0; }
+  .custom-edit {
+    width: calc(100% + 8px);
+    min-height: 0 !important;
+    padding: 0 var(--s2) !important;
+    margin-left: -8px;
+    background: transparent !important;
+    font-size: var(--fs-title) !important;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .custom-edit:focus { background: var(--paper) !important; }
+  .shot-check {
+    grid-area: check;
+    align-self: center;
+    z-index: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    border-radius: var(--r-md);
+    cursor: pointer;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='8' fill='%23E4EBE9'/%3E%3Crect x='3' y='3' width='22' height='22' rx='6' fill='%23FFFFFF'/%3E%3C/svg%3E") center / 28px no-repeat;
+    transition: transform 0.15s var(--spring);
+  }
+  .shot-check:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='8' fill='%230F5A46'/%3E%3Cpath d='M8 14.5l4 4 8-9' fill='none' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  .shot:has(.custom-edit) .shot-check { align-self: start; margin: -8px 0 -24px; }
+  .shot-check:active { transform: scale(0.9); }
+  .shot-check.pop { animation: pop 0.25s var(--spring); }
+  @keyframes pop { 0% { transform: scale(0.7); } 100% { transform: scale(1); } }
+  .shot-tools {
+    grid-area: foot;
+    justify-self: end;
+    align-self: end;
+    display: flex;
+    gap: var(--s2);
+    margin-top: var(--s2);
+  }
+  /* tools go below the note when one is shown, and get their own row when a custom shot adds Remove */
+  .shot:has(.shot-note-input) .shot-tools,
+  .shot:has(.shot-note) .shot-tools,
+  .shot:has(.drag-handle):has(.tool[aria-label="Remove shot"]) .shot-tools { grid-area: tools; }
+  .tool, .drag-handle {
+    border: 0;
+    border-radius: var(--r-md);
+    background: var(--field);
+    font: inherit;
+    font-weight: 600;
+  }
+  .tool, .drag-handle {
+    position: relative;
+    min-width: 44px;
+    height: 36px;
+    padding: 0 var(--s2);
+    color: var(--pine);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tool:active { transform: translateY(1px); filter: brightness(0.94); }
+  .drag-handle { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .drag-handle:active { cursor: grabbing; filter: brightness(0.94); }
+
+  /* ---------- List tools ---------- */
+  .custom-add { display: flex; gap: var(--s2); }
+  .custom-add input { flex: 1; min-width: 0; }
+  .custom-add .btn { flex: none; min-width: 80px; }
+  .actions { display: flex; gap: var(--s2); margin-top: var(--s3); }
+  .actions .btn { flex: 1; }
+  .btn {
+    border: 0;
+    background: var(--spruce);
+    color: var(--paper);
+    border-radius: var(--r-md);
+    min-height: 48px;
+    padding: 0 var(--s3);
+    font: inherit;
+    font-weight: 600;
+    transition: transform 0.1s var(--ease);
+  }
+  .btn:active { transform: translateY(1px); background: var(--spruce-press); }
+  .btn.secondary { background: var(--field); color: var(--pine); }
+  .btn.secondary:active { background: var(--field); filter: brightness(0.94); }
+  .names-col .card:last-child .actions { margin-top: var(--s4); }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--s4) + env(safe-area-inset-bottom));
+    transform: translate(-50%, 16px);
+    background: var(--pine);
+    color: var(--paper);
+    padding: var(--s3) var(--s4);
+    border-radius: var(--r-md);
+    font-weight: 600;
+    max-width: calc(100% - 32px);
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s var(--ease), transform 0.25s var(--ease);
+    z-index: 20;
+  }
+  .toast.visible { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (min-width: 900px) {
+    .wrap { padding: var(--s5) var(--s5) var(--s6); }
+    .page-head { margin-bottom: var(--s5); }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s4); align-items: start; }
+    .stack { gap: var(--s4); }
+    .shots { order: 0; }
+    .shots.stack { gap: var(--s3); }
+    .card { padding: var(--s4); }
+  }
   @media (max-width: 420px) {
-    .step-controls, .title-grid { grid-template-columns: 1fr; }
+    .title-grid { grid-template-columns: 1fr; }
+    .step-controls { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
+    *:active { transform: none !important; }
   }
   @media print {
-    body, .app { background: #fff; max-width: none; }
-    .no-print, #viewPass, #viewSetup, .dock, .sheet, .scrim, .boot, .nav { display: none !important; }
-    #viewList, .print-only { display: block !important; }
-    #printList { padding: 0 16px 24px; }
-    #printList h1 { font-size: 1.5rem; line-height: 1.3; font-weight: 400; }
-    #printList li { margin: 0 0 10px; break-inside: avoid; }
+    body { background: var(--paper); color: var(--pine); font-family: var(--font-text); }
+    .wrap { max-width: none; margin: 0; padding: 0; }
+    h1 { font-family: var(--font-text); font-size: var(--fs-num); line-height: 1.15; color: var(--pine); }
+    .head-meta { margin-top: 6px; }
+    .sub { color: var(--slate); font-size: var(--fs-body); font-weight: 400; }
+    .top-row, .countdown, .status-line, .group-status, .gstate, .list-tools,
+    .names-col, .back, .sync, .actions, .sort-bar, .custom-add, .group-panel,
+    .text-btn, .add-note, .edit-note, .shot-tools, .shot-check, .toast, #addEventNotes { display: none !important; }
+    .page-head { margin-bottom: 0; }
+    .layout { display: block; margin-top: 20px; }
+    .card { background: var(--paper); box-shadow: none; padding: 0; border-radius: 0; }
+    .card h2 { font-size: var(--fs-title); }
+    .card-head { margin-bottom: 8px; justify-content: flex-start; }
+    .count, .count strong, #missingNote { color: var(--pine); }
+    #missingNote { margin-bottom: 8px; }
+    #eventNotesWrap { display: block; }
+    #eventNotes { background: var(--paper) !important; padding: 0; min-height: 0; resize: none; color: var(--pine); outline: none; }
+    .shot-list { gap: 0; }
+    .shot { display: flex; gap: 8px; background: var(--paper); border-radius: 0; padding: 8px 0; break-inside: avoid; }
+    .shot.disabled { display: none !important; }
+    .shot-body { display: block; flex: 1; }
+    .kicker { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .num { display: inline; width: auto; height: auto; background: none; font-family: var(--font-text); font-size: var(--fs-body); color: var(--pine) !important; min-width: 1.4em; line-height: 1.4; }
+    .label { color: var(--slate); font-size: var(--fs-caption); padding: 0; }
+    .kicker-side { display: inline-flex; margin: 0 0 0 auto; min-height: 0; }
+    .size { color: var(--slate); }
+    .names { font-size: var(--fs-body); font-weight: 400; margin-top: 2px; color: var(--pine); }
+    .missing { background: var(--field); color: var(--pine); }
+    .shot-note { background: var(--paper); padding: 4px 0 0; margin-top: 4px; color: var(--pine); }
+    .custom-edit { margin: 0; padding: 0 !important; font-size: var(--fs-body) !important; font-weight: 400; }
+    a { color: inherit; text-decoration: none; }
   }
 </style>
 </head>
 <body>
-<div class="app">
-  <p id="boot" class="boot" hidden>Marco Wang Photography</p>
-
-  <section id="viewPass" hidden>
-    <div class="cover">
-      <p class="brand">Marco Wang Photography</p>
-      <div class="cover-block">
-        <p class="kicker">Formals for</p>
-        <h1 class="cover-title" id="coverTitle">Bride &amp; Groom</h1>
-        <p class="cover-date" id="coverDate" hidden></p>
-      </div>
+<div class="wrap">
+  <header class="page-head">
+    <div class="top-row">
+      <a class="back" href="admin.html">All events</a>
+      <div class="sync" id="syncStatus" hidden role="status"><span class="dot"></span><span id="syncText"></span></div>
     </div>
-    <form class="pass-body" id="passForm" autocomplete="off">
-      <label class="pass-label" for="passInput">Passphrase</label>
-      <input class="field" id="passInput" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-describedby="passError">
-      <p id="passError" class="err" role="alert" hidden>That passphrase doesn&#8217;t match.</p>
-      <button class="btn btn-primary" id="openBtn" type="submit" disabled>Open</button>
-    </form>
-  </section>
+    <h1 id="headerTitle">Formal photos</h1>
+    <p class="head-meta">
+      <span class="sub" id="headerMeta" hidden></span>
+      <span class="countdown" id="countdown" hidden></span>
+    </p>
+    <p class="status-line" id="progress" hidden><span id="progressText"></span></p>
+  </header>
 
-  <section id="viewList" class="view view-list" hidden>
-    <header class="nav no-print">
-      <span class="nav-title" id="navTitle"></span>
-      <button type="button" class="nav-btn" id="editBtn">Edit</button>
-    </header>
-    <div class="no-print" id="screenList">
-      <div class="hero" id="hero">
-        <h1 id="eventTitle">Bride &amp; Groom</h1>
-        <p class="date" id="eventDate" hidden></p>
-      </div>
-      <div class="progress-wrap" id="progressWrap" hidden>
-        <div class="segs" id="segs" role="progressbar" aria-valuemin="0" aria-valuenow="0" aria-valuemax="1"></div>
-        <p class="caps" aria-live="polite"><span id="capDone">0 done</span><span id="capLeft">0 left</span></p>
-      </div>
-      <div id="board"></div>
-    </div>
-    <div id="printList" class="print-only"></div>
-    <div class="dock no-print" id="dock">
-      <div class="toast" id="toast" role="status" hidden>
-        <span id="toastText"></span>
-        <button type="button" class="undo" id="toastUndo">Undo</button>
-      </div>
-      <div class="dock-row" id="dockCall">
-        <button type="button" class="btn btn-primary" id="doneBtn">Done</button>
-        <button type="button" class="btn btn-skip" id="skipBtn">Skip</button>
-      </div>
-      <div class="dock-row" id="dockEmpty" hidden>
-        <button type="button" class="btn btn-primary" id="copyLinkBtn">Copy family link</button>
-        <button type="button" class="btn btn-wide" id="addShotBtn">Add a shot</button>
-      </div>
-      <div class="dock-row" id="dockRestore" hidden>
-        <button type="button" class="btn btn-primary" id="turnOnBtn">Turn on off shots</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="viewSetup" class="view view-setup" hidden>
-    <header class="nav">
-      <span class="nav-title" id="setupNavTitle"></span>
-      <button type="button" class="nav-btn" id="setupDone">Done</button>
-    </header>
-    <div class="hero" id="setupHero">
-      <h1 id="setupTitle">Family</h1>
-      <p class="date" id="setupDate" hidden></p>
-    </div>
-
-    <section class="group-card">
-      <div class="group-head"><h2>The couple</h2><span class="group-status" data-status-for="couple"></span></div>
-      <div class="field-block">
-        <span class="lbl" data-label="bride">Bride</span>
-        <input class="field" type="text" data-key="bride" placeholder="First name" autocapitalize="words" autocomplete="off" spellcheck="false">
-      </div>
-      <div class="field-block">
-        <span class="lbl" data-label="groom">Groom</span>
-        <input class="field" type="text" data-key="groom" placeholder="First name" autocapitalize="words" autocomplete="off" spellcheck="false">
-      </div>
-      <details id="titlesDetails">
-        <summary><span>Rename titles</span><span class="chev" aria-hidden="true"></span></summary>
-        <p class="hint">Changes words on the shot list, such as Bride or Mom. First names stay as you type them.</p>
-        <div class="title-grid">
-          <label><span>Bride</span><input class="field" data-role="bride" placeholder="Bride" autocapitalize="words"></label>
-          <label><span>Groom</span><input class="field" data-role="groom" placeholder="Groom" autocapitalize="words"></label>
-          <label><span>Bride&#8217;s mom</span><input class="field" data-role="brideMom" placeholder="Mom" autocapitalize="words"></label>
-          <label><span>Bride&#8217;s dad</span><input class="field" data-role="brideDad" placeholder="Dad" autocapitalize="words"></label>
-          <label><span>Groom&#8217;s mom</span><input class="field" data-role="groomMom" placeholder="Mom" autocapitalize="words"></label>
-          <label><span>Groom&#8217;s dad</span><input class="field" data-role="groomDad" placeholder="Dad" autocapitalize="words"></label>
-          <label><span>Officiant</span><input class="field" data-role="officiant" placeholder="Officiant" autocapitalize="words"></label>
+  <div class="layout">
+    <div class="names-col stack">
+      <section class="card">
+        <div class="card-head"><h2 data-heading="couple">The couple</h2><span class="group-status" data-status-for="couple"></span></div>
+        <div class="field">
+          <span class="field-label" data-label="bride">Bride</span>
+          <input type="text" data-key="bride" placeholder="First name" autocapitalize="words" autocomplete="off" spellcheck="false">
         </div>
-      </details>
-    </section>
-
-    <section class="group-card">
-      <div class="group-head"><h2 data-heading="brideParents">Bride&#8217;s parents</h2><span class="group-status" data-status-for="brideParents"></span></div>
-      <div class="parent" data-parent="brideMom">
-        <div class="parent-top">
-          <span class="lbl" data-label="brideMom">Mom</span>
-          <button type="button" class="omit" data-omit="brideMom" role="switch" aria-checked="false"><span>Not attending</span><span class="sw-track" aria-hidden="true"><span class="sw-knob"></span></span></button>
+        <div class="field">
+          <span class="field-label" data-label="groom">Groom</span>
+          <input type="text" data-key="groom" placeholder="First name" autocapitalize="words" autocomplete="off" spellcheck="false">
         </div>
-        <input class="field" type="text" data-key="brideMom" placeholder="First name" autocapitalize="words" autocomplete="off" spellcheck="false">
-      </div>
-      <div class="parent" data-parent="brideDad">
-        <div class="parent-top">
-          <span class="lbl" data-label="brideDad">Dad</span>
-          <button type="button" class="omit" data-omit="brideDad" role="switch" aria-checked="false"><span>Not attending</span><span class="sw-track" aria-hidden="true"><span class="sw-knob"></span></span></button>
+        <details id="titlesDetails">
+          <summary><span>Rename titles</span><span class="chev" aria-hidden="true"></span></summary>
+          <p class="hint">Changes words on the shot list, such as Bride or Mom. First names stay as you type them.</p>
+          <div class="title-grid">
+            <label><span>Bride</span><input data-role="bride" placeholder="Bride" autocapitalize="words"></label>
+            <label><span>Groom</span><input data-role="groom" placeholder="Groom" autocapitalize="words"></label>
+            <label><span>Bride's mom</span><input data-role="brideMom" placeholder="Mom" autocapitalize="words"></label>
+            <label><span>Bride's dad</span><input data-role="brideDad" placeholder="Dad" autocapitalize="words"></label>
+            <label><span>Groom's mom</span><input data-role="groomMom" placeholder="Mom" autocapitalize="words"></label>
+            <label><span>Groom's dad</span><input data-role="groomDad" placeholder="Dad" autocapitalize="words"></label>
+            <label><span>Officiant</span><input data-role="officiant" placeholder="Officiant" autocapitalize="words"></label>
+          </div>
+        </details>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2 data-heading="brideParents">Bride's parents</h2><span class="group-status" data-status-for="brideParents"></span></div>
+        <div class="field">
+          <span class="field-label" data-label="brideMom">Mom</span>
+          <input type="text" data-key="brideMom" placeholder="First name" autocapitalize="words" autocomplete="off" spellcheck="false">
         </div>
-        <input class="field" type="text" data-key="brideDad" placeholder="First name" autocapitalize="words" autocomplete="off" spellcheck="false">
-      </div>
-      <div class="include-row">
-        <span>Photograph separately</span>
-        <button type="button" class="sw" id="brideSeparate" role="switch" aria-checked="false" aria-label="Photograph the bride&#8217;s parents in separate photos"><span class="sw-track"><span class="sw-knob"></span></span></button>
-      </div>
-      <p class="hint" id="brideSeparateHint" hidden>They stay out of the same photo, including the full family group. A step-parent is grouped with the parent you choose.</p>
-      <div id="brideStepList" data-side="bride"></div>
-      <p class="hint" id="brideStepHint" hidden>Each step-parent is photographed with the parent you choose, and in their own photo.</p>
-      <button type="button" class="menu-link" id="addBrideStep">Add step-parent</button>
-    </section>
-
-    <section class="group-card">
-      <div class="group-head"><h2 data-heading="groomParents">Groom&#8217;s parents</h2><span class="group-status" data-status-for="groomParents"></span></div>
-      <div class="parent" data-parent="groomMom">
-        <div class="parent-top">
-          <span class="lbl" data-label="groomMom">Mom</span>
-          <button type="button" class="omit" data-omit="groomMom" role="switch" aria-checked="false"><span>Not attending</span><span class="sw-track" aria-hidden="true"><span class="sw-knob"></span></span></button>
+        <div class="field">
+          <span class="field-label" data-label="brideDad">Dad</span>
+          <input type="text" data-key="brideDad" placeholder="First name" autocapitalize="words" autocomplete="off" spellcheck="false">
         </div>
-        <input class="field" type="text" data-key="groomMom" placeholder="First name" autocapitalize="words" autocomplete="off" spellcheck="false">
-      </div>
-      <div class="parent" data-parent="groomDad">
-        <div class="parent-top">
-          <span class="lbl" data-label="groomDad">Dad</span>
-          <button type="button" class="omit" data-omit="groomDad" role="switch" aria-checked="false"><span>Not attending</span><span class="sw-track" aria-hidden="true"><span class="sw-knob"></span></span></button>
+        <label class="switch-row">
+          <span>Photograph parents separately</span>
+          <span class="switch">
+            <input type="checkbox" id="brideSeparate" aria-label="Photograph the bride's parents in separate photos">
+            <span class="track"></span>
+          </span>
+        </label>
+        <p class="hint" id="brideSeparateHint" hidden>They stay out of the same photo, including the full family group. A step-parent is grouped with the parent you choose.</p>
+        <div id="brideStepList" data-side="bride"></div>
+        <p class="hint" id="brideStepHint" hidden>Each step-parent is photographed with the parent you choose, and in their own photo.</p>
+        <button type="button" class="text-btn" id="addBrideStep">Add step-parent</button>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2 data-heading="groomParents">Groom's parents</h2><span class="group-status" data-status-for="groomParents"></span></div>
+        <div class="field">
+          <span class="field-label" data-label="groomMom">Mom</span>
+          <input type="text" data-key="groomMom" placeholder="First name" autocapitalize="words" autocomplete="off" spellcheck="false">
         </div>
-        <input class="field" type="text" data-key="groomDad" placeholder="First name" autocapitalize="words" autocomplete="off" spellcheck="false">
-      </div>
-      <div class="include-row">
-        <span>Photograph separately</span>
-        <button type="button" class="sw" id="groomSeparate" role="switch" aria-checked="false" aria-label="Photograph the groom&#8217;s parents in separate photos"><span class="sw-track"><span class="sw-knob"></span></span></button>
-      </div>
-      <p class="hint" id="groomSeparateHint" hidden>They stay out of the same photo, including the full family group. A step-parent is grouped with the parent you choose.</p>
-      <div id="groomStepList" data-side="groom"></div>
-      <p class="hint" id="groomStepHint" hidden>Each step-parent is photographed with the parent you choose, and in their own photo.</p>
-      <button type="button" class="menu-link" id="addGroomStep">Add step-parent</button>
-    </section>
+        <div class="field">
+          <span class="field-label" data-label="groomDad">Dad</span>
+          <input type="text" data-key="groomDad" placeholder="First name" autocapitalize="words" autocomplete="off" spellcheck="false">
+        </div>
+        <label class="switch-row">
+          <span>Photograph parents separately</span>
+          <span class="switch">
+            <input type="checkbox" id="groomSeparate" aria-label="Photograph the groom's parents in separate photos">
+            <span class="track"></span>
+          </span>
+        </label>
+        <p class="hint" id="groomSeparateHint" hidden>They stay out of the same photo, including the full family group. A step-parent is grouped with the parent you choose.</p>
+        <div id="groomStepList" data-side="groom"></div>
+        <p class="hint" id="groomStepHint" hidden>Each step-parent is photographed with the parent you choose, and in their own photo.</p>
+        <button type="button" class="text-btn" id="addGroomStep">Add step-parent</button>
+      </section>
 
-    <section class="group-card">
-      <div class="group-head"><h2>Siblings</h2><span class="group-status" data-status-for="siblings"></span></div>
-      <div class="field-block">
-        <span class="lbl" data-label="brideSiblings">Bride&#8217;s siblings</span>
-        <div class="multi" data-multi="brideSiblings"><input class="field" type="text" placeholder="Add a name" autocapitalize="words" autocomplete="off" spellcheck="false"></div>
-      </div>
-      <div class="field-block">
-        <span class="lbl" data-label="groomSiblings">Groom&#8217;s siblings</span>
-        <div class="multi" data-multi="groomSiblings"><input class="field" type="text" placeholder="Add a name" autocapitalize="words" autocomplete="off" spellcheck="false"></div>
-      </div>
-      <details data-open-if="brideStepSiblings">
-        <summary><span data-summary-for="bride">Bride&#8217;s step-siblings</span><span class="chev" aria-hidden="true"></span></summary>
-        <p class="hint">Their own shots. They are not added to a parent photo unless you add a custom shot.</p>
-        <div class="multi" data-multi="brideStepSiblings"><input class="field" type="text" placeholder="Add a name" autocapitalize="words" autocomplete="off" spellcheck="false"></div>
-      </details>
-      <details data-open-if="groomStepSiblings">
-        <summary><span data-summary-for="groom">Groom&#8217;s step-siblings</span><span class="chev" aria-hidden="true"></span></summary>
-        <p class="hint">Their own shots. They are not added to a parent photo unless you add a custom shot.</p>
-        <div class="multi" data-multi="groomStepSiblings"><input class="field" type="text" placeholder="Add a name" autocapitalize="words" autocomplete="off" spellcheck="false"></div>
-      </details>
-    </section>
+      <section class="card">
+        <div class="card-head"><h2>Siblings</h2><span class="group-status" data-status-for="siblings"></span></div>
+        <div class="field">
+          <span class="field-label" data-label="brideSiblings">Bride's siblings</span>
+          <div class="multi" data-multi="brideSiblings"><input type="text" placeholder="Add a name" autocapitalize="words" autocomplete="off" spellcheck="false"></div>
+        </div>
+        <div class="field">
+          <span class="field-label" data-label="groomSiblings">Groom's siblings</span>
+          <div class="multi" data-multi="groomSiblings"><input type="text" placeholder="Add a name" autocapitalize="words" autocomplete="off" spellcheck="false"></div>
+        </div>
+        <details data-open-if="brideStepSiblings">
+          <summary><span data-summary-for="bride">Bride's step-siblings</span><span class="chev" aria-hidden="true"></span></summary>
+          <p class="hint">Their own shots. They are not added to a parent photo unless you add a custom shot.</p>
+          <div class="multi" data-multi="brideStepSiblings"><input type="text" placeholder="Add a name" autocapitalize="words" autocomplete="off" spellcheck="false"></div>
+        </details>
+        <details data-open-if="groomStepSiblings">
+          <summary><span data-summary-for="groom">Groom's step-siblings</span><span class="chev" aria-hidden="true"></span></summary>
+          <p class="hint">Their own shots. They are not added to a parent photo unless you add a custom shot.</p>
+          <div class="multi" data-multi="groomStepSiblings"><input type="text" placeholder="Add a name" autocapitalize="words" autocomplete="off" spellcheck="false"></div>
+        </details>
+      </section>
 
-    <section class="group-card">
-      <div class="group-head"><h2>Grandparents</h2><span class="group-status" data-status-for="grandparents"></span></div>
-      <div class="field-block">
-        <span class="lbl" data-label="brideGrandparents">Bride&#8217;s grandparents</span>
-        <div class="multi" data-multi="brideGrandparents"><input class="field" type="text" placeholder="Add a name" autocapitalize="words" autocomplete="off" spellcheck="false"></div>
-      </div>
-      <div class="field-block">
-        <span class="lbl" data-label="groomGrandparents">Groom&#8217;s grandparents</span>
-        <div class="multi" data-multi="groomGrandparents"><input class="field" type="text" placeholder="Add a name" autocapitalize="words" autocomplete="off" spellcheck="false"></div>
-      </div>
-    </section>
+      <section class="card">
+        <div class="card-head"><h2>Grandparents</h2><span class="group-status" data-status-for="grandparents"></span></div>
+        <div class="field">
+          <span class="field-label" data-label="brideGrandparents">Bride's grandparents</span>
+          <div class="multi" data-multi="brideGrandparents"><input type="text" placeholder="Add a name" autocapitalize="words" autocomplete="off" spellcheck="false"></div>
+        </div>
+        <div class="field">
+          <span class="field-label" data-label="groomGrandparents">Groom's grandparents</span>
+          <div class="multi" data-multi="groomGrandparents"><input type="text" placeholder="Add a name" autocapitalize="words" autocomplete="off" spellcheck="false"></div>
+        </div>
+      </section>
 
-    <section class="group-card">
-      <div class="group-head"><h2>Extended family</h2><span class="group-status" data-status-for="extended"></span></div>
-      <p class="hint">Aunts, uncles, and cousins.</p>
-      <div class="field-block">
-        <span class="lbl" data-label="brideExtended">Bride&#8217;s family</span>
-        <div class="multi" data-multi="brideExtended"><input class="field" type="text" placeholder="Add a name" autocapitalize="words" autocomplete="off" spellcheck="false"></div>
-      </div>
-      <div class="field-block">
-        <span class="lbl" data-label="groomExtended">Groom&#8217;s family</span>
-        <div class="multi" data-multi="groomExtended"><input class="field" type="text" placeholder="Add a name" autocapitalize="words" autocomplete="off" spellcheck="false"></div>
-      </div>
-    </section>
+      <section class="card">
+        <div class="card-head"><h2>Extended family</h2><span class="group-status" data-status-for="extended"></span></div>
+        <p class="hint">Aunts, uncles, and cousins.</p>
+        <div class="field">
+          <span class="field-label" data-label="brideExtended">Bride's family</span>
+          <div class="multi" data-multi="brideExtended"><input type="text" placeholder="Add a name" autocapitalize="words" autocomplete="off" spellcheck="false"></div>
+        </div>
+        <div class="field">
+          <span class="field-label" data-label="groomExtended">Groom's family</span>
+          <div class="multi" data-multi="groomExtended"><input type="text" placeholder="Add a name" autocapitalize="words" autocomplete="off" spellcheck="false"></div>
+        </div>
+      </section>
 
-    <section class="group-card">
-      <div class="group-head"><h2>Wedding party</h2><span class="group-status" data-status-for="party,officiant"></span></div>
-      <div class="field-block">
-        <span class="lbl" data-label="bridesmaids">Bridesmaids</span>
-        <div class="multi" data-multi="bridesmaids"><input class="field" type="text" placeholder="Add a name" autocapitalize="words" autocomplete="off" spellcheck="false"></div>
-      </div>
-      <div class="field-block">
-        <span class="lbl" data-label="groomsmen">Groomsmen</span>
-        <div class="multi" data-multi="groomsmen"><input class="field" type="text" placeholder="Add a name" autocapitalize="words" autocomplete="off" spellcheck="false"></div>
-      </div>
-      <div class="field-block">
-        <span class="lbl" data-label="officiant">Officiant</span>
-        <input class="field" type="text" data-key="officiant" placeholder="First name" autocapitalize="words" autocomplete="off" spellcheck="false">
-      </div>
-      <button type="button" class="text-danger" id="clearBtn">Clear all names</button>
-    </section>
-  </section>
-</div>
-
-<div id="scrim" class="scrim" hidden></div>
-<div id="sheet" class="sheet" tabindex="-1" hidden>
-  <div class="grab" aria-hidden="true"></div>
-  <div id="sheetShot">
-    <h2 id="shotHeading">Shot</h2>
-    <p class="sub" id="shotSub"></p>
-    <label class="flabel" for="shotNames">Names to call</label>
-    <input class="field" id="shotNames" type="text" placeholder="Add names, separated by commas" autocomplete="off" spellcheck="false">
-    <label class="flabel" for="shotNote">Note</label>
-    <textarea class="area" id="shotNote" rows="3" placeholder="Add a note for this shot"></textarea>
-    <div class="include-row">
-      <span>Include this shot</span>
-      <button type="button" class="sw" id="shotInclude" role="switch" aria-checked="true" aria-label="Include this shot"><span class="sw-track"><span class="sw-knob"></span></span></button>
+      <section class="card">
+        <div class="card-head"><h2>Wedding party</h2><span class="group-status" data-status-for="party,officiant"></span></div>
+        <div class="field">
+          <span class="field-label" data-label="bridesmaids">Bridesmaids</span>
+          <div class="multi" data-multi="bridesmaids"><input type="text" placeholder="Add a name" autocapitalize="words" autocomplete="off" spellcheck="false"></div>
+        </div>
+        <div class="field">
+          <span class="field-label" data-label="groomsmen">Groomsmen</span>
+          <div class="multi" data-multi="groomsmen"><input type="text" placeholder="Add a name" autocapitalize="words" autocomplete="off" spellcheck="false"></div>
+        </div>
+        <div class="field">
+          <span class="field-label" data-label="officiant">Officiant</span>
+          <input type="text" data-key="officiant" placeholder="First name" autocapitalize="words" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="actions">
+          <button type="button" class="btn secondary" id="clearBtn">Clear all names</button>
+        </div>
+      </section>
     </div>
-    <div class="move-row">
-      <button type="button" class="btn-mist" id="shotUp">Move up</button>
-      <button type="button" class="btn-mist" id="shotDown">Move down</button>
-    </div>
-    <button type="button" class="btn-remove" id="shotRemove" hidden>Remove shot</button>
-  </div>
-  <div id="sheetEdit" hidden>
-    <h2>Edit</h2>
-    <p class="sync" id="syncText" hidden></p>
-    <button type="button" class="menu-link" id="familyBtn">Family names</button>
-    <label class="flabel" for="customShotInput">Add a shot</label>
-    <div class="add-row">
-      <input class="field" id="customShotInput" type="text" placeholder="Names or a description" autocomplete="off">
-      <button type="button" class="btn-mist" id="addCustom">Add</button>
-    </div>
-    <label class="flabel" for="sortMode">Order</label>
-    <select class="select" id="sortMode">
-      <option value="default">Default (ceremony flow)</option>
-      <option value="largest">Largest first</option>
-      <option value="smallest">Smallest first</option>
-      <option value="efficient">Groom side first</option>
-      <option value="efficient-bride">Bride side first</option>
-      <option value="custom">Custom order</option>
-    </select>
-    <label class="flabel" for="eventNotes" style="margin-top:16px">Event notes</label>
-    <textarea class="area" id="eventNotes" rows="3" placeholder="Family dynamics, people to keep apart, mobility, anything to remember on the day."></textarea>
-    <p class="flabel">Shot groups</p>
-    <div id="groupToggles"></div>
-    <label class="flabel" for="passSetting">Passphrase</label>
-    <input class="field" id="passSetting" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Optional">
-    <p class="hint">Leave blank and the link opens straight onto the list.</p>
-    <div class="stack-btns">
-      <button type="button" class="btn-mist" id="printBtn">Print</button>
-      <button type="button" class="btn-mist" id="copyBtn">Copy as text</button>
-      <button type="button" class="btn-mist" id="copyLinkEdit">Copy family link</button>
-      <a class="menu-link" href="admin.html">All events</a>
-    </div>
-  </div>
-  <div id="sheetConfirm" hidden>
-    <h2>Remove this shot?</h2>
-    <p class="confirm-copy">This custom shot will leave the list.</p>
-    <div class="move-row">
-      <button type="button" class="btn btn-primary" id="confirmRemove">Remove</button>
-      <button type="button" class="btn btn-skip" id="confirmCancel">Cancel</button>
+
+    <div class="shots stack">
+      <section class="card controls">
+        <div class="card-head"><h2>Shot list</h2><span class="count"><strong id="shotCount">0</strong> shots</span></div>
+        <p id="missingNote"></p>
+        <button type="button" class="text-btn" id="addEventNotes">Add notes</button>
+        <div id="eventNotesWrap" hidden>
+          <label class="field-label" for="eventNotes">Notes</label>
+          <textarea id="eventNotes" rows="3" placeholder="Family dynamics, people to keep apart, mobility, anything to remember on the day."></textarea>
+        </div>
+        <details class="group-panel" id="groupDetails">
+          <summary><span id="groupSummary">Shot groups, all on</span><span class="chev" aria-hidden="true"></span></summary>
+          <div class="groups" id="groupToggles"></div>
+        </details>
+        <div class="sort-bar">
+          <label class="field-label" for="sortMode">Order</label>
+          <select id="sortMode">
+            <option value="default">Default (ceremony flow)</option>
+            <option value="efficient">Efficient (groom side, then bride)</option>
+            <option value="efficient-bride">Efficient (bride side, then groom)</option>
+            <option value="largest">Largest groups first</option>
+            <option value="smallest">Smallest groups first</option>
+            <option value="custom">Custom order: drag or use the arrows</option>
+          </select>
+        </div>
+      </section>
+      <ul class="shot-list" id="shotList"></ul>
+      <section class="card list-tools">
+        <div class="custom-add">
+          <input type="text" id="customShotInput" placeholder="Add a custom shot" aria-label="Custom shot" autocapitalize="sentences">
+          <button type="button" class="btn secondary" id="addCustom">Add</button>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" id="printBtn">Print</button>
+          <button type="button" class="btn secondary" id="copyBtn">Copy as text</button>
+        </div>
+      </section>
     </div>
   </div>
 </div>
-
+<div class="toast" id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
-<script src="formals-logic.js"></script>
 <script>
-(function () {
-  const L = window.FormalsLogic;
-  const SUPABASE_URL = 'https://qhdzskmkijxfxxbsotkv.supabase.co';
-  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFoZHpza21raWp4Znh4YnNvdGt2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0NzEyMzIsImV4cCI6MjA5MjA0NzIzMn0.Rkua9orChlAIcv9zfDHfpitqWKshpP-fDKTElkkB8k4';
-  const params = new URLSearchParams(location.search);
-  const slug = (params.get('e') || params.get('event') || '').trim();
-  const cloudConfigured = SUPABASE_URL.startsWith('http') && !SUPABASE_URL.includes('YOUR_');
-  const cloudMode = !!slug && cloudConfigured;
-  const STORAGE_KEY = slug ? 'weddingShotList_' + slug : 'weddingShotList_v1';
+  const DEFAULT_ROLE_LABELS = {
+    bride: 'Bride',
+    groom: 'Groom',
+    brideMom: 'Mom',
+    brideDad: 'Dad',
+    groomMom: 'Mom',
+    groomDad: 'Dad',
+    officiant: 'Officiant',
+  };
+  const GROUP_IDS = ['couple', 'brideParents', 'groomParents', 'siblings', 'grandparents', 'extended', 'party', 'officiant'];
+  const STEP_ROLES = ['Stepdad', 'Stepmom', 'Step-parent'];
+  const ARRAY_KEYS = ['brideSiblings', 'groomSiblings', 'brideGrandparents', 'groomGrandparents', 'brideExtended', 'groomExtended', 'bridesmaids', 'groomsmen', 'brideStepSiblings', 'groomStepSiblings', 'custom', 'customOrder'];
 
-  let state = L.blankState();
+  function blankState() {
+    return {
+      bride: '', groom: '',
+      brideMom: '', brideDad: '',
+      groomMom: '', groomDad: '',
+      officiant: '',
+      brideSiblings: [], groomSiblings: [],
+      brideGrandparents: [], groomGrandparents: [],
+      brideExtended: [], groomExtended: [],
+      bridesmaids: [], groomsmen: [],
+      brideStepParents: [], groomStepParents: [],
+      brideStepSiblings: [], groomStepSiblings: [],
+      brideParentsStatus: 'together',
+      groomParentsStatus: 'together',
+      roleLabels: {},
+      groupsOff: {},
+      eventNotes: '',
+      shotNotes: {},
+      disabled: {},
+      custom: [],
+      sortMode: 'default',
+      customOrder: [],
+      eventDate: '',
+    };
+  }
+
+  let state = blankState();
   let coupleNames = '';
-  let view = 'list';
-  let unlocked = false;
-  let sheetMode = null;
-  let sheetShotId = null;
-  let pendingRemove = null;
-  let doneExpanded = false;
-  let lastPlateId = null;
-  let scrollPlate = false;
-  let liveMute = false;
-  let sortableInstance = null;
-  let db = null;
-  let saveTimer = null;
-  let lastRemotePayload = null;
-  let isApplyingRemote = false;
-  let pointers = 0;
-  let queuedRemote = null;
-  let undoFn = null;
-  let undoTimer = null;
-  let undoPaused = false;
-  let wakeSentinel = null;
+  let notesOpen = false;
+  const openNoteIds = new Set();
 
-  const $ = (id) => document.getElementById(id);
-  function reduced() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
-  function canDrag() {
-    return typeof Sortable !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  }
-  function sideName(side) {
-    return String(state[side] || '').trim() || L.rolePlain(state, side);
-  }
-  function shotsNow() { return L.orderShots(state, L.buildShots(state)); }
-  function isOff(s) { return !!state.disabled[s.id]; }
-  function isDone(s) { return !!state.done[s.id] && !state.disabled[s.id]; }
-  function unlockKey() { return 'formals-unlock:' + STORAGE_KEY; }
-  function sessionMatches() {
-    try { return sessionStorage.getItem(unlockKey()) === state.passphrase; } catch (e) { return false; }
-  }
-  function needsPass() {
-    if (!String(state.passphrase || '').trim()) return false;
-    if (unlocked && sessionMatches()) return false;
-    if (sessionMatches()) return false;
-    return true;
+  function customText(c) {
+    if (typeof c === 'string') return c;
+    if (c && typeof c === 'object' && typeof c.text === 'string') return c.text;
+    return '';
   }
 
-  function adopt(data) { state = L.adopt(data); }
-  function saveLocal() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  function normalizeStepParents(list) {
+    if (!Array.isArray(list)) return [];
+    return list.map((p, i) => {
+      if (!p || typeof p !== 'object') return null;
+      const pairsWith = p.pairsWith === 'dad' ? 'dad' : 'mom';
+      const role = STEP_ROLES.includes(p.role) ? p.role : (pairsWith === 'dad' ? 'Stepmom' : 'Stepdad');
+      return {
+        id: String(p.id || ('sp' + i)),
+        name: String(p.name || ''),
+        pairsWith,
+        role,
+      };
+    }).filter(Boolean);
   }
-  function loadLocal() {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      adopt(saved ? JSON.parse(saved) : {});
-    } catch (e) { adopt({}); }
+
+  function normalizeState() {
+    ARRAY_KEYS.forEach(k => {
+      if (!Array.isArray(state[k])) state[k] = [];
+    });
+    ['bride', 'groom', 'brideMom', 'brideDad', 'groomMom', 'groomDad', 'officiant', 'eventDate', 'eventNotes', 'sortMode'].forEach(k => {
+      if (typeof state[k] !== 'string') state[k] = '';
+    });
+    if (!state.sortMode) state.sortMode = 'default';
+    if (state.brideParentsStatus !== 'separate') state.brideParentsStatus = 'together';
+    if (state.groomParentsStatus !== 'separate') state.groomParentsStatus = 'together';
+    if (!state.disabled || typeof state.disabled !== 'object' || Array.isArray(state.disabled)) state.disabled = {};
+    if (!state.shotNotes || typeof state.shotNotes !== 'object' || Array.isArray(state.shotNotes)) state.shotNotes = {};
+    if (!state.roleLabels || typeof state.roleLabels !== 'object' || Array.isArray(state.roleLabels)) state.roleLabels = {};
+    if (!state.groupsOff || typeof state.groupsOff !== 'object' || Array.isArray(state.groupsOff)) state.groupsOff = {};
+    state.brideStepParents = normalizeStepParents(state.brideStepParents);
+    state.groomStepParents = normalizeStepParents(state.groomStepParents);
+    state.custom = state.custom.map(customText).map(t => t.trim()).filter(Boolean);
+    state.eventNotes = String(state.eventNotes || '');
+    Object.keys(state.shotNotes).forEach(k => {
+      state.shotNotes[k] = String(state.shotNotes[k] || '');
+      if (!state.shotNotes[k].trim()) delete state.shotNotes[k];
+    });
   }
-  function setSync(msg, kind) {
-    const el = $('syncText');
-    if (!el) return;
-    el.textContent = msg || '';
-    el.className = 'sync' + (kind ? ' ' + kind : '');
-    el.hidden = !msg;
-    if (kind === 'err' && $('sheet').hidden) showToast('Not saved');
+
+  function rolePlain(key) {
+    const custom = state.roleLabels && String(state.roleLabels[key] || '').trim();
+    return custom || DEFAULT_ROLE_LABELS[key] || key;
   }
-  function saveState() {
-    if (isApplyingRemote) return;
-    saveLocal();
-    scheduleCloudSave();
+
+  function esc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
   }
-  function scheduleCloudSave() {
-    if (!cloudMode || isApplyingRemote) return;
-    clearTimeout(saveTimer);
-    setSync('Saving');
-    saveTimer = setTimeout(async () => {
-      try {
-        const payload = JSON.parse(JSON.stringify(state));
-        const { error } = await db.from('events').update({ data: payload, updated_at: new Date().toISOString() }).eq('slug', slug);
-        if (error) throw error;
-        lastRemotePayload = JSON.stringify(payload);
-        setSync('Saved');
-      } catch (e) {
-        console.error('Cloud save failed:', e);
-        setSync('Not saved', 'err');
-        setTimeout(scheduleCloudSave, 3000);
-      }
-    }, 800);
+
+  function personName(key) {
+    const val = String(state[key] || '').trim();
+    if (val) return esc(val);
+    return `<span class="missing" data-need="${esc(key)}">${esc(rolePlain(key))}</span>`;
   }
-  async function loadCloud() {
-    setSync('Loading');
-    try {
-      const { data, error } = await db.from('events').select('data, couple_names').eq('slug', slug).maybeSingle();
-      if (error) throw error;
-      if (data && data.data && typeof data.data === 'object' && Object.keys(data.data).length) {
-        adopt(data.data);
-        lastRemotePayload = JSON.stringify(data.data);
-      } else if (!data) {
-        await db.from('events').insert({ slug, data: {} });
-        adopt({});
-      } else {
-        adopt(data.data || {});
-      }
-      coupleNames = (data && data.couple_names) ? data.couple_names : '';
-      saveLocal();
-      setSync('Saved');
-    } catch (e) {
-      console.error('Cloud load failed:', e);
-      setSync('Offline', 'err');
-      loadLocal();
-    }
+
+  function listNames(arr, fallback) {
+    if (!arr || !arr.length) return `<span class="missing">${esc(fallback)}</span>`;
+    return arr.map(n => esc(n)).join(' &amp; ');
   }
-  function applyRemote(data, names) {
-    const y = window.scrollY;
-    isApplyingRemote = true;
-    adopt(data || {});
-    if (names) coupleNames = names;
-    saveLocal();
-    render();
-    if (view === 'list') window.scrollTo(0, y);
-    isApplyingRemote = false;
-    setSync('Updated');
+
+  function parentsTogether(side) {
+    return state[side + 'ParentsStatus'] !== 'separate';
   }
-  function subscribeRealtime() {
-    if (!cloudMode) return;
-    db.channel('event-' + slug).on('postgres_changes',
-      { event: 'UPDATE', schema: 'public', table: 'events', filter: 'slug=eq.' + slug },
-      (payload) => {
-        const incoming = JSON.stringify((payload.new && payload.new.data) || {});
-        if (incoming === lastRemotePayload) return;
-        lastRemotePayload = incoming;
-        const pack = { data: payload.new.data || {}, names: payload.new.couple_names || '' };
-        if (pointers > 0) { queuedRemote = pack; return; }
-        applyRemote(pack.data, pack.names);
-      }
-    ).subscribe();
+
+  function parentPair(side) {
+    if (!parentsTogether(side)) return '';
+    return `${personName(side + 'Mom')} + ${personName(side + 'Dad')}`;
+  }
+
+  function toTitleCase(s) {
+    return String(s || '').toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase());
   }
 
   function formatEventDate(iso) {
@@ -968,128 +1012,566 @@
     if (!m) return '';
     const dt = new Date(+m[1], +m[2] - 1, +m[3]);
     if (isNaN(dt.getTime())) return '';
-    const opts = { weekday: 'long', month: 'long', day: 'numeric' };
-    if (dt.getFullYear() !== new Date().getFullYear()) opts.year = 'numeric';
-    return dt.toLocaleDateString('en-US', opts);
+    return dt.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
   }
-  function titleText() { return L.eventTitle(state, coupleNames); }
+
   function updateHeader() {
-    const title = titleText();
-    const date = formatEventDate(state.eventDate);
-    $('eventTitle').textContent = title;
-    $('setupTitle').textContent = title;
-    $('navTitle').textContent = title;
-    $('setupNavTitle').textContent = title;
-    $('coverTitle').textContent = title;
-    ['eventDate', 'setupDate', 'coverDate'].forEach((id) => {
-      const el = $(id);
-      el.textContent = date;
-      el.hidden = !date;
-    });
-    document.title = 'Formals for ' + title;
+    const titleEl = document.getElementById('headerTitle');
+    const metaEl = document.getElementById('headerMeta');
+    const dateStr = formatEventDate(state.eventDate);
+    titleEl.textContent = coupleNames || 'Formal photos';
+    metaEl.textContent = dateStr;
+    metaEl.hidden = !dateStr;
+    document.title = coupleNames ? `Formal photos for ${coupleNames}` : 'Formal photos';
+    const cd = document.getElementById('countdown');
+    const cdText = countdownText(state.eventDate);
+    cd.textContent = cdText;
+    cd.hidden = !cdText;
   }
+
+  function countdownText(iso) {
+    const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return '';
+    const day = new Date(+m[1], +m[2] - 1, +m[3]);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const days = Math.round((day - today) / 86400000);
+    if (isNaN(days) || days < 0) return '';
+    if (days === 0) return 'Wedding day';
+    if (days === 1) return 'Tomorrow';
+    return `${days} days away`;
+  }
+
+  function groupLabel(id) {
+    const b = rolePlain('bride');
+    const g = rolePlain('groom');
+    if (id === 'couple') return 'Couple';
+    if (id === 'brideParents') return `${b}'s parents`;
+    if (id === 'groomParents') return `${g}'s parents`;
+    if (id === 'siblings') return 'Siblings';
+    if (id === 'grandparents') return 'Grandparents';
+    if (id === 'extended') return 'Extended family';
+    if (id === 'party') return 'Wedding party';
+    if (id === 'officiant') return rolePlain('officiant');
+    return id;
+  }
+
   function applyLabels() {
-    const b = sideName('bride');
-    const g = sideName('groom');
+    const b = rolePlain('bride');
+    const g = rolePlain('groom');
     const map = {
-      bride: L.rolePlain(state, 'bride'),
-      groom: L.rolePlain(state, 'groom'),
-      brideMom: L.rolePlain(state, 'brideMom'),
-      brideDad: L.rolePlain(state, 'brideDad'),
-      groomMom: L.rolePlain(state, 'groomMom'),
-      groomDad: L.rolePlain(state, 'groomDad'),
-      officiant: L.rolePlain(state, 'officiant'),
-      brideSiblings: L.poss(b) + ' siblings',
-      groomSiblings: L.poss(g) + ' siblings',
-      brideGrandparents: L.poss(b) + ' grandparents',
-      groomGrandparents: L.poss(g) + ' grandparents',
-      brideExtended: L.poss(b) + ' family',
-      groomExtended: L.poss(g) + ' family',
+      bride: b,
+      groom: g,
+      brideMom: rolePlain('brideMom'),
+      brideDad: rolePlain('brideDad'),
+      groomMom: rolePlain('groomMom'),
+      groomDad: rolePlain('groomDad'),
+      officiant: rolePlain('officiant'),
+      brideSiblings: `${b}'s siblings`,
+      groomSiblings: `${g}'s siblings`,
+      brideGrandparents: `${b}'s grandparents`,
+      groomGrandparents: `${g}'s grandparents`,
+      brideExtended: `${b}'s family`,
+      groomExtended: `${g}'s family`,
       bridesmaids: 'Bridesmaids',
       groomsmen: 'Groomsmen',
     };
-    document.querySelectorAll('[data-label]').forEach((el) => { el.textContent = map[el.dataset.label] || ''; });
-    document.querySelectorAll('[data-summary-for]').forEach((el) => {
-      const who = el.dataset.summaryFor === 'groom' ? g : b;
-      el.textContent = L.poss(who) + ' step-siblings';
+    document.querySelectorAll('[data-label]').forEach(el => {
+      el.textContent = map[el.dataset.label] || '';
     });
-    document.querySelectorAll('[data-heading]').forEach((el) => {
-      if (el.dataset.heading === 'brideParents') el.textContent = L.poss(b) + ' parents';
-      if (el.dataset.heading === 'groomParents') el.textContent = L.poss(g) + ' parents';
+    document.querySelectorAll('[data-summary-for]').forEach(el => {
+      const title = el.dataset.summaryFor === 'groom' ? g : b;
+      el.textContent = `${title}'s step-siblings`;
     });
-  }
-  function syncOmit() {
-    document.querySelectorAll('[data-omit]').forEach((btn) => {
-      const key = btn.dataset.omit;
-      const on = L.isOmitted(state, key);
-      btn.setAttribute('aria-checked', on ? 'true' : 'false');
-      const field = btn.closest('.parent');
-      if (field) field.classList.toggle('is-omitted', on);
-      const input = field && field.querySelector('input[data-key]');
-      if (input) input.disabled = on;
-      const role = L.rolePlain(state, key);
-      btn.setAttribute('aria-label', on ? role + ' is not attending' : 'Mark ' + role + ' not attending');
+    document.querySelectorAll('[data-heading]').forEach(el => {
+      const key = el.dataset.heading;
+      if (key === 'couple') el.textContent = 'The couple';
+      else if (key === 'brideParents') el.textContent = `${b}'s parents`;
+      else if (key === 'groomParents') el.textContent = `${g}'s parents`;
     });
   }
-  function syncSeparate() {
-    ['bride', 'groom'].forEach((side) => {
-      const on = state[side + 'ParentsStatus'] === 'separate';
-      const box = $(side + 'Separate');
-      const hint = $(side + 'SeparateHint');
-      if (box) box.setAttribute('aria-checked', on ? 'true' : 'false');
-      if (hint) hint.hidden = !on;
+
+  const SUPABASE_URL = 'https://qhdzskmkijxfxxbsotkv.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFoZHpza21raWp4Znh4YnNvdGt2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0NzEyMzIsImV4cCI6MjA5MjA0NzIzMn0.Rkua9orChlAIcv9zfDHfpitqWKshpP-fDKTElkkB8k4';
+
+  const params = new URLSearchParams(location.search);
+  const slug = (params.get('e') || params.get('event') || '').trim();
+  const cloudConfigured = SUPABASE_URL.startsWith('http') && !SUPABASE_URL.includes('YOUR_');
+  const cloudMode = !!slug && cloudConfigured;
+  const STORAGE_KEY = slug ? `weddingShotList_${slug}` : 'weddingShotList_v1';
+
+  let db = null;
+  let saveTimer = null;
+  let lastRemotePayload = null;
+  let isApplyingRemote = false;
+
+  function setStatus(msg, kind) {
+    const el = document.getElementById('syncStatus');
+    const text = document.getElementById('syncText');
+    if (!el || !text) return;
+    text.textContent = msg;
+    el.hidden = false;
+    el.className = 'sync' + (kind ? ' ' + kind : '');
+  }
+
+  function loadLocal() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) Object.assign(state, blankState(), JSON.parse(saved));
+    } catch (e) {}
+    normalizeState();
+  }
+
+  function saveLocal() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  async function loadCloud() {
+    setStatus('Loading', 'syncing');
+    try {
+      const { data, error } = await db
+        .from('events').select('data, couple_names').eq('slug', slug).maybeSingle();
+      if (error) throw error;
+      if (data && data.data && typeof data.data === 'object' && Object.keys(data.data).length) {
+        Object.assign(state, blankState(), data.data);
+        lastRemotePayload = JSON.stringify(data.data);
+      } else if (!data) {
+        await db.from('events').insert({ slug, data: {} });
+      }
+      normalizeState();
+      coupleNames = (data && data.couple_names) ? data.couple_names : '';
+      saveLocal();
+      updateHeader();
+      setStatus('Saved', 'saved');
+      return true;
+    } catch (e) {
+      console.error('Cloud load failed:', e);
+      setStatus('Offline', 'offline');
+      loadLocal();
+      return false;
+    }
+  }
+
+  function scheduleCloudSave() {
+    if (!cloudMode || isApplyingRemote) return;
+    clearTimeout(saveTimer);
+    setStatus('Saving', 'syncing');
+    saveTimer = setTimeout(async () => {
+      try {
+        const payload = JSON.parse(JSON.stringify(state));
+        const { error } = await db
+          .from('events')
+          .update({ data: payload, updated_at: new Date().toISOString() })
+          .eq('slug', slug);
+        if (error) throw error;
+        lastRemotePayload = JSON.stringify(payload);
+        setStatus('Saved', 'saved');
+      } catch (e) {
+        console.error('Cloud save failed:', e);
+        setStatus('Not saved', 'error');
+        setTimeout(scheduleCloudSave, 3000);
+      }
+    }, 800);
+  }
+
+  function subscribeRealtime() {
+    if (!cloudMode) return;
+    db.channel(`event-${slug}`)
+      .on('postgres_changes',
+        { event: 'UPDATE', schema: 'public', table: 'events', filter: `slug=eq.${slug}` },
+        (payload) => {
+          const incoming = JSON.stringify(payload.new.data || {});
+          if (incoming === lastRemotePayload) return;
+          lastRemotePayload = incoming;
+          isApplyingRemote = true;
+          Object.assign(state, blankState(), payload.new.data || {});
+          normalizeState();
+          saveLocal();
+          renderAll();
+          updateHeader();
+          isApplyingRemote = false;
+          setStatus('Updated', 'saved');
+        }
+      ).subscribe();
+  }
+
+  function saveState() {
+    if (isApplyingRemote) return;
+    saveLocal();
+    scheduleCloudSave();
+  }
+
+  function shotSize(text) {
+    const plain = String(text).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'");
+    return plain.split(/\s*[+&,]\s*/).filter(Boolean).length;
+  }
+
+  function stepShots(side) {
+    const shots = [];
+    const person = personName(side);
+    const couple = `${personName('bride')} + ${personName('groom')}`;
+    const personRole = rolePlain(side);
+    (state[side + 'StepParents'] || []).forEach(sp => {
+      const name = String(sp.name || '').trim();
+      if (!name) return;
+      const bioKey = side + (sp.pairsWith === 'dad' ? 'Dad' : 'Mom');
+      const bio = personName(bioKey);
+      const bioRole = rolePlain(bioKey);
+      const stepRole = sp.role || 'Step-parent';
+      const step = esc(name);
+      shots.push({
+        id: `step_${sp.id}_trio`,
+        side,
+        group: side + 'Parents',
+        label: `${personRole} with ${bioRole} and ${stepRole}`,
+        text: `${person} + ${bio} + ${step}`,
+      });
+      shots.push({
+        id: `step_${sp.id}_couple`,
+        side,
+        group: side + 'Parents',
+        label: `Couple with ${bioRole} and ${stepRole}`,
+        text: `${couple} + ${bio} + ${step}`,
+      });
+      shots.push({
+        id: `step_${sp.id}_solo`,
+        side,
+        group: side + 'Parents',
+        label: `${personRole} with ${stepRole}`,
+        text: `${person} + ${step}`,
+      });
+    });
+    return shots;
+  }
+
+  function siblingShots(side) {
+    const shots = [];
+    const steps = state[side + 'StepSiblings'] || [];
+    const bios = state[side + 'Siblings'] || [];
+    if (!steps.length) return shots;
+    const person = personName(side);
+    const couple = `${personName('bride')} + ${personName('groom')}`;
+    const who = rolePlain(side);
+    shots.push({
+      id: `ss_${side}`,
+      side,
+      group: 'siblings',
+      label: `${who} with step-siblings`,
+      text: `${person} + ${listNames(steps, 'step-siblings')}`,
+    });
+    if (bios.length) {
+      shots.push({
+        id: `ss_${side}_all`,
+        side,
+        group: 'siblings',
+        label: `${who} with all siblings`,
+        text: `${person} + ${listNames([...bios, ...steps], 'siblings')}`,
+      });
+    }
+    shots.push({
+      id: `ss_${side}_couple`,
+      side,
+      group: 'siblings',
+      label: `Couple with ${who}'s step-siblings`,
+      text: `${couple} + ${listNames(steps, 'step-siblings')}`,
+    });
+    return shots;
+  }
+
+  function parentBlock(side) {
+    const shots = [];
+    const person = personName(side);
+    const couple = `${personName('bride')} + ${personName('groom')}`;
+    const who = rolePlain(side);
+    const mom = personName(side + 'Mom');
+    const dad = personName(side + 'Dad');
+    const momRole = rolePlain(side + 'Mom');
+    const dadRole = rolePlain(side + 'Dad');
+    const group = side + 'Parents';
+    const prefix = side === 'bride' ? 'b' : 'c';
+    if (parentsTogether(side)) {
+      const pair = `${mom} + ${dad}`;
+      shots.push({ id: prefix + '1', side, group, label: `${who}'s parents`, text: `${couple} + ${pair}` });
+      shots.push({ id: prefix + '2', side, group, label: `${who} with ${momRole}`, text: `${person} + ${mom}` });
+      shots.push({ id: prefix + '3', side, group, label: `${who} with ${dadRole}`, text: `${person} + ${dad}` });
+      shots.push({ id: prefix + '4', side, group, label: `${who} with both parents`, text: `${person} + ${pair}` });
+    } else {
+      shots.push({ id: prefix + '2', side, group, label: `${who} with ${momRole}`, text: `${person} + ${mom}` });
+      shots.push({ id: prefix + '3', side, group, label: `${who} with ${dadRole}`, text: `${person} + ${dad}` });
+      shots.push({ id: prefix + '1m', side, group, label: `Couple with ${momRole}`, text: `${couple} + ${mom}` });
+      shots.push({ id: prefix + '1d', side, group, label: `Couple with ${dadRole}`, text: `${couple} + ${dad}` });
+    }
+    shots.push(...stepShots(side));
+    return shots;
+  }
+
+  function immediateFamily(side) {
+    const couple = `${personName('bride')} + ${personName('groom')}`;
+    const who = rolePlain(side);
+    const sibs = listNames(state[side + 'Siblings'], `${who}'s siblings`);
+    const group = 'siblings';
+    const id = side === 'bride' ? 'd1' : 'e1';
+    const soloId = side === 'bride' ? 'd2' : 'e2';
+    const shots = [];
+    if (parentsTogether(side)) {
+      shots.push({
+        id,
+        side,
+        group,
+        label: `${who}'s immediate family`,
+        text: `${couple} + ${parentPair(side)} + ${sibs}`,
+      });
+    } else {
+      shots.push({
+        id: id + 'm',
+        side,
+        group,
+        label: `${who}'s family with ${rolePlain(side + 'Mom')}`,
+        text: `${couple} + ${personName(side + 'Mom')} + ${sibs}`,
+      });
+      shots.push({
+        id: id + 'd',
+        side,
+        group,
+        label: `${who}'s family with ${rolePlain(side + 'Dad')}`,
+        text: `${couple} + ${personName(side + 'Dad')} + ${sibs}`,
+      });
+    }
+    shots.push({
+      id: soloId,
+      side,
+      group,
+      label: `${who} with siblings`,
+      text: `${personName(side)} + ${sibs}`,
+    });
+    shots.push(...siblingShots(side));
+    return shots;
+  }
+
+  function buildShots() {
+    const couple = `${personName('bride')} + ${personName('groom')}`;
+    const shots = [
+      { id: 'a1', side: 'both', group: 'couple', label: 'The couple', text: couple },
+    ];
+    const bridePair = parentPair('bride');
+    const groomPair = parentPair('groom');
+    if (bridePair && groomPair) {
+      shots.push({
+        id: 'a2', side: 'both', group: 'couple', label: 'Both families',
+        text: `${couple} + ${bridePair} + ${groomPair}`,
+      });
+    }
+    shots.push(...parentBlock('bride'));
+    shots.push(...parentBlock('groom'));
+    shots.push(...immediateFamily('bride'));
+    shots.push(...immediateFamily('groom'));
+
+    const allSibs = [
+      ...state.brideSiblings, ...state.brideStepSiblings,
+      ...state.groomSiblings, ...state.groomStepSiblings,
+    ];
+    shots.push({
+      id: 'f1', side: 'both', group: 'siblings', label: 'All siblings',
+      text: `${couple} + ${listNames(allSibs, 'all siblings')}`,
+    });
+    shots.push({
+      id: 'g1', side: 'bride', group: 'grandparents', label: `${rolePlain('bride')}'s grandparents`,
+      text: `${couple} + ${listNames(state.brideGrandparents, `${rolePlain('bride')}'s grandparents`)}`,
+    });
+    shots.push({
+      id: 'g2', side: 'groom', group: 'grandparents', label: `${rolePlain('groom')}'s grandparents`,
+      text: `${couple} + ${listNames(state.groomGrandparents, `${rolePlain('groom')}'s grandparents`)}`,
+    });
+
+    function extended(side, id) {
+      const parts = [couple];
+      const pair = parentPair(side);
+      if (pair) parts.push(pair);
+      parts.push(listNames(state[side + 'Siblings'], `${rolePlain(side)}'s siblings`));
+      parts.push(listNames(state[side + 'Extended'], `${rolePlain(side)}'s extended family`));
+      return {
+        id,
+        side,
+        group: 'extended',
+        label: `${rolePlain(side)}'s extended family`,
+        text: parts.join(' + '),
+      };
+    }
+    shots.push(extended('bride', 'g3'));
+    shots.push(extended('groom', 'g4'));
+    shots.push({
+      id: 'h1', side: 'both', group: 'party', label: 'Full wedding party',
+      text: `${couple} + ${listNames(state.bridesmaids, 'bridesmaids')} + ${listNames(state.groomsmen, 'groomsmen')}`,
+    });
+    shots.push({
+      id: 'h2', side: 'bride', group: 'party', label: `${rolePlain('bride')} with bridesmaids`,
+      text: `${personName('bride')} + ${listNames(state.bridesmaids, 'bridesmaids')}`,
+    });
+    shots.push({
+      id: 'h3', side: 'groom', group: 'party', label: `${rolePlain('groom')} with groomsmen`,
+      text: `${personName('groom')} + ${listNames(state.groomsmen, 'groomsmen')}`,
+    });
+    shots.push({
+      id: 'i1', side: 'both', group: 'officiant', label: `With the ${rolePlain('officiant')}`,
+      text: `${couple} + ${personName('officiant')}`,
+    });
+
+    state.custom.forEach((c, i) => {
+      const text = customText(c);
+      shots.push({
+        id: 'custom_' + i,
+        side: 'both',
+        group: 'custom',
+        label: 'Custom',
+        text: esc(text),
+        plain: text,
+        custom: true,
+        customIndex: i,
+      });
+    });
+
+    return shots.filter(s => s.group === 'custom' || !state.groupsOff[s.group]);
+  }
+
+  function getOrderedShots() {
+    const shots = buildShots();
+    shots.forEach(s => { s.count = shotSize(s.text); });
+    const mode = state.sortMode || 'default';
+    let sorted;
+    if (mode === 'largest') {
+      sorted = shots.slice().sort((a, b) => b.count - a.count);
+    } else if (mode === 'smallest') {
+      sorted = shots.slice().sort((a, b) => a.count - b.count);
+    } else if (mode === 'efficient' || mode === 'efficient-bride') {
+      const firstSide = mode === 'efficient-bride' ? 'bride' : 'groom';
+      const secondSide = firstSide === 'groom' ? 'bride' : 'groom';
+      const bySide = (side) => shots.filter(s => s.side === side).sort((a, b) => b.count - a.count);
+      sorted = [...bySide('both'), ...bySide(firstSide), ...bySide(secondSide)];
+    } else if (mode === 'custom') {
+      let order = (state.customOrder || []).slice();
+      shots.forEach(s => { if (!order.includes(s.id)) order.push(s.id); });
+      order = order.filter(id => shots.some(s => s.id === id));
+      const rank = id => { const i = order.indexOf(id); return i === -1 ? Infinity : i; };
+      sorted = shots.slice().sort((a, b) => rank(a.id) - rank(b.id));
+    } else {
+      sorted = shots;
+    }
+    const enabled = sorted.filter(s => !state.disabled[s.id]);
+    const disabled = sorted.filter(s => state.disabled[s.id]);
+    return [...enabled, ...disabled];
+  }
+
+  let sortableInstance = null;
+  function applyDragSort() {
+    if (sortableInstance) { sortableInstance.destroy(); sortableInstance = null; }
+    if ((state.sortMode || 'default') !== 'custom') return;
+    if (typeof Sortable === 'undefined') return;
+    const ul = document.getElementById('shotList');
+    sortableInstance = Sortable.create(ul, {
+      handle: '.drag-handle',
+      animation: 150,
+      onEnd: () => {
+        state.customOrder = Array.from(ul.querySelectorAll('.shot')).map(li => li.dataset.shotId);
+        saveState();
+        setStatus('Saved', 'saved');
+      },
     });
   }
+
+  function moveShot(id, dir) {
+    const visual = getOrderedShots();
+    const enabled = visual.filter(s => !state.disabled[s.id]).map(s => s.id);
+    const i = enabled.indexOf(id);
+    if (i < 0) return;
+    const j = i + dir;
+    if (j < 0 || j >= enabled.length) return;
+    const next = enabled.slice();
+    const tmp = next[i];
+    next[i] = next[j];
+    next[j] = tmp;
+    const disabledIds = visual.filter(s => state.disabled[s.id]).map(s => s.id);
+    state.sortMode = 'custom';
+    state.customOrder = [...next, ...disabledIds];
+    saveState();
+    renderShots();
+  }
+
+  function shiftIndexedId(id, removedIndex) {
+    const m = String(id).match(/^custom_(\d+)$/);
+    if (!m) return id;
+    const i = +m[1];
+    if (i === removedIndex) return null;
+    if (i > removedIndex) return 'custom_' + (i - 1);
+    return id;
+  }
+
+  function removeCustom(index) {
+    state.custom.splice(index, 1);
+    const notes = {};
+    Object.keys(state.shotNotes).forEach(k => {
+      const nk = shiftIndexedId(k, index);
+      if (nk) notes[nk] = state.shotNotes[k];
+    });
+    state.shotNotes = notes;
+    const disabled = {};
+    Object.keys(state.disabled).forEach(k => {
+      const nk = shiftIndexedId(k, index);
+      if (nk) disabled[nk] = true;
+    });
+    state.disabled = disabled;
+    state.customOrder = (state.customOrder || []).map(id => shiftIndexedId(id, index)).filter(Boolean);
+    saveState();
+    renderShots();
+  }
+
   function renderInputs() {
-    document.querySelectorAll('input[data-key]').forEach((input) => {
+    document.querySelectorAll('input[data-key]').forEach(input => {
       if (document.activeElement === input) return;
       input.value = state[input.dataset.key] || '';
     });
-    document.querySelectorAll('[data-role]').forEach((input) => {
+    document.querySelectorAll('[data-role]').forEach(input => {
       if (document.activeElement === input) return;
       input.value = (state.roleLabels && state.roleLabels[input.dataset.role]) || '';
     });
     document.querySelectorAll('[data-multi]').forEach(renderMulti);
   }
-  function toTitleCase(s) {
-    return String(s || '').toLowerCase().replace(/\b([a-z])/g, (c) => c.toUpperCase());
-  }
+
   function renderMulti(container) {
     const key = container.dataset.multi;
-    if (container.contains(document.activeElement) && document.activeElement.classList.contains('chip-edit')) return;
     const values = state[key] || [];
-    container.querySelectorAll('.chip, .chip-edit').forEach((c) => c.remove());
+    container.querySelectorAll('.chip, .chip-edit').forEach(c => c.remove());
     const input = container.querySelector('input');
-    values.forEach((name) => {
+    values.forEach(name => {
       const chip = document.createElement('span');
       chip.className = 'chip';
       const nameBtn = document.createElement('button');
       nameBtn.type = 'button';
       nameBtn.className = 'chip-name';
       nameBtn.textContent = name;
-      nameBtn.setAttribute('aria-label', 'Rename ' + name);
+      nameBtn.setAttribute('aria-label', `Rename ${name}`);
       nameBtn.addEventListener('mousedown', (e) => e.preventDefault());
       nameBtn.addEventListener('click', () => beginChipEdit(container, key, name, chip));
       const remove = document.createElement('button');
       remove.type = 'button';
-      remove.className = 'chip-x';
-      remove.textContent = '\u00d7';
-      remove.setAttribute('aria-label', 'Remove ' + name);
+      remove.textContent = '×';
+      remove.setAttribute('aria-label', `Remove ${name}`);
       remove.addEventListener('click', () => {
-        state[key] = state[key].filter((n) => n !== name);
+        state[key] = state[key].filter(n => n !== name);
         saveState();
-        render();
+        renderMulti(container);
+        renderShots();
       });
       chip.append(nameBtn, remove);
       container.insertBefore(chip, input);
     });
   }
+
   function beginChipEdit(container, key, name, chip) {
     const editor = document.createElement('input');
     editor.type = 'text';
-    editor.className = 'field chip-edit';
+    editor.className = 'chip-edit';
     editor.value = name;
-    editor.setAttribute('aria-label', 'Rename ' + name);
+    editor.setAttribute('aria-label', `Rename ${name}`);
     chip.replaceWith(editor);
     editor.focus();
     editor.select();
@@ -1099,10 +1581,11 @@
       closed = true;
       const next = toTitleCase(editor.value.trim());
       if (next && next !== name && !(state[key] || []).includes(next)) {
-        state[key] = state[key].map((n) => n === name ? next : n);
+        state[key] = state[key].map(n => n === name ? next : n);
         saveState();
       }
-      render();
+      renderMulti(container);
+      renderShots();
     };
     editor.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { e.preventDefault(); commit(); }
@@ -1110,19 +1593,19 @@
     });
     setTimeout(() => editor.addEventListener('blur', commit), 200);
   }
+
   function renderStepLists() {
-    ['bride', 'groom'].forEach((side) => {
-      const root = $(side + 'StepList');
-      if (root.contains(document.activeElement)) return;
+    ['bride', 'groom'].forEach(side => {
+      const root = document.getElementById(side + 'StepList');
       const list = state[side + 'StepParents'] || [];
-      root.replaceChildren();
-      list.forEach((sp) => {
+      root.innerHTML = '';
+      list.forEach(sp => {
         const row = document.createElement('div');
         row.className = 'step-row';
         row.dataset.id = sp.id;
         const name = document.createElement('input');
         name.type = 'text';
-        name.className = 'field name';
+        name.className = 'name';
         name.placeholder = 'First name';
         name.value = sp.name || '';
         name.autocapitalize = 'words';
@@ -1132,9 +1615,9 @@
         const controls = document.createElement('div');
         controls.className = 'step-controls';
         const role = document.createElement('select');
-        role.className = 'select role';
+        role.className = 'role';
         role.setAttribute('aria-label', 'What to call this step-parent');
-        L.STEP_ROLES.forEach((r) => {
+        STEP_ROLES.forEach(r => {
           const opt = document.createElement('option');
           opt.value = r;
           opt.textContent = r;
@@ -1142,14 +1625,12 @@
           role.append(opt);
         });
         const pairs = document.createElement('select');
-        pairs.className = 'select pairs';
+        pairs.className = 'pairs';
         pairs.setAttribute('aria-label', 'Which parent they are with');
-        [['mom', 'Mom'], ['dad', 'Dad']].forEach(([value, which]) => {
-          const key = side + which;
+        [['mom', `With ${rolePlain(side + 'Mom')}`], ['dad', `With ${rolePlain(side + 'Dad')}`]].forEach(([value, label]) => {
           const opt = document.createElement('option');
           opt.value = value;
-          const label = 'With ' + L.rolePlain(state, key);
-          opt.textContent = L.isOmitted(state, key) ? label + ' (not attending)' : label;
+          opt.textContent = label;
           if (value === sp.pairsWith) opt.selected = true;
           pairs.append(opt);
         });
@@ -1159,22 +1640,17 @@
         remove.className = 'text-danger remove-step';
         remove.textContent = 'Remove';
         row.append(name, controls, remove);
-        const bioKey = side + (sp.pairsWith === 'dad' ? 'Dad' : 'Mom');
-        if (L.isOmitted(state, bioKey) && String(sp.name || '').trim()) {
-          const note = document.createElement('p');
-          note.className = 'hint';
-          note.textContent = 'Photographed on their own. ' + L.rolePlain(state, bioKey) + ' is not attending.';
-          row.append(note);
-        }
         root.append(row);
       });
-      const hint = $(side + 'StepHint');
-      if (hint) hint.hidden = !list.some((sp) => String(sp.name || '').trim());
+      const hint = document.getElementById(side + 'StepHint');
+      if (hint) hint.hidden = !list.some(sp => String(sp.name || '').trim());
     });
   }
+
   function stepById(side, id) {
-    return (state[side + 'StepParents'] || []).find((sp) => sp.id === id);
+    return (state[side + 'StepParents'] || []).find(sp => sp.id === id);
   }
+
   function bindStepList(root) {
     const side = root.dataset.side;
     root.addEventListener('input', (e) => {
@@ -1183,7 +1659,9 @@
       if (!sp) return;
       sp.name = e.target.value;
       saveState();
-      render();
+      const hint = document.getElementById(side + 'StepHint');
+      if (hint) hint.hidden = !(state[side + 'StepParents'] || []).some(p => String(p.name || '').trim());
+      renderShots();
     });
     root.addEventListener('focusout', (e) => {
       if (!e.target.classList.contains('name')) return;
@@ -1194,641 +1672,466 @@
         sp.name = titled;
         e.target.value = titled;
         saveState();
-        render();
+        renderShots();
       }
     });
     root.addEventListener('change', (e) => {
       const sp = stepById(side, e.target.closest('.step-row').dataset.id);
       if (!sp) return;
-      if (e.target.classList.contains('role')) sp.role = e.target.value;
-      else if (e.target.classList.contains('pairs')) {
+      if (e.target.classList.contains('role')) {
+        sp.role = e.target.value;
+      } else if (e.target.classList.contains('pairs')) {
         const next = e.target.value === 'dad' ? 'dad' : 'mom';
         const auto = { mom: 'Stepdad', dad: 'Stepmom' };
         if (!sp.role || sp.role === auto[sp.pairsWith]) sp.role = auto[next];
         sp.pairsWith = next;
+        renderStepLists();
       }
       saveState();
-      render();
+      renderShots();
     });
     root.addEventListener('click', (e) => {
       const btn = e.target.closest('.remove-step');
       if (!btn) return;
       const id = btn.closest('.step-row').dataset.id;
-      state[side + 'StepParents'] = state[side + 'StepParents'].filter((sp) => sp.id !== id);
-      ['trio', 'couple', 'solo'].forEach((kind) => {
-        const shotId = 'step_' + id + '_' + kind;
+      state[side + 'StepParents'] = state[side + 'StepParents'].filter(sp => sp.id !== id);
+      ['trio', 'couple', 'solo'].forEach(kind => {
+        const shotId = `step_${id}_${kind}`;
         delete state.disabled[shotId];
         delete state.shotNotes[shotId];
-        delete state.done[shotId];
-        delete state.callOverrides[shotId];
       });
-      state.customOrder = (state.customOrder || []).filter((shotId) => !shotId.startsWith('step_' + id + '_'));
+      state.customOrder = (state.customOrder || []).filter(shotId => !shotId.startsWith(`step_${id}_`));
       saveState();
-      render();
+      renderStepLists();
+      renderShots();
     });
   }
+
   function newStepParent() {
-    return { id: 'sp_' + Math.random().toString(36).slice(2, 8), name: '', pairsWith: 'mom', role: 'Stepdad' };
+    return {
+      id: 'sp_' + Math.random().toString(36).slice(2, 8),
+      name: '',
+      pairsWith: 'mom',
+      role: 'Stepdad',
+    };
   }
-  function groupLabel(id) {
-    if (id === 'couple') return 'Couple';
-    if (id === 'brideParents') return L.poss(sideName('bride')) + ' parents';
-    if (id === 'groomParents') return L.poss(sideName('groom')) + ' parents';
-    if (id === 'siblings') return 'Siblings';
-    if (id === 'grandparents') return 'Grandparents';
-    if (id === 'extended') return 'Extended family';
-    if (id === 'party') return 'Wedding party';
-    if (id === 'officiant') return L.rolePlain(state, 'officiant');
-    return id;
+
+  function addStepParent(side) {
+    state[side + 'StepParents'].push(newStepParent());
+    saveState();
+    renderStepLists();
+    const inputs = document.querySelectorAll('#' + side + 'StepList .name');
+    const last = inputs[inputs.length - 1];
+    if (last) { last.closest('.step-row').classList.add('enter'); last.focus(); }
+    renderShots();
   }
-  function groupStats(shots) {
-    const stats = {};
-    L.GROUP_IDS.forEach((id) => { stats[id] = { needs: new Set(), off: !!state.groupsOff[id] }; });
-    shots.forEach((s) => {
-      const g = stats[s.group];
-      if (!g || state.disabled[s.id]) return;
-      (s.members || []).forEach((m) => { if (m.missing) g.needs.add(m.id); });
-    });
-    return stats;
-  }
-  function updateSetupStatus(shots) {
-    const stats = groupStats(shots);
-    document.querySelectorAll('[data-status-for]').forEach((el) => {
-      const needs = new Set();
-      el.dataset.statusFor.split(',').forEach((id) => {
-        if (stats[id] && !stats[id].off) stats[id].needs.forEach((k) => needs.add(k));
-      });
-      el.textContent = needs.size ? (needs.size + (needs.size === 1 ? ' name' : ' names') + ' needed') : '';
+
+  function syncSeparateUI() {
+    ['bride', 'groom'].forEach(side => {
+      const on = state[side + 'ParentsStatus'] === 'separate';
+      const box = document.getElementById(side + 'Separate');
+      const hint = document.getElementById(side + 'SeparateHint');
+      if (box) box.checked = on;
+      if (hint) hint.hidden = !on;
     });
   }
+
+  function syncEventNotes() {
+    const wrap = document.getElementById('eventNotesWrap');
+    const add = document.getElementById('addEventNotes');
+    const ta = document.getElementById('eventNotes');
+    const has = notesOpen || !!(state.eventNotes || '').trim();
+    wrap.hidden = !has;
+    add.hidden = has;
+    if (document.activeElement !== ta) ta.value = state.eventNotes || '';
+  }
+
   function renderGroupToggles() {
-    const root = $('groupToggles');
-    root.replaceChildren();
-    L.GROUP_IDS.forEach((id) => {
-      const row = document.createElement('div');
-      row.className = 'include-row';
-      const label = document.createElement('span');
-      label.textContent = groupLabel(id);
-      const on = !state.groupsOff[id];
-      const sw = document.createElement('button');
-      sw.type = 'button';
-      sw.className = 'sw';
-      sw.setAttribute('role', 'switch');
-      sw.setAttribute('aria-checked', on ? 'true' : 'false');
-      sw.setAttribute('aria-label', groupLabel(id));
-      sw.innerHTML = '<span class="sw-track"><span class="sw-knob"></span></span>';
-      sw.addEventListener('click', () => {
+    const root = document.getElementById('groupToggles');
+    const summary = document.getElementById('groupSummary');
+    const off = GROUP_IDS.filter(id => state.groupsOff[id]);
+    summary.textContent = off.length
+      ? `Shot groups, ${off.map(groupLabel).join(', ')} off`
+      : 'Shot groups, all on';
+    root.innerHTML = '';
+    GROUP_IDS.forEach(id => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'group-btn' + (state.groupsOff[id] ? '' : ' on');
+      b.dataset.group = id;
+      b.textContent = groupLabel(id);
+      b.setAttribute('aria-pressed', state.groupsOff[id] ? 'false' : 'true');
+      b.addEventListener('click', () => {
         if (state.groupsOff[id]) delete state.groupsOff[id];
         else state.groupsOff[id] = true;
         saveState();
-        render();
+        renderGroupToggles();
+        renderShots();
       });
-      row.append(label, sw);
-      root.append(row);
+      root.append(b);
     });
   }
 
-  function switchEl(on, label) {
+  function toolButton(text, label, onClick) {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'sw';
-    b.setAttribute('role', 'switch');
-    b.setAttribute('aria-checked', on ? 'true' : 'false');
+    b.className = 'tool';
+    b.textContent = text;
     b.setAttribute('aria-label', label);
-    b.innerHTML = '<span class="sw-track"><span class="sw-knob"></span></span>';
+    b.addEventListener('click', onClick);
     return b;
   }
-  function emptyCopy() {
-    const b = String(state.bride || '').trim();
-    const g = String(state.groom || '').trim();
-    const subject = (b && g) ? (b + ' and ' + g) : String(coupleNames || '').replace(' & ', ' and ');
-    if (!subject) return 'No family names yet. Send the link, or add the first shot yourself.';
-    return subject + ' haven' + L.A + 't added their families. Send them the link, or add the first shot yourself.';
-  }
-  function messagePlate(kicker, title, body) {
-    const sec = document.createElement('section');
-    sec.className = 'message';
-    const k = document.createElement('p');
-    k.className = 'kicker';
-    k.textContent = kicker;
-    const h = document.createElement('h2');
-    h.className = 'plate-names';
-    h.textContent = title;
-    const p = document.createElement('p');
-    p.className = 'message-body';
-    p.textContent = body;
-    sec.append(k, h, p);
-    return sec;
-  }
-  function plateCard(shot, total, asItem) {
-    const el = document.createElement(asItem ? 'li' : 'section');
-    el.className = 'plate' + (asItem ? ' shot' : '');
-    el.dataset.shotId = shot.id;
-    if (!asItem) {
-      el.setAttribute('aria-labelledby', 'plateLabel');
-      el.setAttribute('aria-live', liveMute ? 'off' : 'polite');
-    }
-    const info = L.callInfo(state, shot);
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'plate-hit';
-    const meta = document.createElement('div');
-    meta.className = 'plate-meta';
-    const left = document.createElement('span');
-    left.textContent = 'Shot ' + shot.n + ' of ' + total;
-    const right = document.createElement('span');
-    right.textContent = info.people + ' ' + (info.people === 1 ? 'person' : 'people');
-    meta.append(left, right);
-    const lab = document.createElement('p');
-    lab.className = 'plate-label';
-    lab.id = asItem ? '' : 'plateLabel';
-    lab.textContent = shot.label;
-    const names = document.createElement('p');
-    names.className = 'plate-names' + (info.missing ? ' is-missing' : '');
-    if (lastPlateId && lastPlateId !== shot.id) names.classList.add('swap');
-    names.textContent = info.text;
-    btn.append(meta, lab, names);
-    const note = (state.shotNotes[shot.id] || '').trim();
-    if (note) {
-      const p = document.createElement('p');
-      p.className = 'plate-note';
-      const span = document.createElement('span');
-      span.className = 'note-lab';
-      span.textContent = 'Note';
-      p.append(span, document.createTextNode(' ' + note));
-      btn.append(p);
-    }
-    btn.addEventListener('click', () => openShot(shot.id));
-    el.append(btn);
-    lastPlateId = shot.id;
-    return el;
-  }
-  function rowFor(shot, opts) {
-    const li = document.createElement('li');
-    li.className = 'shot' + (opts.done ? ' done' : '') + (!opts.summary && shot && isOff(shot) ? ' off' : '');
-    if (shot && shot.id && !opts.summary) li.dataset.shotId = shot.id;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'row-hit';
-    if (opts.summary) {
-      const tick = document.createElement('span');
-      tick.className = 'tick';
-      tick.setAttribute('aria-hidden', 'true');
-      const title = document.createElement('span');
-      title.className = 'row-title';
-      title.textContent = opts.summary;
-      const chev = document.createElement('span');
-      chev.className = 'chev' + (doneExpanded ? ' up' : '');
-      chev.setAttribute('aria-hidden', 'true');
-      btn.append(tick, title, chev);
-      btn.addEventListener('click', () => { doneExpanded = !doneExpanded; render(); });
-    } else if (opts.done) {
-      const tick = document.createElement('span');
-      tick.className = 'tick';
-      tick.setAttribute('aria-hidden', 'true');
-      const title = document.createElement('span');
-      title.className = 'row-title';
-      title.textContent = shot.label;
-      const sr = document.createElement('span');
-      sr.className = 'sr';
-      sr.textContent = 'Done. ';
-      btn.append(tick, sr, title);
-      btn.addEventListener('click', () => reopen(shot));
-    } else {
-      const info = L.callInfo(state, shot);
+
+  function renderShots() {
+    const shots = getOrderedShots();
+    const ul = document.getElementById('shotList');
+    ul.innerHTML = '';
+    let active = 0;
+    const isCustomSort = (state.sortMode || 'default') === 'custom';
+    const showCount = ['largest', 'smallest', 'efficient', 'efficient-bride'].includes(state.sortMode);
+    shots.forEach(shot => {
+      const disabled = !!state.disabled[shot.id];
+      const li = document.createElement('li');
+      li.className = 'shot' + (disabled ? ' disabled' : '') + ' side-' + (shot.side || 'both');
+      li.dataset.shotId = shot.id;
+
+      const check = document.createElement('input');
+      check.type = 'checkbox';
+      check.className = 'shot-check';
+      check.checked = !disabled;
+      check.setAttribute('aria-label', `Include ${shot.label}`);
+      check.addEventListener('change', () => {
+        if (check.checked) delete state.disabled[shot.id];
+        else state.disabled[shot.id] = true;
+        saveState();
+        renderShots();
+        const fresh = document.getElementById('shotList').querySelector(`[data-shot-id="${CSS.escape(shot.id)}"] .shot-check`);
+        if (fresh) fresh.classList.add('pop');
+      });
+
+      const body = document.createElement('div');
+      body.className = 'shot-body';
+      const kicker = document.createElement('div');
+      kicker.className = 'kicker';
       const num = document.createElement('span');
       num.className = 'num';
-      num.textContent = String(shot.n);
-      const copy = document.createElement('span');
-      copy.className = 'row-copy';
-      const title = document.createElement('span');
-      title.className = 'row-title';
-      title.textContent = shot.label;
-      const names = document.createElement('span');
-      names.className = 'row-names';
-      names.textContent = isOff(shot) ? ('Off. ' + info.text) : info.text;
-      copy.append(title, names);
-      btn.append(num, copy);
-      btn.addEventListener('click', () => openShot(shot.id));
-    }
-    li.append(btn);
-    if (!opts.done && !opts.summary) {
-      const sw = switchEl(!isOff(shot), shot.label);
-      sw.addEventListener('click', () => toggleShot(shot));
-      li.append(sw);
-    }
-    if (opts.grip && shot && shot.id) {
-      const grip = document.createElement('button');
-      grip.type = 'button';
-      grip.className = 'grip';
-      grip.setAttribute('aria-label', 'Drag to reorder');
-      li.append(grip);
-    }
-    return li;
-  }
-  function appendGroup(board, nodes) {
-    if (!nodes.length) return;
-    const ol = document.createElement('ol');
-    ol.className = 'group';
-    nodes.forEach((n) => ol.append(n));
-    board.append(ol);
-  }
-  function donePieces(done) {
-    if (!done.length) return [];
-    if (doneExpanded || done.length <= 2 || (state.sortMode === 'custom' && canDrag())) {
-      const nodes = done.map((s) => rowFor(s, { done: true }));
-      if (doneExpanded && done.length > 2) {
-        const label = doneSummary(done);
-        return [rowFor(null, { summary: label, done: true })].concat(nodes);
+      if (!disabled) num.textContent = String(++active);
+      const lab = document.createElement('span');
+      lab.className = 'label';
+      lab.textContent = shot.label;
+      kicker.append(num, lab);
+      const kickerSide = document.createElement('span');
+      kickerSide.className = 'kicker-side';
+      if (showCount) {
+        const size = document.createElement('span');
+        size.className = 'size';
+        const count = shot.count || 0;
+        size.textContent = `${count} ${count === 1 ? 'person' : 'people'}`;
+        kickerSide.append(size);
       }
-      return nodes;
-    }
-    const hidden = done.slice(0, -2);
-    const tail = done.slice(-2);
-    return [rowFor(null, { summary: doneSummary(hidden), done: true })].concat(tail.map((s) => rowFor(s, { done: true })));
-  }
-  function doneSummary(done) {
-    if (done.length === 1) return 'Shot ' + done[0].n + ' done';
-    const first = done[0].n;
-    const last = done[done.length - 1].n;
-    const contiguous = (last - first + 1) === done.length;
-    if (contiguous) return 'Shots ' + first + ' to ' + last + ' done';
-    return done.length + ' shots done';
-  }
-  function setDock(mode) {
-    $('dock').hidden = mode === 'none';
-    $('dockCall').hidden = mode !== 'call';
-    $('dockEmpty').hidden = mode !== 'empty';
-    $('dockRestore').hidden = mode !== 'restore';
-  }
-  function renderProgress(shots) {
-    const wrap = $('progressWrap');
-    const total = shots.length;
-    if (!total) { wrap.hidden = true; return; }
-    wrap.hidden = false;
-    const doneN = shots.filter(isDone).length;
-    const offN = shots.filter(isOff).length;
-    const leftN = total - doneN - offN;
-    const onN = total - offN;
-    $('capDone').textContent = doneN + ' done';
-    $('capLeft').textContent = L.progressRight(leftN, offN);
-    const segs = $('segs');
-    const plate = shots.find((s) => !isOff(s) && !isDone(s));
-    segs.setAttribute('aria-valuenow', String(doneN));
-    segs.setAttribute('aria-valuemax', String(Math.max(1, onN)));
-    segs.setAttribute('aria-label', doneN + ' of ' + onN + ' done, ' + offN + ' off');
-    segs.replaceChildren();
-    segs.className = total > 40 ? 'bar' : 'segs';
-    segs.setAttribute('role', 'progressbar');
-    if (total > 40) {
-      const fill = document.createElement('i');
-      fill.style.width = (doneN / total * 100) + '%';
-      segs.append(fill);
-      return;
-    }
-    shots.forEach((s) => {
-      const span = document.createElement('span');
-      if (isDone(s)) span.className = 'd';
-      else if (isOff(s)) span.className = 'o';
-      else if (plate && s.id === plate.id) span.className = 'n';
-      else span.className = 'u';
-      segs.append(span);
-    });
-  }
-  function renderPrint(shots) {
-    const root = $('printList');
-    root.replaceChildren();
-    const h = document.createElement('h1');
-    h.textContent = titleText();
-    root.append(h);
-    const date = formatEventDate(state.eventDate);
-    if (date) {
-      const p = document.createElement('p');
-      p.textContent = date;
-      root.append(p);
-    }
-    if ((state.eventNotes || '').trim()) {
-      const p = document.createElement('p');
-      p.textContent = state.eventNotes.trim();
-      root.append(p);
-    }
-    const ol = document.createElement('ol');
-    shots.filter((s) => !isOff(s)).forEach((s) => {
-      const li = document.createElement('li');
-      const info = L.callInfo(state, s);
-      const strong = document.createElement('strong');
-      strong.textContent = s.label + (isDone(s) ? ' (done)' : '');
       const names = document.createElement('div');
-      names.textContent = info.text;
-      li.append(strong, names);
-      const note = (state.shotNotes[s.id] || '').trim();
-      if (note) {
-        const n = document.createElement('div');
-        n.textContent = note;
-        li.append(n);
-      }
-      ol.append(li);
-    });
-    root.append(ol);
-  }
-  function renderList() {
-    if (sortableInstance) { sortableInstance.destroy(); sortableInstance = null; }
-    const shots = shotsNow();
-    renderProgress(shots);
-    renderPrint(shots);
-    const board = $('board');
-    board.replaceChildren();
-    if (!L.familyStarted(state)) {
-      $('progressWrap').hidden = true;
-      board.append(messagePlate('Waiting on names', 'No shots yet', emptyCopy()));
-      setDock('empty');
-      return;
-    }
-    if (!shots.length) {
-      board.append(messagePlate('Shot groups', 'No shots yet', 'Every shot group is off. Turn one on from Edit, or add a shot.'));
-      setDock('empty');
-      return;
-    }
-    const plate = shots.find((s) => !isOff(s) && !isDone(s));
-    if (!plate) {
-      const done = shots.filter(isDone);
-      const off = shots.filter(isOff);
-      if (done.length) appendGroup(board, doneExpanded ? done.map((s) => rowFor(s, { done: true })) : [rowFor(null, { summary: doneSummary(done), done: true })]);
-      const taken = done.length;
-      const offN = off.length;
-      const body = offN ? (taken + ' taken, ' + offN + ' off.') : (taken + ' taken.');
-      board.append(messagePlate('All ' + shots.length + ' shots', 'That is every formal', body));
-      if (off.length) appendGroup(board, off.map((s) => rowFor(s, {})));
-      if (offN) {
-        setDock('restore');
-        $('turnOnBtn').textContent = 'Turn on ' + offN + ' off ' + (offN === 1 ? 'shot' : 'shots');
-      } else setDock('none');
-      return;
-    }
-    const flat = state.sortMode === 'custom' && canDrag();
-    if (flat) {
-      const ol = document.createElement('ol');
-      ol.className = 'group';
-      ol.id = 'flatList';
-      shots.forEach((s) => {
-        if (s.id === plate.id) ol.append(plateCard(s, shots.length, true));
-        else ol.append(rowFor(s, { done: isDone(s), grip: true }));
-      });
-      board.append(ol);
-      sortableInstance = Sortable.create(ol, {
-        handle: '.grip',
-        animation: reduced() ? 0 : 150,
-        onEnd: () => {
-          state.sortMode = 'custom';
-          state.customOrder = Array.from(ol.querySelectorAll('[data-shot-id]')).map((el) => el.dataset.shotId);
+      names.className = 'names';
+      if (shot.custom) {
+        const edit = document.createElement('input');
+        edit.type = 'text';
+        edit.className = 'custom-edit';
+        edit.value = shot.plain || '';
+        edit.setAttribute('aria-label', 'Custom shot');
+        edit.addEventListener('input', () => {
+          state.custom[shot.customIndex] = edit.value;
           saveState();
-          render();
-        },
-      });
-    } else {
-      const done = shots.filter(isDone);
-      const nonDone = shots.filter((s) => !isDone(s));
-      const pi = nonDone.findIndex((s) => s.id === plate.id);
-      appendGroup(board, donePieces(done));
-      appendGroup(board, nonDone.slice(0, pi).map((s) => rowFor(s, {})));
-      board.append(plateCard(plate, shots.length, false));
-      appendGroup(board, nonDone.slice(pi + 1).map((s) => rowFor(s, {})));
-    }
-    setDock('call');
-    requestAnimationFrame(() => {
-      const el = document.querySelector('.plate .plate-names');
-      if (!el || el.classList.contains('is-missing')) return;
-      const line = parseFloat(getComputedStyle(el).lineHeight) || 26;
-      if (el.scrollHeight > line * 3 + 2) el.classList.add('tight');
+        });
+        edit.addEventListener('blur', () => {
+          const trimmed = edit.value.trim();
+          if (!trimmed) { removeCustom(shot.customIndex); return; }
+          state.custom[shot.customIndex] = trimmed;
+          saveState();
+          renderShots();
+        });
+        names.append(edit);
+      } else {
+        names.innerHTML = shot.text;
+      }
+      body.append(kicker, names);
+
+      const noteText = state.shotNotes[shot.id] || '';
+      if (!openNoteIds.has(shot.id)) {
+        const noteBtn = document.createElement('button');
+        noteBtn.type = 'button';
+        noteBtn.className = 'text-btn ' + (noteText.trim() ? 'edit-note' : 'add-note');
+        noteBtn.textContent = noteText.trim() ? 'Edit' : 'Add note';
+        noteBtn.setAttribute('aria-label', noteText.trim() ? `Edit note for ${shot.label}` : `Add a note to ${shot.label}`);
+        noteBtn.addEventListener('click', () => {
+          openNoteIds.add(shot.id);
+          renderShots();
+          const el = document.getElementById('shotList').querySelector(`[data-note-for="${CSS.escape(shot.id)}"]`);
+          if (el) el.focus();
+        });
+        kickerSide.append(noteBtn);
+      }
+      kicker.append(kickerSide);
+
+      if (openNoteIds.has(shot.id)) {
+        const ta = document.createElement('textarea');
+        ta.className = 'shot-note-input';
+        ta.rows = 2;
+        ta.placeholder = 'Note for this shot';
+        ta.value = noteText;
+        ta.dataset.noteFor = shot.id;
+        ta.addEventListener('input', () => {
+          if (ta.value.trim()) state.shotNotes[shot.id] = ta.value;
+          else delete state.shotNotes[shot.id];
+          saveState();
+        });
+        ta.addEventListener('blur', () => {
+          const val = ta.value.trim();
+          if (val) state.shotNotes[shot.id] = val;
+          else delete state.shotNotes[shot.id];
+          openNoteIds.delete(shot.id);
+          saveState();
+          renderShots();
+        });
+        body.append(ta);
+      } else if (noteText.trim()) {
+        const p = document.createElement('p');
+        p.className = 'shot-note';
+        p.textContent = noteText.trim();
+        body.append(p);
+      }
+
+      li.append(check, body);
+      const tools = document.createElement('div');
+      tools.className = 'shot-tools';
+      if (isCustomSort) {
+        tools.append(
+          toolButton('Up', 'Move up', () => moveShot(shot.id, -1)),
+          toolButton('Down', 'Move down', () => moveShot(shot.id, 1))
+        );
+        const handle = document.createElement('span');
+        handle.className = 'drag-handle';
+        handle.textContent = '⋮⋮';
+        handle.title = 'Drag to reorder';
+        handle.setAttribute('aria-label', 'Drag to reorder');
+        tools.append(handle);
+      }
+      if (shot.custom) {
+        tools.append(toolButton('Remove', 'Remove shot', () => removeCustom(shot.customIndex)));
+      }
+      if (tools.childElementCount) li.append(tools);
+      ul.append(li);
     });
+
+    document.getElementById('shotCount').textContent = String(active);
+    const missing = ul.querySelectorAll('.shot:not(.disabled) .missing').length;
+    const note = document.getElementById('missingNote');
+    if (missing) {
+      note.textContent = '';
+      note.className = 'warn';
+    } else {
+      note.textContent = active ? '' : 'Turn a group on to see shots';
+      note.className = '';
+    }
+    const sortSelect = document.getElementById('sortMode');
+    if (sortSelect.value !== (state.sortMode || 'default')) sortSelect.value = state.sortMode || 'default';
+    applyDragSort();
+    updateProgress(shots);
   }
 
-  function remember(id) {
-    const prevOff = !!state.disabled[id];
-    const prevDone = !!state.done[id];
-    return () => {
-      if (prevOff) state.disabled[id] = true; else delete state.disabled[id];
-      if (prevDone) state.done[id] = true; else delete state.done[id];
-      saveState();
-      render();
-    };
-  }
-  function showToast(text, onUndo) {
-    $('toastText').textContent = text;
-    $('toastUndo').hidden = !onUndo;
-    undoFn = onUndo || null;
-    $('toast').hidden = false;
-    undoPaused = false;
-    restartToast(onUndo ? 6000 : 2200);
-  }
-  function hideToast() {
-    clearTimeout(undoTimer);
-    $('toast').hidden = true;
-    undoFn = null;
-  }
-  function restartToast(ms) {
-    clearTimeout(undoTimer);
-    if (undoPaused) return;
-    undoTimer = setTimeout(hideToast, ms || 6000);
-  }
-  function buzz() { try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {} }
-  function toggleShot(shot) {
-    const undo = remember(shot.id);
-    if (state.disabled[shot.id]) delete state.disabled[shot.id];
-    else {
-      state.disabled[shot.id] = true;
-      delete state.done[shot.id];
-      showToast('Shot ' + shot.n + ' is off', undo);
-    }
-    saveState();
-    scrollPlate = true;
-    render();
-  }
-  function markPlateDone() {
-    const plate = shotsNow().find((s) => !isOff(s) && !isDone(s));
-    if (!plate) return;
-    state.done[plate.id] = true;
-    delete state.disabled[plate.id];
-    buzz();
-    saveState();
-    scrollPlate = true;
-    render();
-  }
-  function skipPlate() {
-    const plate = shotsNow().find((s) => !isOff(s) && !isDone(s));
-    if (!plate) return;
-    const undo = remember(plate.id);
-    state.disabled[plate.id] = true;
-    delete state.done[plate.id];
-    showToast('Shot ' + plate.n + ' is off', undo);
-    saveState();
-    scrollPlate = true;
-    render();
-  }
-  function reopen(shot) {
-    const undo = remember(shot.id);
-    delete state.done[shot.id];
-    delete state.disabled[shot.id];
-    showToast('Shot ' + shot.n + ' reopened', undo);
-    saveState();
-    scrollPlate = true;
-    render();
-  }
-  function turnOnAll() {
-    shotsNow().forEach((s) => { if (state.disabled[s.id]) delete state.disabled[s.id]; });
-    saveState();
-    scrollPlate = true;
-    render();
-  }
-  function moveShot(id, dir) {
-    const ids = shotsNow().map((s) => s.id);
-    const i = ids.indexOf(id);
-    const j = i + dir;
-    if (i < 0 || j < 0 || j >= ids.length) return;
-    const next = ids.slice();
-    const tmp = next[i];
-    next[i] = next[j];
-    next[j] = tmp;
-    state.sortMode = 'custom';
-    state.customOrder = next;
-    saveState();
-    render();
-  }
-  function shiftIndexedId(id, removedIndex) {
-    const m = String(id).match(/^custom_(\d+)$/);
-    if (!m) return id;
-    const i = +m[1];
-    if (i === removedIndex) return null;
-    if (i > removedIndex) return 'custom_' + (i - 1);
-    return id;
-  }
-  function shiftMap(map, removedIndex) {
-    const next = {};
-    Object.keys(map || {}).forEach((k) => {
-      const nk = shiftIndexedId(k, removedIndex);
-      if (nk && map[k]) next[nk] = map[k];
+  // Visual-only: group completion, using the same rule as the "Names still needed" note
+  // (a shot is complete when it has no .missing placeholder). Disabled shots don't count.
+  // "needs" collects each distinct empty field behind those placeholders.
+  const NEED_RE = /class="missing"(?: data-need="([^"]*)")?>([^<]*)</g;
+  function groupStats(shots) {
+    const stats = {};
+    GROUP_IDS.forEach(id => { stats[id] = { total: 0, needs: new Set(), off: !!state.groupsOff[id] }; });
+    shots.forEach(s => {
+      const g = stats[s.group];
+      if (!g || state.disabled[s.id]) return;
+      g.total++;
+      for (const m of String(s.text).matchAll(NEED_RE)) g.needs.add(m[1] || 'list:' + m[2]);
     });
-    return next;
+    return stats;
   }
-  function removeCustom(index) {
-    state.custom.splice(index, 1);
-    state.shotNotes = shiftMap(state.shotNotes, index);
-    state.disabled = shiftMap(state.disabled, index);
-    state.done = shiftMap(state.done, index);
-    state.callOverrides = shiftMap(state.callOverrides, index);
-    state.customOrder = (state.customOrder || []).map((id) => shiftIndexedId(id, index)).filter(Boolean);
-    closeSheet();
+
+  function namesNeeded(n) {
+    return `${n} ${n === 1 ? 'name' : 'names'} needed`;
+  }
+
+  function updateProgress(shots) {
+    const stats = groupStats(shots);
+    // section cards: say something only when names are missing
+    document.querySelectorAll('[data-status-for]').forEach(el => {
+      const needs = new Set();
+      el.dataset.statusFor.split(',').forEach(id => {
+        if (!stats[id].off) stats[id].needs.forEach(k => needs.add(k));
+      });
+      el.textContent = needs.size ? namesNeeded(needs.size) : '';
+    });
+    // group chips: a note only for the exceptions (partial or off)
+    document.querySelectorAll('#groupToggles .group-btn').forEach(btn => {
+      const g = stats[btn.dataset.group];
+      if (!g) return;
+      let tag = btn.querySelector('.gstate');
+      if (!tag) {
+        tag = document.createElement('span');
+        tag.className = 'gstate';
+        btn.append(tag);
+      }
+      tag.textContent = g.off ? 'Off' : (g.needs.size ? namesNeeded(g.needs.size) : '');
+    });
+    // one plain status sentence in the page head
+    const counted = GROUP_IDS.filter(id => !stats[id].off && stats[id].total);
+    const open = counted.filter(id => stats[id].needs.size).length;
+    const line = document.getElementById('progress');
+    line.hidden = !counted.length;
+    if (!counted.length) return;
+    document.getElementById('progressText').textContent = open
+      ? `${open} ${open === 1 ? 'group still needs' : 'groups still need'} names`
+      : `All ${counted.length} groups have their names`;
+  }
+
+  function renderAll() {
+    renderInputs();
+    renderStepLists();
+    applyLabels();
+    syncSeparateUI();
+    syncEventNotes();
+    renderGroupToggles();
+    document.querySelectorAll('details[data-open-if]').forEach(d => {
+      const key = d.dataset.openIf;
+      if ((state[key] || []).length) d.open = true;
+    });
+    renderShots();
+  }
+
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('visible');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove('visible'), 2200);
+  }
+
+  document.querySelectorAll('input[data-key]').forEach(input => {
+    input.addEventListener('input', () => {
+      state[input.dataset.key] = input.value;
+      saveState();
+      renderShots();
+    });
+    input.addEventListener('blur', () => {
+      const titled = toTitleCase(input.value.trim());
+      if (titled !== input.value) {
+        input.value = titled;
+        state[input.dataset.key] = titled;
+        saveState();
+        renderShots();
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-role]').forEach(input => {
+    input.addEventListener('input', () => {
+      const key = input.dataset.role;
+      const v = input.value.trim();
+      if (!v) delete state.roleLabels[key];
+      else state.roleLabels[key] = input.value;
+      saveState();
+      applyLabels();
+      renderStepLists();
+      renderGroupToggles();
+      renderShots();
+    });
+  });
+
+  document.querySelectorAll('[data-multi]').forEach(container => {
+    const key = container.dataset.multi;
+    const input = container.querySelector('input');
+    const commit = () => {
+      const val = toTitleCase(input.value.trim().replace(/,$/, ''));
+      if (val && !(state[key] || []).includes(val)) {
+        state[key].push(val);
+        input.value = '';
+        saveState();
+        renderMulti(container);
+        renderShots();
+      } else if (!val) {
+        input.value = '';
+      }
+    };
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ',') {
+        e.preventDefault();
+        commit();
+      } else if (e.key === 'Backspace' && !input.value && state[key].length) {
+        state[key].pop();
+        saveState();
+        renderMulti(container);
+        renderShots();
+      }
+    });
+    input.addEventListener('blur', commit);
+  });
+
+  ['bride', 'groom'].forEach(side => bindStepList(document.getElementById(side + 'StepList')));
+  document.getElementById('addBrideStep').addEventListener('click', () => addStepParent('bride'));
+  document.getElementById('addGroomStep').addEventListener('click', () => addStepParent('groom'));
+  ['bride', 'groom'].forEach(side => {
+    document.getElementById(side + 'Separate').addEventListener('change', (e) => {
+      state[side + 'ParentsStatus'] = e.target.checked ? 'separate' : 'together';
+      saveState();
+      syncSeparateUI();
+      renderShots();
+    });
+  });
+
+  const eventNotes = document.getElementById('eventNotes');
+  document.getElementById('addEventNotes').addEventListener('click', () => {
+    notesOpen = true;
+    syncEventNotes();
+    eventNotes.focus();
+  });
+  eventNotes.addEventListener('input', () => {
+    state.eventNotes = eventNotes.value;
     saveState();
-    render();
-  }
-  function addCustom(text) {
-    const val = String(text || '').trim();
+  });
+  eventNotes.addEventListener('blur', () => {
+    state.eventNotes = eventNotes.value;
+    if (!state.eventNotes.trim()) notesOpen = false;
+    saveState();
+    syncEventNotes();
+  });
+
+  document.getElementById('sortMode').addEventListener('change', (e) => {
+    const prevMode = state.sortMode || 'default';
+    const newMode = e.target.value;
+    if (newMode === 'custom' && (!state.customOrder || !state.customOrder.length)) {
+      state.sortMode = prevMode;
+      state.customOrder = getOrderedShots().map(s => s.id);
+    }
+    state.sortMode = newMode;
+    saveState();
+    renderShots();
+  });
+
+  function addCustomShot() {
+    const input = document.getElementById('customShotInput');
+    const val = input.value.trim();
     if (!val) return;
     state.custom.push(val);
+    input.value = '';
     saveState();
-    view = 'list';
-    closeSheet();
-    render();
+    renderShots();
+    input.focus();
   }
+  document.getElementById('addCustom').addEventListener('click', addCustomShot);
+  document.getElementById('customShotInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); addCustomShot(); }
+  });
 
-  function currentSheetShot() {
-    const found = shotsNow().find((s) => s.id === sheetShotId);
-    if (found) return found;
-    const m = String(sheetShotId || '').match(/^custom_(\d+)$/);
-    if (m && state.custom[+m[1]] != null) {
-      return {
-        id: sheetShotId, n: m[1], label: 'Custom shot', custom: true, customIndex: +m[1],
-        plain: state.custom[+m[1]] || '', includesCouple: false, members: [],
-      };
-    }
-    return null;
-  }
-  function fillShotSheet(shot) {
-    $('shotHeading').textContent = 'Shot ' + shot.n;
-    $('shotSub').textContent = shot.label;
-    const info = L.callInfo(state, shot);
-    const names = $('shotNames');
-    if (document.activeElement !== names) {
-      if (shot.custom) names.value = shot.plain || '';
-      else if (state.callOverrides && state.callOverrides[shot.id] != null) names.value = state.callOverrides[shot.id];
-      else names.value = info.missing ? '' : info.text;
-    }
-    const note = $('shotNote');
-    if (document.activeElement !== note) note.value = state.shotNotes[shot.id] || '';
-    const on = !state.disabled[shot.id];
-    $('shotInclude').setAttribute('aria-checked', on ? 'true' : 'false');
-    const list = shotsNow();
-    const i = list.findIndex((s) => s.id === shot.id);
-    $('shotUp').disabled = i <= 0;
-    $('shotDown').disabled = i < 0 || i >= list.length - 1;
-    $('shotRemove').hidden = !shot.custom;
-  }
-  function syncEditFields() {
-    const sort = $('sortMode');
-    if (document.activeElement !== sort) sort.value = state.sortMode || 'default';
-    const notes = $('eventNotes');
-    if (document.activeElement !== notes) notes.value = state.eventNotes || '';
-    const pass = $('passSetting');
-    if (document.activeElement !== pass) pass.value = state.passphrase || '';
-    renderGroupToggles();
-  }
-  function showPanel(name) {
-    sheetMode = name;
-    $('sheetShot').hidden = name !== 'shot';
-    $('sheetEdit').hidden = name !== 'edit';
-    $('sheetConfirm').hidden = name !== 'confirm';
-    $('scrim').hidden = false;
-    $('sheet').hidden = false;
-    document.body.classList.add('sheet-open');
-  }
-  function openShot(id) {
-    sheetShotId = id;
-    const shot = currentSheetShot();
-    if (!shot) return;
-    fillShotSheet(shot);
-    showPanel('shot');
-  }
-  function closeSheet() {
-    sheetMode = null;
-    sheetShotId = null;
-    pendingRemove = null;
-    $('scrim').hidden = true;
-    $('sheet').hidden = true;
-    document.body.classList.remove('sheet-open');
-  }
-  async function copyLink() {
-    const url = location.href.split('#')[0];
-    closeSheet();
-    try {
-      await navigator.clipboard.writeText(url);
-      showToast('Link copied');
-    } catch (e) {
-      window.prompt('Copy this link:', url);
-    }
-  }
-  function copyShotList() {
-    const shots = shotsNow().filter((s) => !isOff(s));
-    const lines = [titleText()];
-    const date = formatEventDate(state.eventDate);
-    if (date) lines.push(date);
-    if ((state.eventNotes || '').trim()) {
-      lines.push('');
-      lines.push('Notes:');
-      lines.push(state.eventNotes.trim());
-    }
-    lines.push('');
-    shots.forEach((s, i) => {
-      const info = L.callInfo(state, s);
-      lines.push((i + 1) + '. ' + s.label + ': ' + info.text);
-      const note = (state.shotNotes[s.id] || '').trim();
-      if (note) lines.push('   ' + note);
-    });
-    const text = lines.join('\n');
-    const done = () => { closeSheet(); showToast('Shot list copied'); };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(() => window.prompt('Copy this shot list:', text));
-    } else window.prompt('Copy this shot list:', text);
-  }
+  document.getElementById('printBtn').addEventListener('click', () => window.print());
+  document.getElementById('copyBtn').addEventListener('click', () => copyShotList());
+  document.getElementById('clearBtn').addEventListener('click', () => clearAll());
+
   async function clearAll() {
     if (!confirm('Clear all names and reset the shot list?')) return;
     if (cloudMode) {
@@ -1838,343 +2141,56 @@
       } catch (e) { console.error(e); }
       isApplyingRemote = false;
     }
-    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    localStorage.removeItem(STORAGE_KEY);
     location.reload();
   }
-  async function requestWake() {
-    try {
-      if (navigator.wakeLock && document.visibilityState === 'visible' && view === 'list' && !needsPass()) {
-        wakeSentinel = await navigator.wakeLock.request('screen');
-      }
-    } catch (e) {}
+
+  function plainText(html) {
+    const el = document.createElement('div');
+    el.innerHTML = html;
+    return el.textContent || '';
   }
-  function clearPassError() {
-    $('passInput').classList.remove('is-error');
-    $('passInput').removeAttribute('aria-invalid');
-    $('passError').hidden = true;
-  }
-  function tryUnlock() {
-    const typed = $('passInput').value.trim();
-    if (!typed) return;
-    if (typed === state.passphrase) {
-      unlocked = true;
-      try { sessionStorage.setItem(unlockKey(), state.passphrase); } catch (e) {}
-      $('passInput').value = '';
-      clearPassError();
-      view = 'list';
-      render();
-      requestWake();
+
+  function copyShotList() {
+    const shots = getOrderedShots().filter(s => !state.disabled[s.id]);
+    const lines = [];
+    lines.push(coupleNames || 'Formal photos');
+    const dateStr = formatEventDate(state.eventDate);
+    if (dateStr) lines.push(dateStr);
+    if ((state.eventNotes || '').trim()) {
+      lines.push('');
+      lines.push('Notes:');
+      lines.push(state.eventNotes.trim());
+    }
+    lines.push('');
+    shots.forEach((s, i) => {
+      lines.push(`${i + 1}. ${s.label}: ${plainText(s.text)}`);
+      const note = (state.shotNotes[s.id] || '').trim();
+      if (note) lines.push(`   ${note}`);
+    });
+    const text = lines.join('\n');
+    const done = () => toast('Shot list copied');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => {
+        window.prompt('Copy this shot list:', text);
+      });
     } else {
-      $('passInput').classList.add('is-error');
-      $('passInput').setAttribute('aria-invalid', 'true');
-      $('passError').hidden = false;
+      window.prompt('Copy this shot list:', text);
     }
   }
-
-  function render() {
-    const y = window.scrollY;
-    const prev = view;
-    applyLabels();
-    syncOmit();
-    renderInputs();
-    renderStepLists();
-    syncSeparate();
-    updateHeader();
-    document.querySelectorAll('details[data-open-if]').forEach((d) => {
-      if ((state[d.dataset.openIf] || []).length) d.open = true;
-    });
-    const pass = needsPass();
-    $('boot').hidden = true;
-    $('viewPass').hidden = !pass;
-    $('viewList').hidden = pass || view !== 'list';
-    $('viewSetup').hidden = pass || view !== 'setup';
-    if (pass) {
-      closeSheet();
-      $('passInput').focus();
-      return;
-    }
-    const built = shotsNow();
-    updateSetupStatus(built);
-    if (view === 'setup') {
-      /* names live on the setup screen */
-    } else {
-      renderList();
-    }
-    if (sheetMode === 'shot') {
-      const shot = currentSheetShot();
-      if (!shot) closeSheet();
-      else fillShotSheet(shot);
-    } else if (sheetMode === 'edit') syncEditFields();
-    if (scrollPlate && view === 'list') {
-      const p = document.querySelector('.plate');
-      if (p) p.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' });
-      scrollPlate = false;
-    } else if (view === 'list' && prev === 'list') {
-      window.scrollTo(0, y);
-    } else if (view !== prev) {
-      window.scrollTo(0, 0);
-    }
-    if (view === 'list') requestWake();
-  }
-
-  document.querySelectorAll('input[data-key]').forEach((input) => {
-    input.addEventListener('input', () => {
-      state[input.dataset.key] = input.value;
-      saveState();
-      render();
-    });
-    input.addEventListener('blur', () => {
-      if (input.disabled) return;
-      const titled = toTitleCase(input.value.trim());
-      if (titled !== input.value) {
-        input.value = titled;
-        state[input.dataset.key] = titled;
-        saveState();
-        render();
-      }
-    });
-  });
-  document.querySelectorAll('[data-role]').forEach((input) => {
-    input.addEventListener('input', () => {
-      const key = input.dataset.role;
-      const v = input.value.trim();
-      if (!v) delete state.roleLabels[key];
-      else state.roleLabels[key] = input.value;
-      saveState();
-      render();
-    });
-  });
-  document.querySelectorAll('[data-omit]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const key = btn.dataset.omit;
-      if (!state.omittedParents || typeof state.omittedParents !== 'object') state.omittedParents = {};
-      if (state.omittedParents[key]) delete state.omittedParents[key];
-      else state.omittedParents[key] = true;
-      saveState();
-      render();
-    });
-  });
-  document.querySelectorAll('[data-multi]').forEach((container) => {
-    const key = container.dataset.multi;
-    const input = container.querySelector('input');
-    const commit = () => {
-      const val = toTitleCase(input.value.trim().replace(/,$/, ''));
-      if (val && !(state[key] || []).includes(val)) {
-        state[key].push(val);
-        input.value = '';
-        saveState();
-        render();
-      } else if (!val) input.value = '';
-    };
-    input.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); commit(); }
-      else if (e.key === 'Backspace' && !input.value && (state[key] || []).length) {
-        state[key].pop();
-        saveState();
-        render();
-      }
-    });
-    input.addEventListener('blur', commit);
-  });
-  ['bride', 'groom'].forEach((side) => bindStepList($(side + 'StepList')));
-  function addStep(side) {
-    state[side + 'StepParents'].push(newStepParent());
-    saveState();
-    render();
-    const inputs = document.querySelectorAll('#' + side + 'StepList .name');
-    const last = inputs[inputs.length - 1];
-    if (last) last.focus();
-  }
-  $('addBrideStep').addEventListener('click', () => addStep('bride'));
-  $('addGroomStep').addEventListener('click', () => addStep('groom'));
-  ['bride', 'groom'].forEach((side) => {
-    $(side + 'Separate').addEventListener('click', () => {
-      state[side + 'ParentsStatus'] = state[side + 'ParentsStatus'] === 'separate' ? 'together' : 'separate';
-      saveState();
-      render();
-    });
-  });
-  $('clearBtn').addEventListener('click', clearAll);
-  $('setupDone').addEventListener('click', () => { view = 'list'; render(); });
-  $('editBtn').addEventListener('click', () => { syncEditFields(); showPanel('edit'); });
-  $('familyBtn').addEventListener('click', () => { closeSheet(); view = 'setup'; render(); });
-  $('doneBtn').addEventListener('click', markPlateDone);
-  $('skipBtn').addEventListener('click', skipPlate);
-  $('turnOnBtn').addEventListener('click', turnOnAll);
-  $('copyLinkBtn').addEventListener('click', copyLink);
-  $('copyLinkEdit').addEventListener('click', copyLink);
-  $('addShotBtn').addEventListener('click', () => { syncEditFields(); showPanel('edit'); $('customShotInput').focus(); });
-  $('addCustom').addEventListener('click', () => {
-    addCustom($('customShotInput').value);
-    $('customShotInput').value = '';
-  });
-  $('customShotInput').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') { e.preventDefault(); addCustom($('customShotInput').value); $('customShotInput').value = ''; }
-  });
-  $('sortMode').addEventListener('change', (e) => {
-    const prevMode = state.sortMode || 'default';
-    const newMode = e.target.value;
-    if (newMode === 'custom' && (!state.customOrder || !state.customOrder.length)) {
-      state.sortMode = prevMode;
-      state.customOrder = shotsNow().map((s) => s.id);
-    }
-    state.sortMode = newMode;
-    saveState();
-    render();
-  });
-  $('eventNotes').addEventListener('input', () => { state.eventNotes = $('eventNotes').value; saveState(); });
-  $('passSetting').addEventListener('input', () => {
-    state.passphrase = $('passSetting').value;
-    unlocked = true;
-    try { sessionStorage.setItem(unlockKey(), state.passphrase); } catch (e) {}
-    saveState();
-  });
-  $('passSetting').addEventListener('blur', () => {
-    state.passphrase = $('passSetting').value.trim();
-    $('passSetting').value = state.passphrase;
-    try {
-      if (state.passphrase) sessionStorage.setItem(unlockKey(), state.passphrase);
-      else sessionStorage.removeItem(unlockKey());
-    } catch (e) {}
-    saveState();
-  });
-  $('printBtn').addEventListener('click', () => { closeSheet(); window.print(); });
-  $('copyBtn').addEventListener('click', copyShotList);
-  $('shotNames').addEventListener('input', () => {
-    const shot = currentSheetShot();
-    if (!shot) return;
-    liveMute = true;
-    const val = $('shotNames').value;
-    if (shot.custom) state.custom[shot.customIndex] = val;
-    else if (!val.trim()) delete state.callOverrides[shot.id];
-    else state.callOverrides[shot.id] = val;
-    saveState();
-    render();
-    liveMute = false;
-  });
-  $('shotNames').addEventListener('blur', () => {
-    const shot = currentSheetShot();
-    if (!shot || !shot.custom) return;
-    const val = $('shotNames').value.trim();
-    if (!val) removeCustom(shot.customIndex);
-    else { state.custom[shot.customIndex] = val; saveState(); render(); }
-  });
-  $('shotNote').addEventListener('input', () => {
-    const shot = currentSheetShot();
-    if (!shot) return;
-    liveMute = true;
-    const val = $('shotNote').value;
-    if (val.trim()) state.shotNotes[shot.id] = val;
-    else delete state.shotNotes[shot.id];
-    saveState();
-    render();
-    liveMute = false;
-  });
-  $('shotInclude').addEventListener('click', () => {
-    const shot = currentSheetShot();
-    if (!shot) return;
-    if (state.disabled[shot.id]) delete state.disabled[shot.id];
-    else {
-      const undo = remember(shot.id);
-      state.disabled[shot.id] = true;
-      delete state.done[shot.id];
-      showToast('Shot ' + shot.n + ' is off', undo);
-    }
-    saveState();
-    scrollPlate = true;
-    render();
-  });
-  $('shotUp').addEventListener('click', () => { const s = currentSheetShot(); if (s) moveShot(s.id, -1); });
-  $('shotDown').addEventListener('click', () => { const s = currentSheetShot(); if (s) moveShot(s.id, 1); });
-  $('shotRemove').addEventListener('click', () => {
-    const shot = currentSheetShot();
-    if (!shot || !shot.custom) return;
-    pendingRemove = shot.customIndex;
-    showPanel('confirm');
-  });
-  $('confirmRemove').addEventListener('click', () => {
-    const index = pendingRemove;
-    pendingRemove = null;
-    if (index != null) removeCustom(index);
-    else closeSheet();
-  });
-  $('confirmCancel').addEventListener('click', () => showPanel('shot'));
-  $('scrim').addEventListener('click', closeSheet);
-  $('sheet').addEventListener('click', (e) => e.stopPropagation());
-  $('passForm').addEventListener('submit', (e) => { e.preventDefault(); tryUnlock(); });
-  $('passInput').addEventListener('input', () => {
-    $('openBtn').disabled = !$('passInput').value;
-    if (!$('passError').hidden) clearPassError();
-  });
-  $('toastUndo').addEventListener('click', () => {
-    const fn = undoFn;
-    hideToast();
-    if (fn) fn();
-  });
-  $('toast').addEventListener('pointerdown', () => { undoPaused = true; clearTimeout(undoTimer); });
-  $('toast').addEventListener('pointerup', () => { undoPaused = false; if (!$('toast').hidden) restartToast(6000); });
-  $('toast').addEventListener('pointercancel', () => { undoPaused = false; if (!$('toast').hidden) restartToast(6000); });
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    if (!$('sheet').hidden) {
-      if (sheetMode === 'confirm') showPanel('shot');
-      else closeSheet();
-      return;
-    }
-    if (view === 'setup') { view = 'list'; render(); }
-  });
-  document.addEventListener('pointerdown', () => { pointers++; });
-  document.addEventListener('pointerup', () => {
-    pointers = Math.max(0, pointers - 1);
-    if (pointers === 0 && queuedRemote) {
-      const pack = queuedRemote;
-      queuedRemote = null;
-      applyRemote(pack.data, pack.names);
-    }
-  });
-  document.addEventListener('pointercancel', () => { pointers = Math.max(0, pointers - 1); });
-  window.addEventListener('scroll', () => {
-    const hero = document.querySelector('.view:not([hidden]) .hero');
-    const past = hero && hero.getBoundingClientRect().bottom < 52;
-    document.body.classList.toggle('is-collapsed', !!past);
-  }, { passive: true });
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') requestWake(); });
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', () => {
-      if (needsPass() && document.activeElement === $('passInput')) {
-        $('openBtn').scrollIntoView({ block: 'nearest' });
-      }
-    });
-  }
-
-  window.Formals = {
-    get state() { return state; },
-    setState(partial) { adopt(partial); unlocked = true; view = 'list'; },
-    saveLocal, loadLocal,
-    buildShots: () => L.buildShots(state),
-    plainShot: L.plainShot,
-    progressRight: L.progressRight,
-    render,
-    show(name) { unlocked = true; view = name; render(); },
-    set coupleNames(v) { coupleNames = v; },
-    get coupleNames() { return coupleNames; },
-  };
 
   (async function init() {
-    if (cloudMode && window.supabase) {
-      $('boot').hidden = false;
+    if (cloudMode) {
       db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       await loadCloud();
       subscribeRealtime();
     } else {
       loadLocal();
-      if (slug && !cloudConfigured) setSync('Saved on this phone');
+      if (slug && !cloudConfigured) setStatus('Saved on this phone', 'offline');
     }
-    if (sessionMatches()) unlocked = true;
-    view = 'list';
-    render();
+    renderAll();
+    updateHeader();
   })();
-})();
 </script>
 </body>
 </html>

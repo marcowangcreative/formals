@@ -99,7 +99,7 @@ GitHub Pages, Vercel, Cloudflare Pages, your own server — anywhere works. No b
 
 1. From the admin page, you create an event for each couple (e.g. "Maria & David Bueso"). It generates an unguessable slug like `maria-and-david-bueso-k3m7`.
 2. You copy the link and send it to the couple: `https://yourdomain.com/wedding-shot-list.html?e=maria-and-david-bueso-k3m7`
-3. Both families open the link and fill in names. They can add step-parents and step-siblings, mark a parent as not attending, photograph parents separately, rename titles (Bride, Mom, and so on), hide a group of shots, add their own shots, and leave notes. Edits sync in real time.
+3. Both families open the link and fill in names. They can add step-parents and step-siblings, mark parents who should be photographed separately, rename titles (Bride, Mom, and so on), hide a group of shots, add their own shots, and leave notes. Edits sync in real time.
 4. The day-of, the photographer's assistant pulls up the link and calls out names. Event notes and per-shot notes are on that same list.
 
 ## Event data
@@ -118,17 +118,13 @@ Everything the couple edits is stored in `events.data`. Existing events keep wor
 | `roleLabels` | Optional renamed titles, such as `{ "bride": "Partner", "brideMom": "Mama" }` |
 | `groupsOff` | Shot groups to hide, such as `{ "grandparents": true }` |
 | `disabled` | Individual shots turned off |
-| `omittedParents` | `{ "brideDad": true }` (also `brideMom`, `groomMom`, `groomDad`). Missing means the parent is attending. An omitted parent is left out of every generated shot, with no Mom or Dad stand-in. |
-| `done` | Shot id → `true` after it is marked taken on the call sheet |
-| `callOverrides` | Optional shot id → names to call, edited from a shot's sheet |
-| `passphrase` | Optional. When set, the link asks for it before opening. Empty keeps the old open-link behavior. |
 | `custom` | Custom shot lines |
 | `sortMode`, `customOrder` | List order |
 | `eventDate` | `YYYY-MM-DD`, edited from the admin page |
 
 ### Migration
 
-No SQL is required for this version. Notes, step-parents, step-siblings, renamed titles, hidden groups, omitted parents, and taken shots are saved inside the existing `data` column, so events you already created load as they are. A missing `omittedParents` entry means that parent attends.
+No SQL is required for this version. Notes, step-parents, step-siblings, renamed titles, and hidden groups are saved inside the existing `data` column, so events you already created load as they are.
 
 Do not re-run the `create table` script if the table is already there.
 
